@@ -326,11 +326,16 @@ MEDUZASLON_NAJVISE = 1200   # znakova; dulji tekst nije meduzaslon
 
 
 def _je_meduzaslon(tekst):
+    """Vraca prepoznatu poruku zastite (istinito) ili "" (lazno).
+
+    Poruka se vraca, a ne samo da/ne, da se u statusu vidi KOJA zastita
+    blokira — 26.11.2026. odjednom ih je bilo 85 na posve razlicitim
+    serverima, a iz "zastita od botova" nije se dalo zakljuciti zasto."""
     if len(tekst) > MEDUZASLON_NAJVISE:
-        return False
+        return ""
     # bez kvacica jer hrvatska varijanta poruke dolazi i s njima i bez njih
     n = bez_kvacica(tekst)
-    return any(k in n for k in MEDUZASLON)
+    return next((k for k in MEDUZASLON if k in n), "")
 
 
 def fetch_content(url, retries=2, tiho=False):
@@ -417,8 +422,10 @@ def fetch_content(url, retries=2, tiho=False):
         if not tiho:
             print("  ! Stranica dohvacena ali prazna nakon ciscenja")
         return None, None, None
-    if _je_meduzaslon(cleaned):
-        ZADNJI_RAZLOG = "zastita od botova, stranica se ne da procitati"
+    poruka = _je_meduzaslon(cleaned)
+    if poruka:
+        ZADNJI_RAZLOG = (f"zastita od botova: \"{poruka}\", HTTP {resp.status_code}, "
+                         f"server {resp.headers.get('server', '?')}")
         if not tiho:
             print("  ! Umjesto stranice je zastitni meduzaslon — "
                   "izvor ide u rucnu provjeru, ne u 'nema natjecaja'")
@@ -1128,6 +1135,29 @@ def ucitaj_prethodne_dodatne(putanja=None):
 MAKS_DODATNIH = 3
 
 
+HR_MJ = ["sijec", "veljac", "ozuj", "travn", "svibn", "lipn", "srpn",
+         "kolovoz", "rujn", "listopad", "studen", "prosin"]
+
+
+def rok_nije_u_tekstu(rok_tekst, tekst, izracunat=False):
+    """Je li model izmislio datum roka: dana i mjeseca nema nigdje u tekstu.
+
+    30.11.2026. je za natjecaj Zagrebacke zupanije (raspisan 20.10., rok
+    "15 dana od objave u dnevnom listu") upisan rok 12. prosinca 2026., a
+    toga datuma na stranici nema. Natjecaj je otisao mailom kao otvoren.
+    Izracunat rok (iz datuma objave) se ovdje ne dira."""
+    if izracunat or not rok_tekst or not tekst:
+        return False
+    d = parse_hr_date(rok_tekst)
+    if not d:
+        return False
+    t = bez_kvacica(tekst).lower()
+    dan, mj = d.day, d.month
+    obrasci = [rf"\b0?{dan}\s*\.\s*0?{mj}\b",
+               rf"\b0?{dan}\s*\.?\s*{HR_MJ[mj-1]}"]
+    return not any(re.search(p, t) for p in obrasci)
+
+
 def sastavi_zapis(ime, adresa, kategorija, extracted, tekst_izvora, now,
                   poveznica=None, izvor_url=None):
     """Zapis iz procitanog natjecaja, s istim provjerama kao glavni.
@@ -1157,7 +1187,11 @@ def sastavi_zapis(ime, adresa, kategorija, extracted, tekst_izvora, now,
         "upute_za_prijavu": extracted.get("upute_za_prijavu"),
         "napomena": extracted.get("napomena"),
         "poveznica_natjecaj": poveznica,
-        "status": compute_status(extracted.get("rok_tekst"), ima_otvoren),
+        "status": ("PROVJERITI RUČNO (datum roka ne postoji u tekstu)"
+                   if ima_otvoren and rok_nije_u_tekstu(
+                       extracted.get("rok_tekst"), tekst_izvora,
+                       bool(extracted.get("_rok_izracunat")))
+                   else compute_status(extracted.get("rok_tekst"), ima_otvoren)),
         "zadnje_provjereno": now,
         "_ima_otvoren": ima_otvoren,
         "_dopuna_pokusana": True,
@@ -1187,6 +1221,8 @@ def zadrzi_ako_je_nestao(novi, stari):
     zadrzani zapis ne moze zauvijek visjeti."""
     if not stari:
         return novi, False
+    if "datum roka ne postoji" in (novi.get("status") or ""):
+        return novi, False                      # rok je bio izmisljen — ne cuvaj ga
     if (novi.get("status") or "").startswith("OTVORENO"):
         return novi, False                      # novo citanje je uspjelo
     if not (stari.get("status") or "").startswith("OTVORENO"):
@@ -1738,6 +1774,11 @@ def main():
         if ok_rok is False and extracted.get("rok_tekst"):
             print("  ! rok bez potvrde u tekstu — ide na rucnu provjeru")
             pao_dokaz_rok += 1
+        if ima_otvoren and rok_nije_u_tekstu(
+                extracted.get("rok_tekst"), tekst_izvora,
+                bool(extracted.get("_rok_izracunat"))):
+            print("  ! datum roka ne postoji u tekstu — nije objavljen, ide u za-pregled")
+            status = "PROVJERITI RUČNO (datum roka ne postoji u tekstu)"
 
         r = {
             "naziv": name, "url": url, "kategorija": src.get("kategorija", ""),
