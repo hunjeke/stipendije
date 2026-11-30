@@ -275,9 +275,18 @@ def nagla_promjena(zapisi, staro):
 
 def previse_gresaka(zapisi, staro):
     greske = sum(1 for r in zapisi if (r.get("status") or "").startswith("GREŠKA"))
+    botovi = sum(1 for r in zapisi if "zastita od botova" in (r.get("status") or ""))
     prije = staro.get("gresaka")
-    if greske > 20:
-        yield "stop", f"{greske} izvora nije dohvaćeno — nešto je s mrežom"
+    # Nedostupna stranica ne moze stvoriti krivi mail: mail nosi samo
+    # natjecaje koji su uspjesno procitani, a zapisi s nedostupnih stranica
+    # zadrzavaju se dok im rok traje. Zato zastita od botova vise ne
+    # zaustavlja slanje (od 26.11.2026. blokira ~85 izvora i time je
+    # zaustavljala svaki mail). Stvarni pad mreze (server se ne javlja)
+    # i dalje zaustavlja.
+    if greske - botovi > 20:
+        yield "stop", f"{greske - botovi} izvora nije dohvaćeno — nešto je s mrežom"
+    elif botovi > 20:
+        yield "pazi", f"{botovi} izvora vraća zaštitu od botova — nisu pročitani"
     elif prije is not None and greske > prije + 5:
         yield "pazi", f"{greske} nedohvatljivih izvora, prošli put {prije}"
 
