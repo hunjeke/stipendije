@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install requests beautifulsoup4
-      - env: {IG_TOKEN: "${{ secrets.IG_TOKEN }}"}
+      - env: {IG_TOKEN: "${{ secrets.IG_TOKEN }}", IG_USER_ID: "${{ secrets.IG_USER_ID }}"}
         run: python instagram.py --provjera
 
   pripremi:
@@ -72,7 +72,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install requests beautifulsoup4
-      - env: {IG_TOKEN: "${{ secrets.IG_TOKEN }}"}
+      - env: {IG_TOKEN: "${{ secrets.IG_TOKEN }}", IG_USER_ID: "${{ secrets.IG_USER_ID }}"}
         run: python instagram.py --objavi
       - name: Zabiljezi objavu
         run: |
