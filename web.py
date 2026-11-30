@@ -556,6 +556,11 @@ OPISNE_STRANICE = {
     # 13.1.2027. Poziv je upisan rukom (rucni.json) s adresom samog natjecaja.
     "https://mzom.gov.hr/istaknute-teme/odgoj-i-obrazovanje/visoko-obrazovanje"
     "/potpore-studentima/164",
+    # Objava Velike Gorice o natjecaju Zagrebacke zupanije (raspisan 20.10.,
+    # rok 15 dana od objave u dnevnom listu). Model je 30.11.2026. upisao
+    # izmisljen rok 12.12. pa je natjecaj stajao kao otvoren i otisao mailom.
+    "https://gorica.hr/2026/10/natjecaj-za-dodjelu-stipendija-zagrebacke-"
+    "zupanije-za-skolsku-akademsku-godinu-2026-2027-za-ucenike-i-studente",
 }
 
 
