@@ -198,6 +198,43 @@
     "zasto_rucno": "",
     "zupanija": "Osječko-baranjska županija"
   },
+  "gorica.hr/2026/10/natjecaj-za-dodjelu-stipendija-zagrebacke-zupanije-za-skolsku-akademsku-godinu-2026-2027-za-ucenike-i-studente|2026-12-12": {
+    "iznos": "Mjesečni iznos stipendije: za učenike – 120,00 EUR; za studente – 240,00 EUR",
+    "iznos_je_fond": false,
+    "iznosi": [
+      {
+        "do": false,
+        "eur": 120.0,
+        "mjeseci": 12,
+        "razdoblje": "mjesecno",
+        "za": "učenici"
+      },
+      {
+        "do": false,
+        "eur": 240.0,
+        "mjeseci": 12,
+        "razdoblje": "mjesecno",
+        "za": "studenti"
+      }
+    ],
+    "izvor_naziv": "Grad Velika Gorica — natječaji",
+    "napomena": "Rok je 15 dana od objave natječaja u dnevnom listu, a datum objave nije naveden u tekstu, pa ga treba provjeriti. Stipendije su za školsku/akademsku godinu 2026./2027., a dodjeljuju se za 12 mjeseci od 1. rujna 2026. Ukupno je predviđeno do 45 učeničkih i 30 studentskih stipendija. Nepotpune prijave se neće razmatrati. Izjave ovjerene kod javnog bilježnika ne smiju biti starije od dana objave natječaja.",
+    "naslov": "Stipendije Zagrebačke županije",
+    "podrucje": "Zagrebačka županija",
+    "potvrda": "",
+    "poveznica": "https://gorica.hr/2026/10/natjecaj-za-dodjelu-stipendija-zagrebacke-zupanije-za-skolsku-akademsku-godinu-2026-2027-za-ucenike-i-studente/",
+    "prvi_put": "2026-11-30",
+    "rok_iso": "2026-12-12",
+    "rok_tekst": "12. prosinca 2026.",
+    "rucni": false,
+    "slug": "zagrebacka-zupanija-stipendije-zagrebacke-zupanije-2026",
+    "upute_za_prijavu": "Preuzeti i ispuniti Obrazac prijave na https://www.zagrebacka-zupanija.hr/natjecaji/ | Pripremiti obveznu dokumentaciju (životopis, potvrda o redovnom upisu, svjedodžbe, rodni list, osobna iskaznica i dr.) | Ishoditi izjave ovjerene kod javnog bilježnika, ako se traže za vašu vrstu stipendije | Predati prijavu osobno u pisarnicu Zagrebačke županije ili poslati poštom na adresu Zagrebačke županije, Upravni odjel za odgoj i obrazovanje, Ulica grada Vukovara 72/V, 10000 Zagreb | Označiti omotnicu s 'Za natječaj za dodjelu stipendije'",
+    "url": "https://gorica.hr/category/sluzbene-obavijesti/natjecaji/",
+    "uvjeti": "Učenici i studenti državljani RH s prebivalištem u Zagrebačkoj županiji (Grad Zagreb nije dio te županije), koji su redoviti učenici srednje škole odnosno redoviti studenti, uz uvjete prosjeka ocjena i dobne granice (učenici do 20, studenti do 26 godina). Postoje dvije vrste stipendija: prema kriteriju izvrsnosti i prema socijalnom kriteriju.",
+    "zadnji_put": "2026-11-30",
+    "zasto_rucno": "",
+    "zupanija": "Zagrebačka županija"
+  },
   "gorica.hr/2026/10/natjecaj-za-dodjelu-stipendije-grada-velike-gorice-za-skolsku-godinu-2026-2027|2026-10-20": {
     "iznos": "",
     "iznos_je_fond": false,
@@ -689,7 +726,7 @@
     "upute_za_prijavu": "Registracija s valjanom e-mail adresom | Prijava isključivo elektronskim putem kroz on-line obrazac u SOM sustavu | Odabir tipa natječaja iz padajućeg izbornika (Deficitarna zanimanja) | Prikupljanje i učitavanje potrebne dokumentacije",
     "url": "https://labin.hr/za-gradane/odgoj-i-obrazovanje/stipendiranje-ucenika-i-studenata",
     "uvjeti": "Pravo na stipendiju imaju učenici srednjih škola i studenti s prebivalištem na području Grada Labina u trajanju od najmanje 12 mjeseci do dana podnošenja zahtjeva za stipendiju, ukoliko ne primaju drugu stipendiju iz javnog izvora po bilo kojoj osnovi, te ukoliko nisu stariji od 26 godina.",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "",
     "zupanija": "Istarska županija"
   },
@@ -855,6 +892,36 @@
     "zasto_rucno": "",
     "zupanija": "Primorsko-goranska županija"
   },
+  "mali-losinj.hr/novosti/natjecaj-za-dodjelu-studentskih-stipendija-za-akademsku-godinu-2026-2027|2026-12-14": {
+    "iznos": "150,00 eura (slovima: stopedeseteurainulacenti)",
+    "iznos_je_fond": false,
+    "iznosi": [
+      {
+        "do": false,
+        "eur": 150.0,
+        "mjeseci": null,
+        "razdoblje": "mjesecno",
+        "za": null
+      }
+    ],
+    "izvor_naziv": "Grad Mali Lošinj — studentske stipendije",
+    "napomena": "Broj stipendija: deset za prvu godinu studija, deset za više godine, dvije po socijalnom cenzusu i posebnoj odluci gradonačelnice te četiri za studente koji redovno studiraju izvan Republike Hrvatske. Iznos se uvećava za 40 % za korisnike iz obitelji u stanju socijalne potrebe. Trajanje isplate nije navedeno. Nepotpune prijave, prijave predane izvan roka i prijave koje nisu podnesene na propisani način neće se razmatrati.",
+    "naslov": "Studentske stipendije za akademsku godinu 2026./2027.",
+    "podrucje": "Mali Lošinj",
+    "potvrda": "",
+    "poveznica": "https://mali-losinj.hr/novosti/natjecaj-za-dodjelu-studentskih-stipendija-za-akademsku-godinu-2026-2027/",
+    "prvi_put": "2026-11-30",
+    "rok_iso": "2026-12-14",
+    "rok_tekst": "14. prosinca 2026. godine",
+    "rucni": false,
+    "slug": "mali-losinj-studentske-stipendije-akademsku-godinu-2026",
+    "upute_za_prijavu": "Pripremite potrebnu dokumentaciju (presliku osobne iskaznice, uvjerenje o prebivalištu, uvjerenje o upisu, uvjerenje ili potvrdu o prosjeku ocjena, vlastoručno potpisanu izjavu, kratak životopis) | Ispunite obrazac prijave | Prijavite se elektroničkim putem na https://som-natjecaj.eu/authentication/login ili predajte pisanu prijavu u zatvorenoj omotnici na adresu Grad Mali Lošinj, Riva lošinjskih kapetana 7, 51550 Mali Lošinj, s naznakom „Prijava na natječaj za dodjelu studentske stipendije“ | Pričekajte e-mail o uspješnosti prijave",
+    "url": "https://mali-losinj.hr/poduzetnici/potpore-i-stipendije/lista-studentske-stipendije/",
+    "uvjeti": "Mogu se prijaviti državljani Republike Hrvatske, studenti preddiplomskog i diplomskog studija s prebivalištem na području Grada Malog Lošinja najmanje šest mjeseci prije podnošenja zahtjeva, koji su redovni studenti i ostvarili potreban broj bodova na bodovnoj listi. Prijavitelji moraju ispunjavati i ostale uvjete iz članka III. natječaja.",
+    "zadnji_put": "2026-11-30",
+    "zasto_rucno": "",
+    "zupanija": "Primorsko-goranska županija"
+  },
   "medjimurska-zupanija.hr/2026/10/14/natjecaj-za-dodjelu-ucenickih-stipendija-djeci-hrvatskih-branitelja-za-skolsku-godinu-2026-2027|2026-11-16": {
     "iznos": "400,00 eura",
     "iznos_je_fond": false,
@@ -918,7 +985,7 @@
     "upute_za_prijavu": "Pisana prijava u zatvorenoj omotnici na adresu: Općina Murter-Kornati, Butina 2, 22243 Murter, s naznakom „PRIJAVA NA NATJEČAJ ZA DODJELU STIPENDIJA”. Prilaže se: potvrda o upisu (original); za učenike svjedodžbe prethodnih razreda (preslike); za studente potvrda fakulteta o prosjeku (original), a za 1. godinu preslike svjedodžbi srednje škole i mature; uvjerenje o prebivalištu (MUP); preslike domovnice i osobne iskaznice; potpisana izjava da ne primaš drugu stipendiju; dokaz o otežanom materijalnom položaju obitelji i dokazi o natjecanjima (ako postoje). Pitanja: 022/435-599, info@murter.hr.",
     "url": "https://murter.hr/natjecaji/natjecaj-za-dodjelu-stipendija-redovnim-ucenicima-i-studentima-za-skolsku-akademsku-godinu-2026-2027/",
     "uvjeti": "Ukupno 13 stipendija: 4 za učenike srednjih škola i 9 za studente. Redoviti učenici i studenti koji nisu ponavljali godinu (osim iz zdravstvenih razloga), hrvatski državljani, bez druge stipendije, s prebivalištem duljim od 5 godina na području Općine Murter-Kornati. Prosjek ocjena najmanje 3,50 za učenike (za 1. razred prosjek 7. i 8. razreda OŠ), a za studente najmanje 2,50 (za 1. godinu prosjek završne srednje škole najmanje 3,50). Učenici privatnih srednjih škola i studenti privatnih visokih učilišta ne mogu sudjelovati.",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "Dodano ručno 15.11.2026. na Erikov upozor; pročitano na murter.hr (stranica natječaja i PDF). Izvor murter.hr još nije u sources.json.",
     "zupanija": "Šibensko-kninska županija"
   },
@@ -1022,7 +1089,7 @@
     "upute_za_prijavu": "Prijava od 12. studenoga 2026. u 12:00 do 13. siječnja 2027. do 12:00, isključivo elektronički na vidra.srce.hr uz AAI@EduHr identitet; na kraju klikni „Završi ispunjavanje obrasca”. Ništa se ne šalje poštom. Studenti s prebivalištem izvan Hrvatske prilažu potvrdu o statusu osobe s invaliditetom nadležne ustanove u inozemstvu. Pitanja: studentski-standard@mzom.hr, 01/4594-142.",
     "url": "https://mzom.gov.hr/istaknute-teme/natjecaji-196/javni-poziv-za-dodjelu-novcane-potpore-za-pokrice-dijela-troskova-prijevoza-za-studente-s-invaliditetom-za-akademsku-godinu-2026-2027-8168/8168",
     "uvjeti": "Za redovite studente na visokim učilištima u Hrvatskoj s najmanje 60 % utvrđenog oštećenja organizma ili najmanje III. stupnjem oštećenja funkcionalnih sposobnosti, upisane u Registar osoba s invaliditetom. Pravo traje propisano trajanje studija uvećano za godinu; tko ponavlja godinu, mora imati najmanje 30 ECTS bodova u prethodnoj. Ne mogu se prijaviti studenti u radnom odnosu ili s mirovanjem prava i obveza. Isplata od listopada 2026. do rujna 2027., osim od 16. srpnja do 31. kolovoza 2027.",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "Upisano 13.11.2026. da kartica nosi iznos mjesečno i pune uvjete (scraper je zapisao samo '250,00 EUR'); provjereno na stranici poziva.",
     "zupanija": ""
   },
@@ -1090,6 +1157,28 @@
     "url": "https://mzom.gov.hr/natjecaji-196/196",
     "uvjeti": "Mogu se prijaviti hrvatski državljani za cjeloviti prijediplomski, diplomski ili poslijediplomski doktorski studij na kineskim sveučilištima ili za jednogodišnje stručno usavršavanje u Kini. Kandidati mlađi od 18 godina dodatno dostavljaju dokument zakonskog skrbnika u Kini.",
     "zadnji_put": "2026-11-25",
+    "zasto_rucno": "",
+    "zupanija": ""
+  },
+  "mzom.gov.hr/istaknute-teme/natjecaji-196/natjecaj-za-stipendije-rumunjske-u-akademskoj-godini-2027-2028/8206|2027-04-23": {
+    "iznos": "",
+    "iznos_je_fond": false,
+    "iznosi": [],
+    "izvor_naziv": "MZO — svi natječaji",
+    "napomena": "Iznos stipendije nije naveden. Stipendija pokriva školarinu, financijsku potporu (Rumunjska), zdravstveno osiguranje i povratnu kartu za put (Agencija). Uži izbor do kraja svibnja 2027., konačna odluka rumunjskog ministarstva do kraja lipnja 2027. Dokumenti na jeziku koji nije engleski, rumunjski ili francuski moraju imati ovjereni prijevod. Za doktorski studij potrebno je i prihvatno pismo mentora.",
+    "naslov": "Stipendije Vlade Rumunjske 2027./2028.",
+    "podrucje": "Cijela Hrvatska",
+    "potvrda": "",
+    "poveznica": "https://mzom.gov.hr/istaknute-teme/natjecaji-196/natjecaj-za-stipendije-rumunjske-u-akademskoj-godini-2027-2028/8206",
+    "prvi_put": "2026-11-30",
+    "rok_iso": "2027-04-23",
+    "rok_tekst": "23. travnja 2027.",
+    "rucni": false,
+    "slug": "stipendije-vlade-rumunjske-2027",
+    "upute_za_prijavu": "1. Ispuniti, otisnuti i potpisati on-line obrazac na hrvatskom jeziku | 2. Ispuniti, otisnuti i potpisati rumunjski obrazac na engleskom jeziku | 3. Priložiti životopis, motivacijsko pismo i ostale dokumente (potvrde, prijepis ocjena, putovnicu, rodni list, liječničku potvrdu) | 4. Poslati prijavu u jednom primjerku Agenciji za mobilnost i programe EU-a, Frankopanska ulica 26, 10 000 Zagreb, s naznakom 'Bilaterala - za stipendije Rumunjske'",
+    "url": "https://mzom.gov.hr/istaknute-teme/natjecaji-196/natjecaj-za-stipendije-rumunjske-u-akademskoj-godini-2027-2028/8206",
+    "uvjeti": "Hrvatski državljani: pripadnici rumunjske nacionalne manjine ili državljani kojima je rumunjski materinski jezik (studij rumunjskog jezika i književnosti); studenti rumunjskog jezika i književnosti u Hrvatskoj (djelomični studij); profesori pripadnici rumunjske manjine (ljetni tečajevi).",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "",
     "zupanija": ""
   },
@@ -1372,7 +1461,7 @@
     "upute_za_prijavu": "Pisana prijava s prilozima osobno u Pisarnici (Kralja Zvonimira 10, 53220 Otočac), poštom na tu adresu ili e-poštom na info@otocac.hr. Prilaže se osobna iskaznica, uvjerenje o prebivalištu, potvrde o upisu i prosjeku te vlastoručna izjava da ne koristiš drugu stipendiju.",
     "url": "https://otocac.hr/oglasna-ploca/",
     "uvjeti": "Najviše 30 stipendija za redovne studente deficitarnih studija: Medicina, Matematika, Fizika, Glazbena pedagogija, Logopedija, Kemija, Sestrinstvo i Predškolski odgoj. Hrvatski državljani s neprekinutim prebivalištem u Otočcu najmanje 5 godina, do 26 godina, bez druge stipendije ili kredita s obilježjem stipendije, nisu na ponavljanju ni u mirovanju.",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "Dodano ručno 23.11.2026.; scraper nije mogao izračunati rok (30 dana od objave). Rok je računat od datuma na natječaju (6.11.2026.).",
     "zupanija": "Ličko-senjska županija"
   },
@@ -1559,7 +1648,7 @@
     "upute_za_prijavu": "Prijava na propisanom obrascu (Prijavni obrazac uz natječaj) s propisanom dokumentacijom, do 4. prosinca 2026. Način dostave i popis dokumenata navedeni su u Odluci o raspisivanju natječaja i Pravilniku na stranici natječaja.",
     "url": "https://sisak.hr/natjecaj-za-dodjelu-stipendija-redovitim-studentima-s-podrucja-grada-siska-4/",
     "uvjeti": "25 stipendija za redovite studente s područja Grada Siska u akademskoj godini 2026./2027. Uz natječaj je objavljena i Odluka o deficitarnim studijima. Detaljni uvjeti i kriteriji su u Pravilniku o stipendiranju studenata Grada Siska, priloženom uz natječaj.",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "Dodano ručno 25.11.2026. prije redovne provjere; podaci sa stranice natječaja na sisak.hr (PDF-ovi su skenirani, pa uvjeti nisu prepisani).",
     "zupanija": "Sisačko-moslavačka županija"
   },
@@ -1655,7 +1744,7 @@
     "upute_za_prijavu": "Obrazac je na www.split.hr ili u pisarnici Grada Splita (radnim danom 8–15 h). Prilažu se preslike osobnih iskaznica podnositelja i jednog roditelja, potvrda o upisu, izjava o nekorištenju druge stipendije, dokaz o invaliditetu (nalaz Zavoda za vještačenje ili potvrda o inkluzivnom dodatku) i dokaz o izvanškolskim rezultatima, ako postoje. Predaje se preporučenom poštom na Grad Split, Upravni odjel za socijalnu skrb, branitelje i demografiju, Obala kneza Branimira 17, 21000 Split, osobno u pisarnici, na pisarnica@split.hr ili preko epodnesakprod.split.hr.",
     "url": "https://split.hr/natjecaji/detalj-natjecaja/javni-poziv-za-dodjelu-potpora-za-ucenike-srednjih-skola-i-studente-s-invaliditetom-u-skolskojakademskoj-202627",
     "uvjeti": "Učenik srednje škole ili student s invaliditetom, koji su, kao i jedan roditelj, udomitelj ili skrbnik, imali prebivalište u Splitu neprekinuto tri godine do objave poziva. Redovno upisan u 2026./2027., bez druge stipendije ili potpore za školovanje. Poziv je za nove korisnike. Kriteriji su invaliditet i težina oštećenja te priznati izvanškolski rezultati u znanosti, umjetnosti ili sportu.",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "Na stranici poziva stoji samo početak prijava (12.10.2026.), pa je automatski zapis imao taj datum kao rok. Rok je pročitan iz cjelovitog teksta poziva 3.11.2026.",
     "zupanija": "Splitsko-dalmatinska županija"
   },
@@ -2105,7 +2194,7 @@
     "upute_za_prijavu": "Ispuniti on-line obrazac na hrvatskom na mrežnoj stranici Agencije za mobilnost i programe EU-a | Ispuniti on-line obrazac na engleskom na mrežnoj stranici Campus China (Program Category: A, Agency Number: 1911) | Pripremiti traženu dokumentaciju (životopis, putovnica, diploma, prijepis ocjena, dokaz o znanju jezika, plan studija, uvjerenje o nekažnjavanju, obrazac o zdravstvenom stanju i dr.) | Poslati prijavu u jednom primjerku na adresu: Agencija za mobilnost i programe Europske unije, Frankopanska ulica 26, 10 000 Zagreb, s naznakom „Bilaterala - za stipendije NR Kine“ do 29. siječnja 2027.",
     "url": "https://www.ampeu.hr/natjecaji/natjecaj-za-stipendije-narodne-republike-kine-u-akademskoj-godini-2027-2028",
     "uvjeti": "Mogu se prijaviti hrvatski državljani za cjelovite prijediplomske, diplomske ili doktorske studije ili jednogodišnje stručno usavršavanje na sveučilištima u Kini. Prednost imaju kandidati koji nisu bili dobitnici stipendija Vlade NR Kine i koji imaju prihvatno pismo kineskog sveučilišta.",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "",
     "zupanija": ""
   },
@@ -2135,7 +2224,7 @@
     "upute_za_prijavu": "Pripremite dokumentaciju za prijavu | Prijavite se putem elektroničkog sustava za prijavu do 1. prosinca 2026. | Za više informacija o postupku prijave posjetite mrežnu stranicu BAYHOST-a",
     "url": "https://www.ampeu.hr/natjecaji/natjecaj-za-stipendije-slobodne-drzave-bavarske-za-diplomske-i-poslijediplomske-studije-u-akademskoj-godini-2027-2028",
     "uvjeti": "Hrvatski državljani za jednogodišnje diplomske (master) i poslijediplomske (doktorske) studije na bavarskim sveučilištima. Moguće je i financiranje jednogodišnjeg istraživačkog boravka na bavarskom sveučilištu za kandidate koji pohađaju doktorske studije na visokim učilištima u Republici Hrvatskoj.",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "",
     "zupanija": ""
   },
@@ -2157,7 +2246,7 @@
     "upute_za_prijavu": "Pročitati detaljne informacije, uvjete i dokumentaciju na mrežnoj stranici Državnog tajništva za obrazovanje, istraživanje i inovacije Švicarske Konfederacije | Registrirati se i prijaviti putem elektroničkog sustava Grants Online ESKAS na istoj stranici | Podnijeti prijavu do 30. studenoga 2026. | Za dodatna pitanja pisati na bilaterala@ampeu.hr",
     "url": "https://www.ampeu.hr/natjecaji/natjecaj-za-stipendije-svicarske-konfederacije-u-akademskoj-godini-2027-2028",
     "uvjeti": "Hrvatski državljani rođeni nakon 31. prosinca 1991. koji su završili diplomski studij ili ga pohađaju u trenutku prijave (za umjetnička područja: završen prijediplomski studij), uz obvezu završetka studija do 31. srpnja 2027. Stipendije su za istraživački boravak, doktorski studij i diplomski studij iz umjetničkog područja na švicarskim sveučilištima, institutima i umjetničkim školama.",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "",
     "zupanija": ""
   },
@@ -3441,7 +3530,7 @@
     "upute_za_prijavu": "Ispuniti Zahtjev za dodjelu stipendije putem sustava ePrijave (https://eprijave.pozega.hr) | Priložiti uvjerenje o prebivalištu (ne starije od 3 mjeseca), presliku rodnog lista i presliku osobne iskaznice | Priložiti potvrdu o upisu na redovno školovanje u 2026./2027. i presliku svjedodžbe ili indeksa | Priložiti potvrde o mjesečnim primanjima svih članova kućanstva i dokaz o posebnim obiteljskim prilikama | Prijavu dostaviti u roku, jer nepravovremene, nepotpune prijave neće biti razmatrane",
     "url": "https://www.pozega.hr/natjecaji/ostali-natjecaji/javni-natjecaj-za-dodjelu-stipendija-za-akademsku-godinu-2026-2027",
     "uvjeti": "Pravo mogu ostvariti redoviti studenti s prebivalištem na području grada Požege (najmanje tri posljednje godine), državljani Republike Hrvatske, koji studiraju u Hrvatskoj izvan Požege. Studenti prve godine moraju imati prosjek najmanje 3,5 na završnom razredu srednje škole, a studenti viših godina prosjek najmanje 3,0 u prethodnoj godini.",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "",
     "zupanija": "Požeško-slavonska županija"
   },
@@ -3755,6 +3844,28 @@
     "zasto_rucno": "",
     "zupanija": "Splitsko-dalmatinska županija"
   },
+  "www.slatina.hr/portal/natjecaj-za-dodjelu-stipendija-ucenicima-i-studentima-s-podrucja-grada-slatine|2026-12-18": {
+    "iznos": "",
+    "iznos_je_fond": false,
+    "iznosi": [],
+    "izvor_naziv": "Grad Slatina — službene stranice",
+    "napomena": "Stranica je najava općeg natječaja Grada Slatine i sadrži poveznice na četiri posebna natječaja: sportska stipendija učenika osnovnih i srednjih škola, stipendija za deficitarna zanimanja, studentska stipendija za darovite studente i sportska stipendija studentima. Iznos i uvjeti nisu navedeni na ovoj stranici, pa ih treba provjeriti u pojedinom natječaju (PDF ili poveznica na som-natjecaj.eu).",
+    "naslov": "Stipendije učenicima i studentima Grada Slatine",
+    "podrucje": "Slatina",
+    "potvrda": "",
+    "poveznica": "https://www.slatina.hr/portal/natjecaj-za-dodjelu-stipendija-ucenicima-i-studentima-s-podrucja-grada-slatine/",
+    "prvi_put": "2026-11-30",
+    "rok_iso": "2026-12-18",
+    "rok_tekst": "zaključno do 18. prosinca 2026. godine",
+    "rucni": false,
+    "slug": "slatina-stipendije-ucenicima-studentima-grada-slatine-2026",
+    "upute_za_prijavu": "",
+    "url": "https://www.slatina.hr/",
+    "uvjeti": "Učenici i studenti s područja Grada Slatine. Tekst ne navodi dodatne uvjete.",
+    "zadnji_put": "2026-11-30",
+    "zasto_rucno": "",
+    "zupanija": "Virovitičko-podravska županija"
+  },
   "www.slavonski-brod.hr/gradska-uprava-2/javni-pozivi-natjecaji/17343-natjecaj-za-prikupljanje-zahtjeva-za-dodjelu-stipendija-grada-slavonskog-broda-za-ucenike-koji-se-obrazuju-za-deficitarna-zanimanja-s-podrucja-grada-slavonskog-broda-za-skolsku-2027-2027-godinu|2026-10-31": {
     "iznos": "60,00 eura neto mjesečno",
     "iznos_je_fond": false,
@@ -3878,7 +3989,7 @@
     "upute_za_prijavu": "Pripremite dokaze potrebne za odabranu kategoriju (Rektorova i Dekanova nagrada, potvrde o znanstvenom radu, umjetničkim nagradama, sportskim kategorizacijama ili socijalnom statusu) | Prijavite se elektroničkim identitetom (AAI@EduHr) na www.unizg.hr/stipendije | Unesite podatke i priložite skenirane potvrde u aplikaciju od 16. studenoga 2026. do 7. prosinca 2026. do 12 sati | Pratite privremenu rang-listu na mrežnoj stranici Sveučilišta | Prigovor podnesite u roku od tri dana od objave na stipendije@unizg.hr",
     "url": "https://www.unizg.hr/studiji-i-studiranje/upisi-stipendije-priznavanja/stipendije/",
     "uvjeti": "Redoviti studenti sveučilišnih i stručnih prijediplomskih, diplomskih i integriranih studija Sveučilišta u Zagrebu. Prosjek ocjena najmanje 4,0 (3,0 za kategoriju D) i prijava moguća samo u jednoj od pet kategorija (A–E).",
-    "zadnji_put": "2026-11-27",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "",
     "zupanija": ""
   },
@@ -3932,8 +4043,8 @@
       }
     ],
     "izvor_naziv": "Grad Virovitica — stipendije",
-    "napomena": "Iznos je 200,00 eura mjesečno po studentu, a isplaćuje se svih 12 mjeseci do završetka posljednjeg semestra studija. Poveznica na tekst natječaja i obrazac nije navedena kao URL, pa je označena riječju OVDJE u tekstu.",
-    "naslov": "15 novih studentskih stipendija",
+    "napomena": "Iznos od 200 eura odnosi se na jednog studenta mjesečno, a ne na ukupni proračun. Stipendija se prima svih 12 mjeseci u godini do završetka posljednjeg semestra studija. Tekst je objavljen 26. studenoga 2026., a prijave su otvorene do 4. prosinca.",
+    "naslov": "Studentske stipendije Grada Virovitice",
     "podrucje": "Virovitica",
     "potvrda": "",
     "poveznica": "https://www.virovitica.hr/2026/11/grad-virovitica-raspisao-je-natjecaj-za-15-novih-studentskih-stipendija-2/",
@@ -3942,10 +4053,10 @@
     "rok_tekst": "u roku od 8 dana od objave natječaja u „Virovitičkom listu“ (do 4. prosinca)",
     "rucni": false,
     "slug": "virovitica-15-novih-studentskih-stipendija-2026",
-    "upute_za_prijavu": "Preuzmite tekst natječaja, uvjete i obrazac prijave (poveznica OVDJE) | Ispunite obrazac prijave | Podnesite prijavu isključivo elektroničkim putem u sustavu SOM – natječaji u roku od 8 dana od objave | Pitanja uputite Upravnom odjelu za društvene djelatnosti na anja.dursot@virovitica.hr",
+    "upute_za_prijavu": "Preuzmite tekst natječaja, uvjete, kriterije i obrazac prijave na poveznici OVDJE | Prijavu podnesite isključivo elektroničkim putem u sustavu SOM – natječaji | Prijavu podnesite u roku od 8 dana od objave natječaja u Virovitičkom listu (do 4. prosinca) | Pitanja uputite Upravnom odjelu za društvene djelatnosti na anja.dursot@virovitica.hr",
     "url": "https://www.virovitica.hr/",
-    "uvjeti": "Stipendije su namijenjene studentima s područja Grada Virovitice za akademsku godinu 2026./2027. Detaljni uvjeti i kriteriji nalaze se u tekstu natječaja i obrascu koji se preuzimaju s poveznice na stranici.",
-    "zadnji_put": "2026-11-27",
+    "uvjeti": "Stipendije su namijenjene studentima s područja grada Virovitice za akademsku godinu 2026./2027. Ukupno se dodjeljuje 15 stipendija: pet za studente prve godine i deset za studente viših godina studija.",
+    "zadnji_put": "2026-11-30",
     "zasto_rucno": "",
     "zupanija": "Virovitičko-podravska županija"
   },
