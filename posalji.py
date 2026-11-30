@@ -599,6 +599,11 @@ def obavijest(salji, proba):
         stanje = {"id": o["id"], "poslano": []}
     vec = set(stanje["poslano"])
     ljudi = kontakti(id_liste(LISTA))
+    # Obavijest samo za jednu zupaniju (npr. ispravak krivog maila).
+    if o.get("zupanija"):
+        cilj = bez_kvacica(o["zupanija"]).lower()
+        ljudi = [c for c in ljudi
+                 if bez_kvacica(c["zupanija"] or "").lower() == cilj]
     ostali = [c for c in ljudi if c.get("id") is not None and c["id"] not in vec]
     if not ostali:
         print(f"Obavijest '{o['id']}': dovršena, otišla je svima.")
