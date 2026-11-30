@@ -56,28 +56,41 @@ def _get(url, **params):
 
 
 def racun():
-    """(baza_api, ig_id, korisnicko_ime). Isproba poznate nacine redom."""
-    # 1) token za Instagram prijavu
-    k, d = _get(f"https://graph.instagram.com/{VERZIJA}/me",
-                fields="user_id,username")
-    if k == 200 and d.get("user_id"):
-        return f"https://graph.instagram.com/{VERZIJA}", str(d["user_id"]), d.get("username")
-    # 2) token za Facebook prijavu: Instagram racun preko stranice
-    k, d = _get(f"https://graph.facebook.com/{VERZIJA}/me/accounts",
-                fields="instagram_business_account{id,username}")
-    if k == 200:
+    """(baza_api, ig_id, korisnicko_ime).
+
+    Ako je postavljena tajna IG_USER_ID, koristi nju. Inace pokusava naci
+    racun iz tokena; svaki odgovor se ispisuje, da se vidi sto token smije."""
+    fb = f"https://graph.facebook.com/{VERZIJA}"
+    ig_id = (os.environ.get("IG_USER_ID") or "").strip()
+    if ig_id:
+        for baza in (fb, f"https://graph.instagram.com/{VERZIJA}"):
+            k, d = _get(f"{baza}/{ig_id}", fields="id,username")
+            print(f"  {baza.split('/')[2]} /{ig_id}: {k} {json.dumps(d, ensure_ascii=False)[:200]}")
+            if k == 200 and d.get("id"):
+                return baza, d["id"], d.get("username")
+        sys.exit("IG_USER_ID je postavljen, ali ga token ne vidi.")
+    pokusaji = [
+        (f"https://graph.instagram.com/{VERZIJA}/me", {"fields": "user_id,username"}),
+        (f"{fb}/me", {"fields": "id,name"}),
+        (f"{fb}/me/accounts", {"fields": "name,instagram_business_account{id,username}"}),
+        (f"{fb}/me/businesses", {"fields": "id,name,owned_instagram_accounts{id,username},"
+                                           "instagram_accounts{id,username}"}),
+    ]
+    for url, par in pokusaji:
+        k, d = _get(url, **par)
+        print(f"  {url.split('.com')[1]}: {k} {json.dumps(d, ensure_ascii=False)[:300]}")
+        if k != 200:
+            continue
+        if d.get("user_id"):
+            return f"https://graph.instagram.com/{VERZIJA}", str(d["user_id"]), d.get("username")
         for s in d.get("data", []):
             ig = s.get("instagram_business_account")
             if ig:
-                return f"https://graph.facebook.com/{VERZIJA}", ig["id"], ig.get("username")
-    # 3) system-user token: racuni koje je sustavski korisnik dobio
-    k, d = _get(f"https://graph.facebook.com/{VERZIJA}/me",
-                fields="id,name,instagram_accounts{id,username}")
-    if k == 200:
-        for ig in (d.get("instagram_accounts") or {}).get("data", []):
-            return f"https://graph.facebook.com/{VERZIJA}", ig["id"], ig.get("username")
-    print("Odgovor zadnjeg pokusaja:", k, json.dumps(d, ensure_ascii=False)[:500])
-    sys.exit("Iz tokena se ne da naci Instagram racun.")
+                return fb, ig["id"], ig.get("username")
+            for kljuc in ("owned_instagram_accounts", "instagram_accounts"):
+                for ig in (s.get(kljuc) or {}).get("data", []):
+                    return fb, ig["id"], ig.get("username")
+    sys.exit("Iz tokena se ne da naci Instagram racun — postavi tajnu IG_USER_ID.")
 
 
 # --------------------------------------------------------------- podaci ----
