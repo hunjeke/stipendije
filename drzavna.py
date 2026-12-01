@@ -647,7 +647,16 @@ def stranica(mapa, broj_izvora, vrijeme, zupanije=(), ukupno=0):
     # na njoj nije bilo nacina da ostavi mail.
     try:
         from obavijesti import poziv as _poziv_obavijesti
-        prijava = _poziv_obavijesti()
+        # Dok se ceka rang-lista, ljudi na ovu stranicu dolaze po rezultate,
+        # pa poziv obecava upravo to (mail o rang-listi ide svim pretplatnicima).
+        if OTVOREN and ROK_ISO and date.today().isoformat() > ROK_ISO:
+            prijava = _poziv_obavijesti(
+                naslov="Javimo ti čim izađe rang-lista",
+                opis="Ostavi mail i odaberi županiju: javljamo ti rezultate "
+                     "državne stipendije, a poslije i natječaje za tvoj grad "
+                     "i županiju. Ne šaljemo ništa drugo.")
+        else:
+            prijava = _poziv_obavijesti()
     except Exception:
         prijava = ""
 
