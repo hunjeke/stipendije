@@ -1678,6 +1678,7 @@ def main():
     # na obicnu, pa bi osam mjeseci u godini stranica imala sto reci samo o
     # onome sto je bas tad otvoreno.
     from natjecaji import (ucitaj_arhiv, spremi_arhiv, azuriraj,
+                           dopuni_rezultate,
                            slug_natjecaja, stranica as stranica_natjecaja)
     from stranice import slug as _slug_zup
     arhiv = ucitaj_arhiv()
@@ -1688,6 +1689,10 @@ def main():
     # stipendije.hr bi tvrdio da je rok za STEM 25.10., a stvarni je 11.11.
     novih_natjecaja = azuriraj(
         arhiv, [t for t in otvorene if not opisna_stranica(t[0])])
+    # Rezultati (rang-liste) za zatvorene natjecaje ove skolske godine.
+    rez = dopuni_rezultate(arhiv, [t[0] for t in otvorene + zatvorene])
+    if rez:
+        print(f"  rezultati dopisani: {rez}")
     # Isti popravci i nad zapisima koji su u arhiv usli prije njih. Arhiv
     # cuva podrucje kakvo je bilo pri upisu, pa bi tri zagrebacke zupanijske
     # stipendije ostale pod Velikom Goricom, Vrbovcem i Jastrebarskim i
