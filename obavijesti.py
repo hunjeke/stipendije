@@ -706,7 +706,8 @@ def hvala(mapa, broj_izvora, vrijeme):
   <div class="koraci">
     <p>Otvori mail koji si upisao.</p>
     <p>Klikni na poveznicu u poruci.</p>
-    <p>Ako poruke nema za koju minutu, pogledaj u neželjenu poštu.</p>
+    <p>Ako poruke nema za koju minutu, pogledaj u neželjenu poštu (Spam),
+       a u Gmailu i u karticu Promocije.</p>
   </div>
   <a class="natrag" href="./">&larr; Natrag na natječaje</a>
 </div>
