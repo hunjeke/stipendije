@@ -2045,25 +2045,30 @@ def main():
     def podnozje_s_rokovima(*a, **k):
         return "<script>" + JS_ROKOVI + "</script>" + podnozje(*a, **k)
 
+    # Fokus je na mail listi (12/2026): popisne stranice uz WhatsApp nose i
+    # prijavu na mail, i to prvu.
+    def poziv_mail_kanal():
+        return __obavijesti_poziv() + poziv_kanal()
+
     from skupine import stranica as stranica_skupine
     for kljuc in ("ucenik", "student"):
         stranica_skupine(MAPA, kljuc, otvorene, zatvorene, za_koga, kartica,
                          oblik, glava, navigacija, podnozje_s_rokovima, izvora_ukupno,
-                         vrijeme, _slug_zup, adrese, poziv_kanal)
+                         vrijeme, _slug_zup, adrese, poziv_mail_kanal)
 
     from invaliditet import stranica as stranica_invaliditet
     stranica_invaliditet(MAPA, otvorene, zatvorene, kartica, oblik, glava,
                          navigacija, podnozje_s_rokovima, izvora_ukupno, vrijeme,
-                         adrese, poziv_kanal)
+                         adrese, poziv_mail_kanal)
 
     from teme import stranice as stranice_tema
     tematske = stranice_tema(MAPA, otvorene, zatvorene, kartica, oblik, glava,
                              navigacija, podnozje_s_rokovima, izvora_ukupno, vrijeme,
-                             adrese, poziv_kanal)
+                             adrese, poziv_mail_kanal)
     from rokovi import stranica as stranica_rokovi
     stranica_rokovi(MAPA, otvorene, kartica, oblik, glava, navigacija,
                     podnozje_s_rokovima, izvora_ukupno, vrijeme, iso_rok, adrese,
-                    poziv_kanal)
+                    poziv_mail_kanal)
     from vidra import stranica as stranica_vidra
     stranica_vidra(MAPA, arhiv, glava, navigacija, podnozje, izvora_ukupno,
                    vrijeme)
