@@ -90,7 +90,7 @@ jobs:
           # provjeriti prije slanja.
           BREVO_LISTA_ID: "3"
           BREVO_FOLDER_ID: "1"
-          BREVO_DNEVNO: "10000"   # Starter 10.000/mj (12/2026); besplatni plan je bio 300 dnevno
+          BREVO_DNEVNO: "300"
         run: |
           case "$NACIN" in
             proba)   python posalji.py ;;
