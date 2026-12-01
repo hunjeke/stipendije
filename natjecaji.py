@@ -449,6 +449,19 @@ def _strukturirano(z, naslov, pod, zup, slug_zup, opis, adresa):
         for d in (program, staze)))
 
 
+def _poziv_mail(zup):
+    """Blok s prijavom na mail; zupanija natjecaja je vec odabrana."""
+    try:
+        import obavijesti
+        blok = obavijesti.poziv("../")
+    except Exception:
+        return ""
+    if zup:
+        blok = blok.replace(f'<option value="{zup}">',
+                            f'<option value="{zup}" selected>', 1)
+    return blok
+
+
 def stranica(mapa, z, eur, iznos_polja_f, datumi_u_brojke, esc,
              glava, navigacija, podnozje, broj_izvora, vrijeme, slug_zup,
              poziv_kanal=None):
@@ -534,7 +547,9 @@ def stranica(mapa, z, eur, iznos_polja_f, datumi_u_brojke, esc,
                 f'{kamo}.</p>')
 
     # Tko cita istekli natjecaj najvise treba obavijest kad izade novi.
-    poziv = poziv_kanal() if poziv_kanal else ""
+    # Na stranicu natjecaja dolazi 16 % posjeta (pola s Googlea), a do 12/2026
+    # ondje nije bilo prijave na mail — samo WhatsApp.
+    poziv = _poziv_mail(zup or z.get("podrucje") or "") + (poziv_kanal() if poziv_kanal else "")
     put_gore = ""
     if zup and slug_zup:
         put_gore = (f' &rsaquo; <a href="../zupanija/{slug_zup}.html">'
