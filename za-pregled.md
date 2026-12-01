@@ -1,4 +1,4 @@
-# Za ručni pregled — 30.11.2026.
+# Za ručni pregled — 01.12.2026.
 
 Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni u mailu dok se ne upišu u rucni.json.
 
@@ -81,7 +81,7 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
 - **TVZ — obavijesti o stipendijama** — Studentske stipendije OIV
   - poveznica: https://www.tvz.hr/stipendije-oiv/
   - rok kako piše: Prijave su otvorene tijekom akademske godine 2026./2027.
-  - napomena: Stipendija se isplaćuje do redovitog završetka studija. Uz nju se nude mentorstvo, upoznavanje poslovanja tvrtke i zaposlenje nakon završetka studija. Točan datum isteka roka nije naveden, samo da su prijave otvorene tij
+  - napomena: Stipendija se isplaćuje do redovitog završetka studija. Uz stipendiju se nudi mentorstvo, podrška u profesionalnom razvoju i zaposlenje nakon završetka studija. Natječaj je objavljen kao PDF privitak. Točan način slanja 
 - **HNB — stipendiranje studenata** — Stipendije HNB-a u 2026.
   - poveznica: https://www.hnb.hr/documents/20182/2741631/h-obavijest-gdpr.pdf/e96235ed-c69f-8389-9d25-20a1c55c864d?t=1593409892919
   - rok kako piše: —
