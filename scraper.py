@@ -506,6 +506,42 @@ def natjecaj_poveznice(html, baza, maks=2):
     return kandidati
 
 
+# Rezultati natjecaja (rang-liste, bodovne liste). Ljudi ih traze na Googleu
+# ("obz stipendije rezultati", "grad osijek stipendije rezultati"), a dosad
+# ih stranica zatvorenog natjecaja nije pokazivala. Prihvaca se samo
+# poveznica koja nosi OVU skolsku godinu ("2026./2027.", "2026-2027"), da se
+# lanjska lista ne pokaze kao ovogodisnja (12/2026).
+REZ_RIJECI = ("rang", "rezultat", "bodovn", "konacn", "privremen",
+              "lista za stipend", "liste za stipend", "odluka o dodjeli",
+              "odluku o dodjeli")
+
+
+def rezultati_poveznica(html, baza, danas=None):
+    """Vrati (url, tekst) poveznice na rezultate ove skolske godine ili (None, None)."""
+    if not html:
+        return None, None
+    danas = danas or date.today()
+    y = danas.year if danas.month >= 9 else danas.year - 1
+    god = re.compile(rf"{y}\s*[./-]+\s*(?:20)?{(y + 1) % 100:02d}(?!\d)")
+    for m in re.finditer(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',
+                         html, re.I | re.S):
+        href, tekst = m.group(1), m.group(2)
+        if href.lower().startswith(("#", "mailto:", "tel:", "javascript:")):
+            continue
+        cist_tekst = re.sub(r"\s+", " ", html_lib.unescape(
+            re.sub(r"<[^>]+>", " ", tekst))).strip()
+        spoj = bez_kvacica(cist_tekst) + " " + bez_kvacica(href).replace("-", " ")
+        spoj_god = bez_kvacica(cist_tekst) + " " + bez_kvacica(href)
+        if not _o_stipendiji(spoj):
+            continue
+        if not any(k in spoj for k in REZ_RIJECI):
+            continue
+        if not god.search(spoj_god):
+            continue
+        return urljoin(baza, href), cist_tekst[:160]
+    return None, None
+
+
 # Kad se trazi IZNOS, "odluka" vise nije razlog za preskakanje. Iznosi
 # gradskih i zupanijskih stipendija redovito stoje u zasebnom dokumentu
 # imena "Odluka o vrsti, broju i mjesecnom iznosu stipendija" — a njega je
@@ -1810,6 +1846,10 @@ def main():
         # da javi rokove koje nitko nije procitao nego su izvedeni.
         if extracted.get("_rok_izracunat"):
             r["_rok_izracunat"] = extracted["_rok_izracunat"]
+        rez_url, rez_tekst = rezultati_poveznica(sirovi, url)
+        if rez_url:
+            r["rezultati_url"], r["rezultati_tekst"] = rez_url, rez_tekst
+            print(f"  + rezultati: {rez_tekst}")
         # Natjecaj koji je jucer bio otvoren, a danas ga citanje ne vidi, ne
         # smije nestati dok mu rok ne prode — vidi zadrzi_ako_je_nestao.
         r, zadrzan = zadrzi_ako_je_nestao(r, prethodno.get(url))
