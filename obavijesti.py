@@ -116,6 +116,180 @@ ZUPANIJE = [
     "Zagrebačka županija",
 ]
 
+
+# Visoka ucilista za polje FAKULTET u prijavi. Izvor: postani-student.hr
+# (popis sastavnica i ucilista, 12/2026); zajednicki studiji nekoliko
+# fakulteta izostavljeni.
+FAKULTETI = [
+    'Agronomski fakultet Sveučilišta u Zagrebu',
+    'Akademija dramske umjetnosti Sveučilišta u Zagrebu',
+    'Akademija likovnih umjetnosti Sveučilišta u Zagrebu',
+    'Akademija primijenjenih umjetnosti',
+    'Akademija za umjetnost i kulturu u Osijeku',
+    'Arhitektonski fakultet Sveučilišta u Zagrebu',
+    'Biotehnički odjel Sveučilišta u Slavonskom Brodu',
+    'Edukacijsko-rehabilitacijski fakultet Sveučilišta u Zagrebu',
+    'EFFECTUS veleučilište',
+    'Ekonomski fakultet Sveučilišta u Dubrovniku',
+    'Ekonomski fakultet Sveučilišta u Osijeku',
+    'Ekonomski fakultet Sveučilišta u Rijeci',
+    'Ekonomski fakultet Sveučilišta u Splitu',
+    'Ekonomski fakultet Sveučilišta u Zagrebu',
+    'Evanđeosko teološko veleučilište',
+    'Fakultet agrobiotehničkih znanosti Osijek',
+    'Fakultet biotehnologije i razvoja lijekova Sveučilišta u Rijeci',
+    'Fakultet dentalne medicine Sveučilišta u Rijeci',
+    'Fakultet ekonomije i turizma Dr. Mijo Mirković u Puli',
+    'Fakultet elektrotehnike i primijenjenog računarstva Sveučilišta u Dubrovniku',
+    'Fakultet elektrotehnike i računarstva Sveučilišta u Zagrebu',
+    'Fakultet elektrotehnike, računarstva i informacijskih tehnologija Osijek',
+    'Fakultet elektrotehnike, strojarstva i brodogradnje Sveučilišta u Splitu',
+    'Fakultet filozofije i religijskih znanosti',
+    'Fakultet građevinarstva, arhitekture i geodezije Sveučilišta u Splitu',
+    'Fakultet hrvatskih studija Sveučilišta u Zagrebu',
+    'Fakultet informatike i digitalnih tehnologija Sveučilišta u Rijeci',
+    'Fakultet informatike u Puli',
+    'Fakultet kemijskog inženjerstva i tehnologije Sveučilišta u Zagrebu',
+    'Fakultet organizacije i informatike u Varaždinu Sveučilišta u Zagrebu',
+    'Fakultet političkih znanosti Sveučilišta u Zagrebu',
+    'Fakultet primijenjene matematike i informatike',
+    'Fakultet prirodnih znanosti u Puli',
+    'Fakultet prometnih znanosti Sveučilišta u Zagrebu',
+    'Fakultet strojarstva i brodogradnje Sveučilišta u Zagrebu',
+    'Fakultet šumarstva i drvne tehnologije',
+    'Fakultet turizma i ruralnog razvoja u Požegi Sveučilišta u Osijeku',
+    'Fakultet za dentalnu medicinu i zdravstvo Osijek',
+    'Fakultet za fiziku Sveučilišta u Rijeci',
+    'Fakultet za forenzičke znanosti bez pravne osobnosti Sveučilišta u Splitu',
+    'Fakultet za matematiku Sveučilišta u Rijeci',
+    'Fakultet za medije i odnose s javnošću Sveučilišta u Dubrovniku',
+    'Fakultet za menadžment u turizmu i ugostiteljstvu Sveučilišta u Rijeci',
+    'Fakultet za odgojne i obrazovne znanosti Sveučilišta u Osijeku',
+    'Fakultet za odgojne i obrazovne znanosti u Puli',
+    'Fakultet zdravstvenih studija Sveučilišta u Rijeci',
+    'Fakultet zdravstvenih znanosti Sveučilišta u Splitu',
+    'Fakultet znanosti o moru bez pravne osobnosti Sveučilišta u Splitu',
+    'Farmaceutsko-biokemijski fakultet Sveučilišta u Zagrebu',
+    'Filozofski fakultet Sveučilišta u Osijeku',
+    'Filozofski fakultet Sveučilišta u Rijeci',
+    'Filozofski fakultet Sveučilišta u Zagrebu',
+    'Filozofski fakultet u Puli',
+    'Filozofski fakultet u Splitu',
+    'Geodetski fakultet Sveučilišta u Zagrebu',
+    'Geotehnički fakultet Sveučilišta u Zagrebu',
+    'Građevinski fakultet Sveučilišta u Rijeci',
+    'Građevinski fakultet Sveučilišta u Zagrebu',
+    'Građevinski i arhitektonski fakultet Sveučilišta u Osijeku',
+    'Grafički fakultet Sveučilišta u Zagrebu',
+    'Hrvatsko katoličko sveučilište u Zagrebu',
+    'Istarsko veleučilište',
+    'Katolički bogoslovni fakultet Sveučilišta u Splitu',
+    'Katolički bogoslovni fakultet Sveučilišta u Zagrebu',
+    'Katolički bogoslovni fakultet u Đakovu Sveučilišta u Osijeku',
+    'Kemijsko-tehnološki fakultet Sveučilišta u Splitu',
+    'Kineziološki fakultet Sveučilišta u Osijeku',
+    'Kineziološki fakultet Sveučilišta u Splitu',
+    'Kineziološki fakultet Sveučilišta u Zagrebu',
+    'Libertas Međunarodno sveučilište',
+    'Medicinski fakultet Sveučilišta u Osijeku',
+    'Medicinski fakultet Sveučilišta u Rijeci',
+    'Medicinski fakultet Sveučilišta u Splitu',
+    'Medicinski fakultet Sveučilišta u Zagrebu',
+    'Medicinski fakultet u Puli',
+    'Metalurški fakultet Sveučilišta u Zagrebu',
+    'MUP - Veleučilište kriminalistike i javne sigurnosti',
+    'Muzička akademija Sveučilišta u Zagrebu',
+    'Muzička akademija u Puli',
+    'Odjel društveno-humanističkih znanosti Sveučilišta u Slavonskom Brodu',
+    'Odjel za anglistiku Sveučilišta u Zadru',
+    'Odjel za arheologiju Sveučilišta u Zadru',
+    'Odjel za biologiju Sveučilišta u Osijeku',
+    'Odjel za ekologiju, agronomiju i akvakulturu Sveučilišta u Zadru',
+    'Odjel za ekonomiju Sveučilišta u Zadru',
+    'Odjel za etnologiju i antropologiju Sveučilišta u Zadru',
+    'Odjel za filozofiju Sveučilišta u Zadru',
+    'Odjel za fiziku Sveučilišta u Osijeku',
+    'Odjel za francuske i frankofonske studije Sveučilišta u Zadru',
+    'Odjel za geografiju Sveučilišta u Zadru',
+    'Odjel za germanistiku Sveučilišta u Zadru',
+    'Odjel za hispanistiku i iberske studije Sveučilišta u Zadru',
+    'Odjel za informacijske znanosti i tehnologije Sveučilišta u Zadru',
+    'Odjel za izobrazbu učitelja i odgojitelja Sveučilišta u Zadru',
+    'Odjel za kemiju Sveučilišta u Osijeku',
+    'Odjel za klasičnu filologiju Sveučilišta u Zadru',
+    'Odjel za kroatistiku Sveučilišta u Zadru',
+    'Odjel za lingvistiku Sveučilišta u Zadru',
+    'Odjel za nastavničke studije u Gospiću',
+    'Odjel za pedagogiju Sveučilišta u Zadru',
+    'Odjel za povijest Sveučilišta u Zadru',
+    'Odjel za povijest umjetnosti Sveučilišta u Zadru',
+    'Odjel za primijenjene komunikacijske znanosti Sveučilišta u Zadru',
+    'Odjel za primijenjenu ekologiju Sveučilišta u Dubrovniku',
+    'Odjel za psihologiju Sveučilišta u Zadru',
+    'Odjel za rusistiku Sveučilišta u Zadru',
+    'Odjel za sociologiju Sveučilišta u Zadru',
+    'Odjel za talijanistiku Sveučilišta u Zadru',
+    'Odjel za zdravstvene studije Sveučilišta u Dubrovniku',
+    'Odjel za zdravstvene studije Sveučilišta u Zadru',
+    'Pomorski fakultet Sveučilišta u Dubrovniku',
+    'Pomorski fakultet Sveučilišta u Rijeci',
+    'Pomorski fakultet Sveučilišta u Splitu',
+    'Pomorski odjel Sveučilišta u Zadru',
+    'Poslovno veleučilište Zagreb',
+    'Pravni fakultet Sveučilišta u Osijeku',
+    'Pravni fakultet Sveučilišta u Rijeci',
+    'Pravni fakultet Sveučilišta u Splitu',
+    'Pravni fakultet Sveučilišta u Zagrebu',
+    'Prehrambeno tehnološki fakultet Sveučilišta u Osijeku',
+    'Prehrambeno-biotehnološki fakultet Sveučilišta u Zagrebu',
+    'Prirodoslovno-matematički fakultet Sveučilišta u Splitu',
+    'Prirodoslovno-matematički fakultet Sveučilišta u Zagrebu',
+    'RIT Croatia',
+    'Rudarsko-geološko-naftni fakultet Sveučilišta u Zagrebu',
+    'Stomatološki fakultet Sveučilišta u Zagrebu',
+    'Strojarski fakultet Sveučilišta u Slavonskom Brodu',
+    'Sveučilišni centar za protestantsku teologiju Matija Vlačić Ilirik',
+    'Sveučilišni odjel za stručne studije',
+    'Sveučilište Algebra Bernays',
+    'Sveučilište Josipa Jurja Strossmayera u Osijeku',
+    'Sveučilište Jurja Dobrile u Puli',
+    'Sveučilište obrane i sigurnosti "Dr. Franjo Tuđman"',
+    'Sveučilište Sjever',
+    'Sveučilište u Dubrovniku',
+    'Sveučilište u Rijeci',
+    'Sveučilište u Slavonskom Brodu',
+    'Sveučilište u Splitu',
+    'Sveučilište u Zadru',
+    'Sveučilište u Zagrebu',
+    'Sveučilište VERN',
+    'Tehnički fakultet Sveučilišta u Rijeci',
+    'Tehnički fakultet u Puli',
+    'Tehnički odjel Sveučilišta u Slavonskom Brodu',
+    'Tehničko veleučilište u Zagrebu',
+    'Tekstilno-tehnološki fakultet Sveučilišta u Zagrebu',
+    'Teološko-katehetski odjel Sveučilišta u Zadru',
+    'Učiteljski fakultet Sveučilišta u Rijeci',
+    'Učiteljski fakultet Sveučilišta u Zagrebu',
+    'Umjetnička akademija Sveučilišta u Splitu',
+    'Veleučilište "Lavoslav Ružička" u Vukovaru',
+    'Veleučilište "Nikola Tesla" u Gospiću',
+    'Veleučilište Aspira',
+    'Veleučilište Ivanić-Grad',
+    'Veleučilište PAR',
+    'Veleučilište s pravom javnosti BALTAZAR ZAPREŠIĆ',
+    'Veleučilište studija sigurnosti',
+    'Veleučilište u Bjelovaru',
+    'Veleučilište u Karlovcu',
+    'Veleučilište u Križevcima',
+    'Veleučilište u Rijeci',
+    'Veleučilište u Šibeniku',
+    'Veleučilište u Virovitici',
+    'Veleučilište Velika Gorica',
+    'Veterinarski fakultet Sveučilišta u Zagrebu',
+    'Zagrebačka škola ekonomije i managementa',
+    'Zdravstveno veleučilište u Zagrebu',
+]
+
 CSS = """
 .ob{padding:2.6rem 0 0;max-width:46rem}
 .ob h1{font-size:clamp(1.7rem,5vw,2.3rem);margin-bottom:.6rem}
@@ -128,10 +302,10 @@ CSS = """
 .obr label{display:block;font-size:.84rem;font-weight:600;color:var(--tinta);
   margin:0 0 .3rem}
 .obr .red{margin-bottom:1rem}
-.obr input[type=email],.obr input[name=GRAD],.obr select{width:100%;font-family:"Plex",sans-serif;
+.obr input[type=email],.obr input[name=GRAD],.obr input[name=FAKULTET],.obr select{width:100%;font-family:"Plex",sans-serif;
   font-size:.95rem;padding:.65rem .7rem;border:1px solid var(--linija);
   background:var(--papir);color:var(--tinta)}
-.obr input[type=email]:focus,.obr input[name=GRAD]:focus,.obr select:focus{outline:2px solid var(--plava);
+.obr input[type=email]:focus,.obr input[name=GRAD]:focus,.obr input[name=FAKULTET]:focus,.obr select:focus{outline:2px solid var(--plava);
   outline-offset:-1px}
 .obr button{width:100%;background:var(--plava);color:#fff;border:0;
   font-family:"Plex",sans-serif;font-weight:600;font-size:.98rem;
@@ -189,6 +363,7 @@ def _skripta_grad():
   if(window.__gradSpojen) return;
   window.__gradSpojen = true;
   var MJESTA = __MJESTA__;
+  var FAKULTETI = __FAKULTETI__;
   var brojac = 0;
 
   function gol(s){
@@ -204,6 +379,7 @@ def _skripta_grad():
 
   // Padajuci prijedlozi dok se tipka; usporeduje bez kvacica i velikih
   // slova, a naziv koji pocinje upisanim ide prvi.
+  var SITNE = ["i", "u", "o", "s", "za", "na", "bez", "dr."];
   function predlozi(polje, dohvati){
     var omot = polje.parentNode;
     omot.style.position = "relative";
@@ -219,13 +395,28 @@ def _skripta_grad():
       var q = gol(polje.value), lst = dohvati() || [];
       ul.innerHTML = ""; akt = -1;
       if(!q){ zatvori(); return; }
-      var prvi = [], ostali = [];
+      var prvi = [], drugi = [], ostali = [];
+      var qr = q.split(" ");
       for(var i=0;i<lst.length;i++){
-        var g = gol(lst[i]);
-        if(g.indexOf(q) === 0) prvi.push(lst[i]);
+        var g = gol(lst[i]), rijeci = g.split(/[\s\-"]+/);
+        if(g.indexOf(q) === 0){ prvi.push(lst[i]); continue; }
+        // svaka upisana rijec je pocetak neke rijeci u nazivu
+        // ("ekonomski zag"), ili kratica od pocetnih slova ("fer", "pmf")
+        var sve = true;
+        for(var k=0;k<qr.length && sve;k++){
+          var ima = false;
+          for(var m=0;m<rijeci.length;m++)
+            if(rijeci[m].indexOf(qr[k]) === 0){ ima = true; break; }
+          sve = ima;
+        }
+        var krat = "";
+        for(var m=0;m<rijeci.length;m++)
+          if(rijeci[m] && SITNE.indexOf(rijeci[m]) < 0) krat += rijeci[m][0];
+        if(sve || (q.length > 1 && qr.length === 1 && krat.indexOf(q) === 0))
+          drugi.push(lst[i]);
         else if(g.indexOf(q) > 0) ostali.push(lst[i]);
       }
-      var nadeno = prvi.concat(ostali).slice(0, 8);
+      var nadeno = prvi.concat(drugi, ostali).slice(0, 8);
       if(!nadeno.length){ zatvori(); return; }
       for(var j=0;j<nadeno.length;j++){
         var li = document.createElement("li");
@@ -297,6 +488,29 @@ def _skripta_grad():
       return false;
     }
 
+    // Fakultet: samo za studente; prijedlozi s popisa, a upis koji se
+    // poklopi bez kvacica pretvara se u sluzbeni naziv.
+    var fak = obr.querySelector("input[name=FAKULTET]");
+    var tip = obr.querySelector("select[name=TIP]");
+    if(fak && tip){
+      var fred = fak.closest("[data-fakultet]") || fak;
+      predlozi(fak, function(){ return FAKULTETI; });
+      var tipPromjena = function(){
+        var da = tip.value === "student" || tip.value === "oba";
+        if(da) fred.removeAttribute("hidden");
+        else { fred.setAttribute("hidden", ""); fak.value = ""; }
+      };
+      tip.addEventListener("change", tipPromjena);
+      tipPromjena();
+      fak.addEventListener("blur", function(){
+        var v = (fak.value || "").trim();
+        for(var i=0;i<FAKULTETI.length;i++){
+          if(gol(FAKULTETI[i]) === gol(v)){ fak.value = FAKULTETI[i]; return; }
+        }
+        fak.value = v;
+      });
+    }
+
     zup.addEventListener("change", osvjezi);
     grad.addEventListener("input", function(){ grad.setCustomValidity(""); });
     grad.addEventListener("blur", sredi);
@@ -313,7 +527,8 @@ def _skripta_grad():
   var sve = document.querySelectorAll("select[name=ZUPANIJA]");
   for(var i=0;i<sve.length;i++) spoji(sve[i]);
 })();
-</script>""".replace("__MJESTA__", json.dumps(MJESTA, ensure_ascii=False))
+</script>""".replace("__MJESTA__", json.dumps(MJESTA, ensure_ascii=False)).replace(
+        "__FAKULTETI__", json.dumps(FAKULTETI, ensure_ascii=False))
 
 
 def _opcije():
@@ -374,6 +589,14 @@ def obrazac():
       <option value="student">Student</option>
       <option value="oba">I jedno i drugo me zanima</option>
     </select>
+  </div>
+  <div class="red" data-fakultet hidden>
+    <label for="FAKULTET">Fakultet ili veleučilište
+      <span class="neo">— nije obavezno</span></label>
+    <input id="FAKULTET" name="FAKULTET" type="text" autocomplete="off"
+           placeholder="Počni tipkati, npr. Ekonomski">
+    <p class="pom">Po njemu ti javljamo i stipendije tvrtki i zaklada za
+      tvoj studij.</p>
   </div>
   <div class="pristanak">
     <input type="checkbox" id="pristanak" required>
@@ -524,7 +747,7 @@ def skocni():
 .sk b{{display:block;font-family:"Bricolage",sans-serif;font-weight:800;
   font-size:1.2rem;letter-spacing:-.015em;margin-bottom:.3rem;padding-right:1.6rem}}
 .sk .sk-p{{font-size:.89rem;color:var(--tinta-2);line-height:1.5;margin:0 0 1rem}}
-.sk input[type=email],.sk input[name=GRAD],.sk select{{width:100%;font-family:"Plex",sans-serif;
+.sk input[type=email],.sk input[name=GRAD],.sk input[name=FAKULTET],.sk select{{width:100%;font-family:"Plex",sans-serif;
   font-size:.95rem;padding:.62rem .7rem;margin-bottom:.6rem;
   border:1px solid var(--linija);background:var(--karta);color:var(--tinta)}}
 .sk button[type=submit]{{width:100%;background:var(--plava);color:#fff;border:0;
@@ -567,6 +790,11 @@ def skocni():
         <option value="student">Student</option>
         <option value="oba">Oboje me zanima</option>
       </select>
+      <div class="red" data-fakultet hidden>
+        <input name="FAKULTET" type="text" autocomplete="off"
+               aria-label="Fakultet ili veleučilište"
+               placeholder="Fakultet (nije obavezno)">
+      </div>
       <!-- Brevo ocekuje oba. email_address_check je zamka za robote i mora
            ostati prazno; covjek ga ne vidi, robot ga popuni i prijava otpada.
            locale je ono sto njihov obrazac salje, pa saljemo isto. -->
