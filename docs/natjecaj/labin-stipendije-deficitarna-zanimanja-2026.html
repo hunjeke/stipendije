@@ -219,6 +219,33 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 <a class="izlaz" href="https://labin.hr/javna-nabava-i-natjecaji/natjecaj/natjecaj-za-stipendiranje-ucenika-i-studenata-deficitarna-zanimanja-sk-ak-god-2026-2027" target="_blank" rel="noopener">Otvori službeni natječaj &rarr;</a>
 
 <style>
+.obp{margin:1.6rem 0 .4rem;border:1.5px solid var(--tinta);background:var(--karta);
+  padding:1.1rem 1.15rem}
+.obp b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;
+  font-size:1.08rem;letter-spacing:-.012em;margin-bottom:.2rem}
+.obp span{display:block;font-size:.88rem;color:var(--tinta-2);margin-bottom:.9rem}
+.obp form{display:flex;gap:.6rem;flex-wrap:wrap}
+.obp select,.obp input[name=GRAD]{flex:1;min-width:13rem;font-family:"Plex",sans-serif;font-size:.92rem;
+  padding:.6rem .7rem;border:1px solid var(--linija);background:var(--papir);
+  color:var(--tinta)}
+.obp button{background:var(--plava);color:#fff;border:0;font-family:"Plex",sans-serif;
+  font-weight:600;font-size:.92rem;padding:.6rem 1.1rem;cursor:pointer;
+  white-space:nowrap}
+.obp button:hover{filter:brightness(1.12)}
+@media(max-width:600px){.obp button{width:100%}}
+</style>
+<aside class="obp">
+  <b>Javi mi kad izađe natječaj za mene</b>
+  <span>Odaberi županiju i dobivaš mail samo kad se otvori natječaj koji te
+    se tiče. Ne šaljemo ništa drugo.</span>
+  <form action="../prijava-obavijesti.html" method="GET">
+    <select name="z" aria-label="Županija">
+      <option value="">Odaberi županiju</option>
+      <option value="Bjelovarsko-bilogorska županija">Bjelovarsko-bilogorska županija</option><option value="Brodsko-posavska županija">Brodsko-posavska županija</option><option value="Dubrovačko-neretvanska županija">Dubrovačko-neretvanska županija</option><option value="Grad Zagreb">Grad Zagreb</option><option value="Istarska županija" selected>Istarska županija</option><option value="Karlovačka županija">Karlovačka županija</option><option value="Koprivničko-križevačka županija">Koprivničko-križevačka županija</option><option value="Krapinsko-zagorska županija">Krapinsko-zagorska županija</option><option value="Ličko-senjska županija">Ličko-senjska županija</option><option value="Međimurska županija">Međimurska županija</option><option value="Osječko-baranjska županija">Osječko-baranjska županija</option><option value="Požeško-slavonska županija">Požeško-slavonska županija</option><option value="Primorsko-goranska županija">Primorsko-goranska županija</option><option value="Sisačko-moslavačka županija">Sisačko-moslavačka županija</option><option value="Splitsko-dalmatinska županija">Splitsko-dalmatinska županija</option><option value="Šibensko-kninska županija">Šibensko-kninska županija</option><option value="Varaždinska županija">Varaždinska županija</option><option value="Virovitičko-podravska županija">Virovitičko-podravska županija</option><option value="Vukovarsko-srijemska županija">Vukovarsko-srijemska županija</option><option value="Zadarska županija">Zadarska županija</option><option value="Zagrebačka županija">Zagrebačka županija</option>
+    </select>
+    <button type="submit">Dalje</button>
+  </form>
+</aside><style>
 .kanal{margin:1.6rem 0 .4rem;border:1.5px solid var(--tinta);background:var(--karta);
   padding:1.1rem 1.15rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .kanal-txt{flex:1;min-width:15rem}
