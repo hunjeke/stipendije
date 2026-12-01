@@ -616,7 +616,9 @@ def obrazac():
 </form>""" + _skripta_grad() + _PRESELEKT
 
 
-def poziv(put=""):
+def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
+          opis="Odaberi županiju i dobivaš mail samo kad se otvori natječaj "
+               "koji te se tiče. Ne šaljemo ništa drugo."):
     """Kratki blok s poveznicom na stranicu prijave. Ide na naslovnicu i
     zupanijske stranice. Nosi vlastiti stil jer te stranice imaju drugi CSS."""
     if not BREVO_FORMA:
@@ -638,9 +640,8 @@ def poziv(put=""):
 @media(max-width:600px){{.obp button{{width:100%}}}}
 </style>
 <aside class="obp">
-  <b>Javi mi kad izađe natječaj za mene</b>
-  <span>Odaberi županiju i dobivaš mail samo kad se otvori natječaj koji te
-    se tiče. Ne šaljemo ništa drugo.</span>
+  <b>{naslov}</b>
+  <span>{opis}</span>
   <form action="{put}prijava-obavijesti.html" method="GET">
     <select name="z" aria-label="Županija">
       <option value="">Odaberi županiju</option>
