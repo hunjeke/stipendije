@@ -238,6 +238,29 @@ def azuriraj(arhiv, otvorene):
     return novih
 
 
+def dopuni_rezultate(arhiv, zapisi, danas=None):
+    """Zatvorenom natjecaju ove skolske godine dopise poveznicu na rezultate.
+
+    azuriraj() dira samo otvorene natjecaje, a rezultati izlaze kad je rok
+    vec prosao. Zato se poveznica koju je scraper nasao na stranici izvora
+    (rezultati_url) ovdje prenosi na arhivske zapise s istog izvora."""
+    danas = danas or date.today()
+    y = danas.year if danas.month >= 9 else danas.year - 1
+    od = f"{y}-07-01"
+    n = 0
+    for r in zapisi:
+        ru = r.get("rezultati_url")
+        if not ru:
+            continue
+        for z in arhiv.values():
+            if (z.get("url") == r.get("url") and (z.get("rok_iso") or "") >= od
+                    and z.get("rezultati_url") != ru):
+                z["rezultati_url"] = ru
+                z["rezultati_tekst"] = r.get("rezultati_tekst") or ""
+                n += 1
+    return n
+
+
 # --- stranica pojedinog natjecaja -----------------------------------------
 
 CSS = """
@@ -520,6 +543,16 @@ def stranica(mapa, z, eur, iznos_polja_f, datumi_u_brojke, esc,
         stanje = '<span class="stanje-n zat">Rok je istekao</span>'
         gumb = (f'<a class="izlaz" href="{esc(veza)}" target="_blank" '
                 f'rel="noopener">Službena stranica &rarr;</a>') if veza else ""
+        if z.get("rezultati_url"):
+            stanje = ('<span class="stanje-n zat">Rok je istekao · '
+                      'rezultati su objavljeni</span>')
+            gumb = (f'<a class="izlaz" href="{esc(z["rezultati_url"])}" '
+                    f'target="_blank" rel="noopener">Pogledaj rezultate '
+                    f'(rang-listu) &rarr;</a>'
+                    + (f'<p class="upoz-n">Objavljeno: '
+                       f'{esc(z.get("rezultati_tekst") or "")}</p>'
+                       if z.get("rezultati_tekst") else "")
+                    + gumb)
         # Istekli natjecaj vodi na svoju zupaniju, ne na naslovnicu.
         #
         # Stranica natjecaja zivi jednu sezonu: rok prode, iduce godine
@@ -556,6 +589,13 @@ def stranica(mapa, z, eur, iznos_polja_f, datumi_u_brojke, esc,
                     f'{esc(zup)}</a>')
 
     naslov_seo = _naslov_za_google(naslov, pod, z.get("rok_iso"), otvoren)
+    # Ljudi traze "... stipendije rezultati"; kad su objavljeni, to ide u naslov.
+    if not otvoren and z.get("rezultati_url"):
+        kraj = " | stipendije.hr"
+        osnova = naslov_seo[:-len(kraj)] if naslov_seo.endswith(kraj) else naslov_seo
+        naslov_seo = f"{osnova} — rezultati"
+        if len(naslov_seo) + len(kraj) <= 65:
+            naslov_seo += kraj
     opis = _opis_za_google(z, rok_hr, otvoren)
     adresa = f"{BAZA}/{MAPA_NATJECAJA}/{z['slug']}.html"
     html = glava(naslov_seo, opis[:300], CSS,
