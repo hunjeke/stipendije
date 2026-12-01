@@ -177,7 +177,14 @@ def _skripta_grad():
     nikad ne stigne. Zato se prije slanja upisano ime prevodi u sluzbeno
     (pa "cepin" postane "Čepin"), a ako se ne poklopi ni s cim, slanje se
     zaustavi uz poruku. Prazno polje i dalje znaci "preskoci"."""
-    return """<script>
+    return """<style>
+.predl{position:absolute;left:0;right:0;z-index:20;margin:2px 0 0;padding:0;
+  list-style:none;background:var(--papir);border:1px solid var(--linija);
+  box-shadow:0 6px 18px rgba(0,0,0,.12);max-height:16rem;overflow:auto}
+.predl li{padding:.55rem .7rem;font-size:.92rem;cursor:pointer}
+.predl li:hover,.predl li.akt{background:var(--karta);color:var(--plava)}
+</style>
+<script>
 (function(){
   if(window.__gradSpojen) return;
   window.__gradSpojen = true;
@@ -195,6 +202,60 @@ def _skripta_grad():
     return out.replace(/\\s+/g, " ").trim();
   }
 
+  // Padajuci prijedlozi dok se tipka; usporeduje bez kvacica i velikih
+  // slova, a naziv koji pocinje upisanim ide prvi.
+  function predlozi(polje, dohvati){
+    var omot = polje.parentNode;
+    omot.style.position = "relative";
+    var ul = document.createElement("ul");
+    ul.className = "predl";
+    ul.hidden = true;
+    polje.insertAdjacentElement("afterend", ul);
+    var akt = -1;
+    function zatvori(){ ul.hidden = true; ul.innerHTML = ""; akt = -1; }
+    function odaberi(v){ polje.value = v; zatvori();
+      polje.dispatchEvent(new Event("change")); }
+    function prikazi(){
+      var q = gol(polje.value), lst = dohvati() || [];
+      ul.innerHTML = ""; akt = -1;
+      if(!q){ zatvori(); return; }
+      var prvi = [], ostali = [];
+      for(var i=0;i<lst.length;i++){
+        var g = gol(lst[i]);
+        if(g.indexOf(q) === 0) prvi.push(lst[i]);
+        else if(g.indexOf(q) > 0) ostali.push(lst[i]);
+      }
+      var nadeno = prvi.concat(ostali).slice(0, 8);
+      if(!nadeno.length){ zatvori(); return; }
+      for(var j=0;j<nadeno.length;j++){
+        var li = document.createElement("li");
+        li.textContent = nadeno[j];
+        li.addEventListener("mousedown", function(e){
+          e.preventDefault(); odaberi(this.textContent); });
+        ul.appendChild(li);
+      }
+      ul.hidden = false;
+    }
+    function oznaci(n){
+      var li = ul.children;
+      if(!li.length) return;
+      if(akt >= 0) li[akt].className = "";
+      akt = (n + li.length) % li.length;
+      li[akt].className = "akt";
+    }
+    polje.addEventListener("input", prikazi);
+    polje.addEventListener("focus", prikazi);
+    polje.addEventListener("blur", function(){ setTimeout(zatvori, 100); });
+    polje.addEventListener("keydown", function(e){
+      if(ul.hidden) return;
+      if(e.key === "ArrowDown"){ e.preventDefault(); oznaci(akt + 1); }
+      else if(e.key === "ArrowUp"){ e.preventDefault(); oznaci(akt - 1); }
+      else if(e.key === "Enter" && akt >= 0){
+        e.preventDefault(); odaberi(ul.children[akt].textContent); }
+      else if(e.key === "Escape"){ zatvori(); }
+    });
+  }
+
   function spoji(zup){
     var obr = zup.form;
     if(!obr) return;
@@ -202,22 +263,14 @@ def _skripta_grad():
     if(!grad) return;
     var red = grad.closest(".red") || grad;
 
-    var lista = document.createElement("datalist");
-    lista.id = "popis-grad-" + (++brojac);
-    grad.setAttribute("list", lista.id);
     grad.setAttribute("autocomplete", "off");
-    grad.parentNode.appendChild(lista);
-
     var popis = [];
+    // Vlastiti prijedlozi umjesto <datalist>: preglednik u datalisti trazi
+    // s kvacicama, pa "cak" nije nudio Čakovec (12/2026).
+    predlozi(grad, function(){ return popis; });
 
     function osvjezi(){
       popis = MJESTA[zup.value] || [];
-      lista.innerHTML = "";
-      for(var i=0;i<popis.length;i++){
-        var o = document.createElement("option");
-        o.value = popis[i];
-        lista.appendChild(o);
-      }
       grad.value = "";
       grad.placeholder = popis.length
         ? "Počni tipkati, npr. " + popis[0]
