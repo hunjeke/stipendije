@@ -546,7 +546,10 @@ def stranica(mapa, z, eur, iznos_polja_f, datumi_u_brojke, esc,
         if z.get("rezultati_url"):
             stanje = ('<span class="stanje-n zat">Rok je istekao · '
                       'rezultati su objavljeni</span>')
+            # GoatCounter broji klikove (rezultati-<slug>): po tome se vidi
+            # treba li rezultate slati i mailom (12/2026).
             gumb = (f'<a class="izlaz" href="{esc(z["rezultati_url"])}" '
+                    f'data-goatcounter-click="rezultati-{esc(z.get("slug") or "")}" '
                     f'target="_blank" rel="noopener">Pogledaj rezultate '
                     f'(rang-listu) &rarr;</a>'
                     + (f'<p class="upoz-n">Objavljeno: '
