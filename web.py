@@ -2077,10 +2077,16 @@ def main():
     from vidra import stranica as stranica_vidra
     stranica_vidra(MAPA, arhiv, glava, navigacija, podnozje, izvora_ukupno,
                    vrijeme)
+    # Kalendar: kad je koji grad i zupanija raspisao natjecaj ove sezone.
+    from kalendar import stranica as stranica_kalendar
+    import skupine as _skupine
+    stranica_kalendar(MAPA, arhiv, glava, navigacija, podnozje, izvora_ukupno,
+                      vrijeme, oblik, esc, opisna_stranica, _skupine.CSS)
 
     putevi = [("", "1.0"), ("drzavna-stipendija.html", "0.9"),
               ("vidra.html", "0.8"),
               ("stipendije-rokovi.html", "0.8"),
+              ("kada-izlaze-natjecaji.html", "0.8"),
               ("stipendije-deficitarna-zanimanja.html", "0.8"),
               ("stipendije-tvrtki-i-zaklada.html", "0.8"),
               ("potpore-invaliditet.html", "0.6"),
