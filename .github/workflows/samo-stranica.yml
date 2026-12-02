@@ -12,6 +12,11 @@ name: Samo stranica
 
 on:
   workflow_dispatch:
+  # Svaki dan u 4:07 po hrvatskom: istekli natjecaji ispadaju s popisa i
+  # broj u naslovu ("14 otvorenih natjecaja") ostaje tocan i izmedu provjera
+  # (12/2026 Google je pokazivao 14, a otvoreno je bilo 11).
+  schedule:
+    - cron: "7 3 * * *"
 
 permissions:
   contents: write
@@ -41,4 +46,5 @@ jobs:
           git config user.email "actions@github.com"
           git add -A docs natjecaji.json || true
           git diff --staged --quiet || git commit -m "Pregradnja stranice $(date +'%d.%m.%Y %H:%M')"
+          git pull --rebase || true
           git push
