@@ -529,6 +529,7 @@ def podnozje(broj_izvora, vrijeme, put=""):
             ("STEM stipendije", "stem-stipendije.html"),
             ("VIDRA", "vidra.html"),
             ("Rokovi", "stipendije-rokovi.html"),
+            ("Kada izlaze natječaji", "kada-izlaze-natjecaji.html"),
             ("Deficitarna zanimanja", "stipendije-deficitarna-zanimanja.html"),
             ("Tvrtke i zaklade", "stipendije-tvrtki-i-zaklada.html"),
             ("Osobe s invaliditetom", "potpore-invaliditet.html"),
