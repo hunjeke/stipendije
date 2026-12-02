@@ -290,6 +290,46 @@ FAKULTETI = [
     'Zdravstveno veleučilište u Zagrebu',
 ]
 
+
+# Uobicajene kratice -> sluzbeni naziv (upis "efzg" nudi Ekonomski fakultet).
+KRATICE_FAKULTETA = {
+    'EFZG': 'Ekonomski fakultet Sveučilišta u Zagrebu',
+    'FFZG': 'Filozofski fakultet Sveučilišta u Zagrebu',
+    'FER': 'Fakultet elektrotehnike i računarstva Sveučilišta u Zagrebu',
+    'FSB': 'Fakultet strojarstva i brodogradnje Sveučilišta u Zagrebu',
+    'FOI': 'Fakultet organizacije i informatike u Varaždinu Sveučilišta u Zagrebu',
+    'PMF': 'Prirodoslovno-matematički fakultet Sveučilišta u Zagrebu',
+    'PMFST': 'Prirodoslovno-matematički fakultet Sveučilišta u Splitu',
+    'PBF': 'Prehrambeno-biotehnološki fakultet Sveučilišta u Zagrebu',
+    'RGN': 'Rudarsko-geološko-naftni fakultet Sveučilišta u Zagrebu',
+    'TTF': 'Tekstilno-tehnološki fakultet Sveučilišta u Zagrebu',
+    'ALU': 'Akademija likovnih umjetnosti Sveučilišta u Zagrebu',
+    'ADU': 'Akademija dramske umjetnosti Sveučilišta u Zagrebu',
+    'ERF': 'Edukacijsko-rehabilitacijski fakultet Sveučilišta u Zagrebu',
+    'FPZG': 'Fakultet političkih znanosti Sveučilišta u Zagrebu',
+    'FPZ': 'Fakultet prometnih znanosti Sveučilišta u Zagrebu',
+    'FKIT': 'Fakultet kemijskog inženjerstva i tehnologije Sveučilišta u Zagrebu',
+    'FBF': 'Farmaceutsko-biokemijski fakultet Sveučilišta u Zagrebu',
+    'TVZ': 'Tehničko veleučilište u Zagrebu',
+    'ZŠEM': 'Zagrebačka škola ekonomije i managementa',
+    'EFRI': 'Ekonomski fakultet Sveučilišta u Rijeci',
+    'FFRI': 'Filozofski fakultet Sveučilišta u Rijeci',
+    'PFRI': 'Pomorski fakultet Sveučilišta u Rijeci',
+    'MEDRI': 'Medicinski fakultet Sveučilišta u Rijeci',
+    'EFST': 'Ekonomski fakultet Sveučilišta u Splitu',
+    'FFST': 'Filozofski fakultet u Splitu',
+    'KTF': 'Kemijsko-tehnološki fakultet Sveučilišta u Splitu',
+    'FESB': 'Fakultet elektrotehnike, strojarstva i brodogradnje Sveučilišta u Splitu',
+    'EFOS': 'Ekonomski fakultet Sveučilišta u Osijeku',
+    'FFOS': 'Filozofski fakultet Sveučilišta u Osijeku',
+    'PRAVOS': 'Pravni fakultet Sveučilišta u Osijeku',
+    'FERIT': 'Fakultet elektrotehnike, računarstva i informacijskih tehnologija Osijek',
+    # ucilista u Varazdinu ciji naziv ne sadrzi grad
+    'Varaždin': ['Fakultet organizacije i informatike u Varaždinu Sveučilišta u Zagrebu',
+                 'Geotehnički fakultet Sveučilišta u Zagrebu',
+                 'Sveučilište Sjever'],
+}
+
 CSS = """
 .ob{padding:2.6rem 0 0;max-width:46rem}
 .ob h1{font-size:clamp(1.7rem,5vw,2.3rem);margin-bottom:.6rem}
@@ -364,6 +404,7 @@ def _skripta_grad():
   window.__gradSpojen = true;
   var MJESTA = __MJESTA__;
   var FAKULTETI = __FAKULTETI__;
+  var KRATICE = __KRATICE__;
   var brojac = 0;
 
   function gol(s){
@@ -380,7 +421,7 @@ def _skripta_grad():
   // Padajuci prijedlozi dok se tipka; usporeduje bez kvacica i velikih
   // slova, a naziv koji pocinje upisanim ide prvi.
   var SITNE = ["i", "u", "o", "s", "za", "na", "bez", "dr."];
-  function predlozi(polje, dohvati){
+  function predlozi(polje, dohvati, kratice){
     var omot = polje.parentNode;
     omot.style.position = "relative";
     var ul = document.createElement("ul");
@@ -415,6 +456,18 @@ def _skripta_grad():
         if(sve || (q.length > 1 && qr.length === 1 && krat.indexOf(q) === 0))
           drugi.push(lst[i]);
         else if(g.indexOf(q) > 0) ostali.push(lst[i]);
+      }
+      if(kratice){
+        var po_kratici = [];
+        for(var kk in kratice){
+          if(gol(kk).indexOf(q) !== 0) continue;
+          var cilj = [].concat(kratice[kk]);
+          for(var c=0;c<cilj.length;c++)
+            if(po_kratici.indexOf(cilj[c]) < 0) po_kratici.push(cilj[c]);
+        }
+        var rest = prvi.concat(drugi, ostali).filter(function(x){
+          return po_kratici.indexOf(x) < 0; });
+        prvi = po_kratici; drugi = rest; ostali = [];
       }
       var nadeno = prvi.concat(drugi, ostali).slice(0, 8);
       if(!nadeno.length){ zatvori(); return; }
@@ -494,7 +547,7 @@ def _skripta_grad():
     var tip = obr.querySelector("select[name=TIP]");
     if(fak && tip){
       var fred = fak.closest("[data-fakultet]") || fak;
-      predlozi(fak, function(){ return FAKULTETI; });
+      predlozi(fak, function(){ return FAKULTETI; }, KRATICE);
       var tipPromjena = function(){
         var da = tip.value === "student" || tip.value === "oba";
         if(da) fred.removeAttribute("hidden");
@@ -504,6 +557,9 @@ def _skripta_grad():
       tipPromjena();
       fak.addEventListener("blur", function(){
         var v = (fak.value || "").trim();
+        for(var kk in KRATICE)
+          if(gol(kk) === gol(v) && typeof KRATICE[kk] === "string"){
+            fak.value = KRATICE[kk]; return; }
         for(var i=0;i<FAKULTETI.length;i++){
           if(gol(FAKULTETI[i]) === gol(v)){ fak.value = FAKULTETI[i]; return; }
         }
@@ -528,7 +584,8 @@ def _skripta_grad():
   for(var i=0;i<sve.length;i++) spoji(sve[i]);
 })();
 </script>""".replace("__MJESTA__", json.dumps(MJESTA, ensure_ascii=False)).replace(
-        "__FAKULTETI__", json.dumps(FAKULTETI, ensure_ascii=False))
+        "__FAKULTETI__", json.dumps(FAKULTETI, ensure_ascii=False)).replace(
+        "__KRATICE__", json.dumps(KRATICE_FAKULTETA, ensure_ascii=False))
 
 
 def _opcije():
