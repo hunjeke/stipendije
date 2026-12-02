@@ -50,7 +50,7 @@ POVEZNICA = ("https://mzom.gov.hr/javni-poziv-za-dodjelu-drzavnih-stipendija-"
 
 RATA = 9
 ROK_OBJAVE = "25. listopada"
-PROVJERENO = "21. listopada 2026"
+PROVJERENO = "2. prosinca 2026"
 
 # Postoci po kojima se dijeli ono sto ostane nakon nastavnickih studija.
 # Iz pravilnika; prepisano, ne procitano strojno.
@@ -149,7 +149,7 @@ def stranica(mapa, broj_izvora, vrijeme):
 
     zatv = zatvoren()
     if zatv:
-        naslov_str = "STEM stipendije 2026./2027. — rezultati, rang-lista i iznos"
+        naslov_str = "STEM stipendije 2026./2027. — rezultati, bodovanje i iznos"
         opis_str = (f"Prijave za državnu STEM stipendiju zatvorene su "
                     f"{ROK.split(' do ')[0]} Rang-lista izlazi najkasnije "
                     f"{RANG_LISTA_DANA} dana od zatvaranja poziva. Iznos: "
@@ -169,6 +169,19 @@ def stranica(mapa, broj_izvora, vrijeme):
 od njih zna zaustaviti prijavu zadnji dan.</p>
 <ul class="sam">{cekanje}</ul>
 """
+    # Dok se ceka rang-lista, ovo je ono sto ljudi traze ("stem stipendije
+    # rezultati"): dva kratka roka koja krecu objavom liste. Iz javnog poziva.
+    rang_blok = """<h2>Kad izađe rang-lista: dva kratka roka</h2>
+<ul class="spremi">
+  <li><b>7 dana</b> — u Sustavu državnih stipendija (vidra.srce.hr) prihvati
+      Uvjete stipendiranja. Ako ih ne prihvatiš u roku, smatra se da
+      stipendiju ne prihvaćaš.</li>
+  <li><b>8 dana</b> — rok za prigovor na liste, elektroničkom poštom ili
+      pisano.</li>
+</ul>
+<p class="pod">Liste se objavljuju na stranicama Ministarstva i nose
+jedinstvenu oznaku studenta, ime i prezime, visoko učilište i bodove.</p>
+""" if zatv else ""
     html = glava(naslov_str, opis_str, CSS)
     html += navigacija("drzavna")
 
@@ -190,6 +203,7 @@ vlastitim rang-listama. Ove godine dodjeljuje se {STEM_BROJ} stipendija, a
   <div><b>{RATA}</b><span>rata, listopad 2026. – lipanj 2027.</span></div>
 </div>
 
+{rang_blok}
 <h2>Ako si negdje pročitao „do {ROK_OBJAVE}” — to nije rok za prijavu</h2>
 <p class="pod">Na stranicama ministarstva stoji da javni poziv raspisuje
 ministar do {ROK_OBJAVE} za tekuću akademsku godinu. To je rok
@@ -203,6 +217,40 @@ na {ROK_OBJAVE} kao rok prijave, to je ta zamjena.</p>
 zadovolje uvjete iz pravilnika — ne ovisi o rang-listi. Tek se ostatak
 stipendija dijeli po rang-listama, po unaprijed određenim postocima:</p>
 <ul class="spremi">{kvote}</ul>
+
+<h2>Tko se može prijaviti</h2>
+<p class="pod">Redoviti studenti upisani na visoko učilište u Hrvatskoj, na
+studij u STEM području (prirodno, tehničko, biomedicinsko i biotehničko te
+dio informatičkih i nastavničkih studija — vrijedi službeni Izvadak
+studijskih programa). Uz hrvatsko državljanstvo mogu i državljani EU, EGP-a
+i Švicarske, Hrvati izvan RH te azilanti i osobe pod supsidijarnom zaštitom.
+Prijaviti se može i prva godina i više godine studija.</p>
+<p class="pod"><strong>Ne mogu se prijaviti</strong> studenti koji su u
+mirovanju, koji već imaju kvalifikaciju iste razine, koji ponavljaju godinu
+te oni u radnom odnosu ili s obrtom ili slobodnim zanimanjem. Uz državnu
+stipendiju ne smiješ primati nijednu drugu stipendiju iz javnih izvora.</p>
+
+<h2>Kako se boduje</h2>
+<ul class="spremi">
+  <li><b>Prva godina</b> prijediplomskog, integriranog i stručnog kratkog
+      studija — bodovi s državne mature iz matematike. Kod jednakih bodova
+      prednost ima bolji rezultat iz fizike, kemije ili biologije.</li>
+  <li><b>Više godine i prva godina diplomskog</b> — prosječni broj ECTS bodova
+      po godini studiranja (najviše 60) pomnožen s ocjenom uspjeha, u kojoj
+      se tvoj prosjek uspoređuje s ocjenom 5 i s prosjekom ostalih na istoj
+      rang-listi. Kod jednakih bodova prednost imaju bodovi s mature iz
+      matematike.</li>
+  <li><b>Studenti s invaliditetom</b> (najmanje 60 % oštećenja ili III. stupanj
+      oštećenja funkcionalnih sposobnosti) — prosječni ECTS množi se s 2.</li>
+  <li><b>Dvopredmetni studij</b> s jednim predmetom izvan STEM-a — bodovi se
+      množe s 0,8.</li>
+</ul>
+
+<h2>Isplata</h2>
+<p class="pod">Stipendija se isplaćuje u {RATA} mjesečnih rata na tvoj račun,
+do 15. u mjesecu za tekući mjesec. Za ostale STEM studije traje jednu
+akademsku godinu; nastavničkim studijima isplaćuje se do kraja studija ako
+studiraš redovito.</p>
 
 {prije_prijave}
 <h2>Prijava ide kroz Sustav državnih stipendija</h2>
