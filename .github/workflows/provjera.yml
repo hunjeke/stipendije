@@ -40,7 +40,12 @@ jobs:
     outputs:
       ide: ${{ steps.p.outputs.ide }}
     steps:
+      # ref: main, ne sha okidaca. Zakazani posao koji ceka u redu (concurrency)
+      # inace dobije kod od trenutka kad je zakazan: 4.12.2026. druga provjera
+      # nije vidjela rezultate prve, radila je sat vremena i push je odbijen.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - id: p
         run: |
           python - << 'PYEOF'
@@ -66,6 +71,8 @@ jobs:
     steps:
       - name: Preuzmi kod
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Postavi Python
         uses: actions/setup-python@v5
