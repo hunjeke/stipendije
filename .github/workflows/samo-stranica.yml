@@ -28,6 +28,8 @@ jobs:
     steps:
       - name: Preuzmi kod
         uses: actions/checkout@v4
+        with:
+          ref: main   # najnoviji podaci, ne stanje iz trenutka zakazivanja
 
       - name: Postavi Python
         uses: actions/setup-python@v5
