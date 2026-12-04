@@ -583,3 +583,22 @@ def nije_stipendija(naslov, podrucje):
     n = _bez_kv(naslov)
     m = _bez_kv(podrucje)
     return any(_bez_kv(p) == m and _bez_kv(k) in n for p, k in NISU_STIPENDIJE)
+
+
+def godisnje_u_mjesecno(iznosi):
+    """Godisnji iznos s poznatim brojem mjeseci pretvori u mjesecni.
+
+    "2.400 EUR godisnje (10 x 240)" je za citatelja 240 EUR mjesecno kroz 10
+    mjeseci — tako se usporeduje s ostalim natjecajima, na stranici, u mailu
+    i na Instagramu (12/2026). Pretvara se samo kad dijeljenje izade tocno
+    na cente; inace ostaje godisnji iznos kako pise u natjecaju."""
+    van = []
+    for i in iznosi or []:
+        if (isinstance(i, dict) and i.get("razdoblje") == "godisnje"
+                and i.get("eur") and isinstance(i.get("mjeseci"), int)
+                and 1 < i["mjeseci"] <= 12):
+            m = i["eur"] / i["mjeseci"]
+            if abs(m * 100 - round(m * 100)) < 1e-6:
+                i = dict(i, eur=round(m, 2), razdoblje="mjesecno")
+        van.append(i)
+    return van
