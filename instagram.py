@@ -94,9 +94,19 @@ DRZAVE = {"švicarsk": "Švicarska", "bavarsk": "Bavarska", "kine": "Kina",
 
 
 def _eur(z):
-    m = [i.get("eur") for i in (z.get("iznosi") or [])
-         if i.get("eur") and (i.get("razdoblje") or "") == "mjesecno"]
-    return int(max(m)) if m else 0
+    """Najveci mjesecni iznos. Godisnji iznos s poznatim brojem mjeseci
+    preracuna se u mjesecni ("2.400 EUR godisnje, 10 x 240" -> 240), inace
+    je kartica Sveucilista u Zagrebu na slajdu ostajala bez iznosa (12/2026)."""
+    m = []
+    for i in (z.get("iznosi") or []):
+        eur, r = i.get("eur"), (i.get("razdoblje") or "")
+        if not eur:
+            continue
+        if r == "mjesecno":
+            m.append(eur)
+        elif r == "godisnje" and i.get("mjeseci"):
+            m.append(eur / i["mjeseci"])
+    return int(round(max(m))) if m else 0
 
 
 def _ime(z):
@@ -282,17 +292,45 @@ def slajdovi_kviz():
     return html, opis, dodatno
 
 
+GLAZBA = "glazba"   # mp3/m4a podloge koje smijemo koristiti; prazno = tihi reel
+
+
+def _podloga():
+    """Jedna od pjesama iz mape glazba/, svaki dan druga (redom po datumu)."""
+    if not os.path.isdir(GLAZBA):
+        return None
+    pjesme = sorted(f for f in os.listdir(GLAZBA)
+                    if f.lower().endswith((".mp3", ".m4a", ".aac", ".wav")))
+    if not pjesme:
+        return None
+    return os.path.join(GLAZBA, pjesme[date.today().toordinal() % len(pjesme)])
+
+
 def _video(slike, trajanja, izlaz):
-    """Slajdovi u MP4 (H.264, 30 fps) s tihim zvukom."""
+    """Slajdovi u MP4 (H.264, 30 fps). Zvuk: pjesma iz glazba/ ako postoji
+    (ponavlja se do kraja videa, utisa se zadnju sekundu i pol), inace tisina.
+    Instagram API ne moze dodati glazbu iz Instagramove knjiznice, pa je
+    podloga ugradena u sam video (12/2026)."""
     popis = izlaz + ".txt"
     with open(popis, "w") as f:
         for s, t in zip(slike, trajanja):
             f.write(f"file '{os.path.abspath(s)}'\nduration {t}\n")
         f.write(f"file '{os.path.abspath(slike[-1])}'\n")
+    ukupno = sum(float(t) for t in trajanja)
+    pjesma = _podloga()
+    if pjesma:
+        zvuk = ["-stream_loop", "-1", "-i", pjesma]
+        af = ["-af", f"volume=0.8,afade=t=in:d=0.5,"
+                     f"afade=t=out:st={max(0.0, ukupno - 1.5):.2f}:d=1.5"]
+        print(f"  glazba: {os.path.basename(pjesma)}")
+    else:
+        zvuk = ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+        af = []
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-                    "-i", popis, "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
-                    "-shortest", "-vf", "fps=30,format=yuv420p", "-c:v", "libx264",
-                    "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "64k",
+                    "-i", popis] + zvuk + ["-t", f"{ukupno:.2f}", "-map", "0:v",
+                    "-map", "1:a", "-vf", "fps=30,format=yuv420p"] + af + [
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                    "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
                     "-movflags", "+faststart", izlaz], check=True)
     os.remove(popis)
 
