@@ -1550,6 +1550,10 @@ def main():
         return
 
     d = json.load(open(ULAZ, encoding="utf-8"))
+    from zajednicko import godisnje_u_mjesecno
+    for _r in (d if isinstance(d, list) else []):
+        if isinstance(_r, dict) and _r.get("iznosi"):
+            _r["iznosi"] = godisnje_u_mjesecno(_r["iznosi"])
     # Cirilicna slova odmah van, prije ijedne usporedbe. Ne samo iz naslova:
     # Makarska je dosla s "upisан u program deficitarnog zanimanja" u
     # uvjetima, a uvjeti idu i na karticu i u mail. Oku je to obicna rijec,
@@ -1682,6 +1686,11 @@ def main():
                            slug_natjecaja, stranica as stranica_natjecaja)
     from stranice import slug as _slug_zup
     arhiv = ucitaj_arhiv()
+    # Godisnji iznos s brojem mjeseci -> mjesecni; arhiv se sprema, pa ga
+    # tako vide i mail (novosti.py) i Instagram.
+    for _z in arhiv.values():
+        if _z.get("iznosi"):
+            _z["iznosi"] = godisnje_u_mjesecno(_z["iznosi"])
     # Opisne stranice ministarstva ne ulaze u arhiv. Takav zapis nije
     # natjecaj nego stranica koja opisuje postupak, a rok koji se s nje
     # procita je rok MINISTRU da poziv raspise — ne rok za prijavu. Jednom
