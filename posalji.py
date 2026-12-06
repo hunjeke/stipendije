@@ -32,7 +32,7 @@ import os
 import re
 import sys
 import time
-from datetime import date
+from datetime import date, timedelta
 
 import requests
 
@@ -598,6 +598,18 @@ def obavijest(salji, proba):
     if stanje.get("id") != o["id"]:
         stanje = {"id": o["id"], "poslano": []}
     vec = set(stanje["poslano"])
+    # Obavijest ide onima koji su bili na listi kad je krenula, ne novima.
+    # Bez ovoga je ispravak za Zagrebacku 4. i 5.12.2026. otisao i ljudima
+    # koji su se prijavili poslije, a krivi mail nikad nisu dobili.
+    # Kraj: "do" iz obavijest.json, ili dana+1 dan od prvog slanja.
+    danas_iso = date.today().isoformat()
+    kraj = o.get("do") or ""
+    if not kraj and stanje.get("pocetak"):
+        d0 = date.fromisoformat(stanje["pocetak"])
+        kraj = (d0 + timedelta(days=max(1, int(o.get("dana") or 4)))).isoformat()
+    if kraj and danas_iso > kraj:
+        print(f"Obavijest '{o['id']}': završena ({kraj}), novima se ne šalje.")
+        return 0
     ljudi = kontakti(id_liste(LISTA))
     # Obavijest samo za jednu zupaniju (npr. ispravak krivog maila).
     if o.get("zupanija"):
@@ -633,6 +645,7 @@ def obavijest(salji, proba):
         print("  Brevo nije primio adrese — obavijest danas nije poslana.")
         return 0
     stanje["poslano"] = sorted(vec | {c["id"] for c in danas})
+    stanje.setdefault("pocetak", danas_iso)
     json.dump(stanje, open(OBAVIJEST_STANJE, "w", encoding="utf-8"), indent=1)
     print(f"  poslano, kampanja {kid}")
     return len(danas)
