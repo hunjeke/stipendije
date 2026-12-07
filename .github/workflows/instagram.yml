@@ -70,6 +70,8 @@ jobs:
     runs-on: ubuntu-latest
     concurrency: {group: instagram-objava, cancel-in-progress: false}
     timeout-minutes: 15
+    env:
+      GLAZBA_TOKEN: ${{ secrets.GLAZBA_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,6 +80,16 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install requests beautifulsoup4 playwright
           python -m playwright install --with-deps chromium
+      # Glazba je u PRIVATNOM repozitoriju: licenca YouTube Audio Library ne
+      # dopusta da se mp3 datoteke javno dijele, a ovaj je repozitorij javan.
+      # Bez tajne GLAZBA_TOKEN korak se preskace i reel ostaje bez zvuka.
+      - name: Preuzmi glazbu (privatno)
+        if: ${{ env.GLAZBA_TOKEN != '' }}
+        uses: actions/checkout@v4
+        with:
+          repository: hunjeke/stipendije-glazba
+          token: ${{ secrets.GLAZBA_TOKEN }}
+          path: glazba
       - run: python instagram.py --priprema ${{ inputs.vrsta }}
       # Video mora biti na stipendije.hr prije objave (Instagram ga sam
       # povuce), pa ide u docs/ i GitHub Pages ga objavi.
