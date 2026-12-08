@@ -185,6 +185,18 @@ def _rok_iso(status):
     return m.group(1) if m else ""
 
 
+def _id_upit(u):
+    """'...?view=article&amp;id=12340:naslov&catid=107' -> 'id=12340' ili ''."""
+    import html as _h
+    from urllib.parse import urlsplit, parse_qsl
+    if not u:
+        return ""
+    for k, v in parse_qsl(urlsplit(_h.unescape(str(u))).query):
+        if k.lower() == "id" and v:
+            return "id=" + v.split(":", 1)[0]
+    return ""
+
+
 def azuriraj(arhiv, otvorene):
     """Upise svaki trenutno otvoren natjecaj u arhiv. Vraca broj novih.
 
@@ -202,6 +214,15 @@ def azuriraj(arhiv, otvorene):
         kljuc = kljuc_zapisa(zapis_za_kljuc,
                              pricuva=slug_natjecaja(naslov, podrucje, godina))
         stari = arhiv.get(kljuc, {})
+        # Kljuc ne gleda upit (?id=...). Sisacko-moslavacka drzi sve natjecaje
+        # na /natj/javni?view=article&id=..., pa su se natjecaj za studente i
+        # onaj za ucenike, s istim rokom, stopili u jedan zapis (8.12.2026.).
+        # Kad postojeci zapis pod tim kljucem ima drugi id u upitu, ovaj dobiva
+        # vlastiti kljuc. Postojeci zapisi se ne prekljucavaju.
+        q_novi = _id_upit(r.get("poveznica_natjecaj"))
+        if stari and q_novi and q_novi != _id_upit(stari.get("poveznica")):
+            kljuc = f"{kljuc}?{q_novi}"
+            stari = arhiv.get(kljuc, {})
         if not stari:
             novih += 1
         # Slug je adresa stranice natjecaja i oznaka u poslano.json — kad
