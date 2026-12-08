@@ -1532,6 +1532,18 @@ def __obavijesti_poziv(put=""):
     return obavijesti.poziv(put)
 
 
+def __obavijesti_poziv_kraj(put=""):
+    """Prijava na mail ispod popisa natjecaja. Ondje covjek vidi da za njega
+    trenutno nema nicega, pa je to pravo mjesto za "javimo ti kad izade".
+    Dosad je ispod popisa stajao samo WhatsApp (12/2026)."""
+    import obavijesti
+    return obavijesti.poziv(
+        put, naslov="Nisi našao ništa za sebe?",
+        opis="Natječaji izlaze kroz cijelu godinu, a najviše ujesen. Ostavi "
+             "mail i odaberi županiju: javimo ti čim se otvori natječaj koji "
+             "te se tiče. Ne šaljemo ništa drugo.", mjesto="dolje")
+
+
 def poziv_kanal():
     """Blok s pozivom na kanal. Nosi vlastiti stil jer ide i na stranice
     zupanija, koje imaju drugi CSS. Plava, a ne zelena: zelena na stranici
@@ -2005,7 +2017,7 @@ def main():
       na koje imaju pravo svi.</p>
   </div>
 </div></section>
-<div class="w">{__obavijesti_poziv()}{sek_otv}{poziv_kanal()}{sek_zat}{sek_zup}</div>
+<div class="w">{__obavijesti_poziv()}{sek_otv}{__obavijesti_poziv_kraj()}{poziv_kanal()}{sek_zat}{sek_zup}</div>
 </main>
 <script>{js}</script>{__obavijesti_skocni()}"""
     html += podnozje(izvora_ukupno, vrijeme)
@@ -2148,7 +2160,7 @@ def main():
                     f'<span class="broj" data-broj-zat-n>{len(zat_z)}</span></div>'
                     + "".join(kartica(r, False, p, z) for r, p, z in zat_z))
         # i zupanijska stranica sama izbacuje istekle rokove
-        dio += poziv_kanal()
+        dio += __obavijesti_poziv_kraj("../") + poziv_kanal()
         dio += "<script>" + JS_ROKOVI + "</script>"
         popis = [(r.get("naziv") or "", r.get("url") or "")
                  for r, _, _ in otv_z + zat_z]
