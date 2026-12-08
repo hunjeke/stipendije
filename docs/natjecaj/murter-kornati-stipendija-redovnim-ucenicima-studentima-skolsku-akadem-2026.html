@@ -223,28 +223,76 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
   padding:1.1rem 1.15rem}
 .obp b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;
   font-size:1.08rem;letter-spacing:-.012em;margin-bottom:.2rem}
-.obp span{display:block;font-size:.88rem;color:var(--tinta-2);margin-bottom:.9rem}
+.obp span.uv{display:block;font-size:.88rem;color:var(--tinta-2);margin-bottom:.9rem}
 .obp form{display:flex;gap:.6rem;flex-wrap:wrap}
-.obp select,.obp input[name=GRAD]{flex:1;min-width:13rem;font-family:"Plex",sans-serif;font-size:.92rem;
-  padding:.6rem .7rem;border:1px solid var(--linija);background:var(--papir);
-  color:var(--tinta)}
+.obp input[type=email],.obp select{flex:1;min-width:13rem;font-family:"Plex",sans-serif;
+  font-size:.92rem;padding:.6rem .7rem;border:1px solid var(--linija);
+  background:var(--papir);color:var(--tinta)}
+.obp .prist{flex-basis:100%;display:flex;gap:.5rem;align-items:flex-start;
+  font-size:.78rem;color:var(--tinta-2);line-height:1.45}
+.obp .prist input{margin-top:.15rem;flex-shrink:0}
+.obp .prist a{color:var(--plava)}
 .obp button{background:var(--plava);color:#fff;border:0;font-family:"Plex",sans-serif;
-  font-weight:600;font-size:.92rem;padding:.6rem 1.1rem;cursor:pointer;
+  font-weight:600;font-size:.92rem;padding:.65rem 1.1rem;cursor:pointer;
   white-space:nowrap}
 .obp button:hover{filter:brightness(1.12)}
+.obp .zamka{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media(max-width:600px){.obp button{width:100%}}
 </style>
 <aside class="obp">
   <b>Javi mi kad izađe natječaj za mene</b>
-  <span>Odaberi županiju i dobivaš mail samo kad se otvori natječaj koji te se tiče. Ne šaljemo ništa drugo.</span>
-  <form action="../prijava-obavijesti.html" method="GET">
-    <select name="z" aria-label="Županija">
+  <span class="uv">Odaberi županiju i dobivaš mail samo kad se otvori natječaj koji te se tiče. Ne šaljemo ništa drugo.</span>
+  <form method="POST" action="https://b61131ba.sibforms.com/serve/MUIFAJWhHDPHDllmv3n8haYPynJiODYXR6hb0JSOer_RGjh48yZUwYNtHCLk5L80DDSOGD4DS2TREuM_ySiaPA28xfflYaPO38yiWwFBUQn-Pf4NJua26qCfiLBIHbq8Mx7qevm2akOP1dCoxNw1GXoMqyIghRmwbWxDpM18iflgc7dOFNkg11RkYzwLE4nwoXq8_y4v5iTa9A0Q4g==" data-poziv>
+    <input type="email" name="EMAIL" required placeholder="Tvoj mail"
+           autocomplete="email" aria-label="Tvoj mail">
+    <select name="ZUPANIJA" required aria-label="Županija">
       <option value="">Odaberi županiju</option>
       <option value="Bjelovarsko-bilogorska županija">Bjelovarsko-bilogorska županija</option><option value="Brodsko-posavska županija">Brodsko-posavska županija</option><option value="Dubrovačko-neretvanska županija">Dubrovačko-neretvanska županija</option><option value="Grad Zagreb">Grad Zagreb</option><option value="Istarska županija">Istarska županija</option><option value="Karlovačka županija">Karlovačka županija</option><option value="Koprivničko-križevačka županija">Koprivničko-križevačka županija</option><option value="Krapinsko-zagorska županija">Krapinsko-zagorska županija</option><option value="Ličko-senjska županija">Ličko-senjska županija</option><option value="Međimurska županija">Međimurska županija</option><option value="Osječko-baranjska županija">Osječko-baranjska županija</option><option value="Požeško-slavonska županija">Požeško-slavonska županija</option><option value="Primorsko-goranska županija">Primorsko-goranska županija</option><option value="Sisačko-moslavačka županija">Sisačko-moslavačka županija</option><option value="Splitsko-dalmatinska županija">Splitsko-dalmatinska županija</option><option value="Šibensko-kninska županija" selected>Šibensko-kninska županija</option><option value="Varaždinska županija">Varaždinska županija</option><option value="Virovitičko-podravska županija">Virovitičko-podravska županija</option><option value="Vukovarsko-srijemska županija">Vukovarsko-srijemska županija</option><option value="Zadarska županija">Zadarska županija</option><option value="Zagrebačka županija">Zagrebačka županija</option>
     </select>
-    <button type="submit">Dalje</button>
+    <select name="TIP" required aria-label="Tko si">
+      <option value="">Učenik ili student?</option>
+      <option value="ucenik">Učenik srednje škole</option>
+      <option value="student">Student</option>
+      <option value="oba">I jedno i drugo</option>
+    </select>
+    <label class="prist"><input type="checkbox" required>
+      <span>Slažem se da mi stipendije.hr šalje obavijesti o natječajima na
+      mail; odjava je u svakoj poruci. Imam 16 ili više godina, ili
+      suglasnost roditelja. <a href="../privatnost.html">Što radimo s
+      podacima</a></span></label>
+    <input type="text" name="email_address_check" value="" class="zamka"
+           tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="locale" value="en">
+    <button type="submit">Prijavi me</button>
   </form>
-</aside><style>
+</aside>
+<script>
+(function(){
+  if(window.__pozivSpojen) return;
+  window.__pozivSpojen = true;
+  var p = location.pathname.toLowerCase(), tip = "";
+  if(/drzavna|stem|studentske/.test(p)) tip = "student";
+  else if(/ucenicke/.test(p)) tip = "ucenik";
+  function spoji(){
+    var obr = document.querySelectorAll("form[data-poziv]");
+    for(var i=0;i<obr.length;i++){
+      var t = obr[i].querySelector("select[name=TIP]");
+      if(tip && t && !t.value) t.value = tip;
+      obr[i].addEventListener("submit", function(){
+        try{
+          var ime = "prijava-" + (p.replace(/^\/|\.html$/g, "")
+                                   .replace(/\//g, "-") || "naslovnica");
+          if(window.goatcounter && window.goatcounter.count)
+            window.goatcounter.count({path: ime, title: "Prijava na mail", event: true});
+        }catch(e){}
+      });
+    }
+  }
+  if(document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", spoji);
+  else spoji();
+})();
+</script><style>
 .kanal{margin:1.6rem 0 .4rem;border:1.5px solid var(--tinta);background:var(--karta);
   padding:1.1rem 1.15rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .kanal-txt{flex:1;min-width:15rem}
