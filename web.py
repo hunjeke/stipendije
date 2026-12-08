@@ -1053,6 +1053,21 @@ def _ista_adresa(a, b):
     htjeli prikazati odvojeno."""
     ua = (a.get("url") or "").strip().rstrip("/").lower()
     ub = (b.get("url") or "").strip().rstrip("/").lower()
+    # Dva zapisa s istog izvora koji vode na DVA razlicita teksta natjecaja
+    # nisu isti natjecaj: Sisacko-moslavacka je 7.12.2026. na istoj rubrici
+    # objavila natjecaj za studente i za ucenike, s istim rokom, a "ista url"
+    # ih je slila u jedan pa ucenicki nije bio ni na stranici ni u mailu.
+    import html as _h
+    pa = _h.unescape((a.get("poveznica_natjecaj") or "")).strip().rstrip("/").lower()
+    pb = _h.unescape((b.get("poveznica_natjecaj") or "")).strip().rstrip("/").lower()
+    # Samo za stranice koje sve natjecaje drze na istoj adresi i razlikuju ih
+    # po ?id=... (Joomla: /natj/javni?view=article&id=12340). Razlicite
+    # putanje ovdje ne odlucuju — takve parove i dalje sudi ostatak funkcije.
+    from urllib.parse import urlsplit
+    if pa and pb and pa != pb:
+        sa, sb = urlsplit(pa), urlsplit(pb)
+        if (sa.netloc, sa.path) == (sb.netloc, sb.path) and sa.query != sb.query:
+            return False
     if ua and ua == ub:
         return True
     return bool((ua and ua in _adrese(b)) or (ub and ub in _adrese(a)))
