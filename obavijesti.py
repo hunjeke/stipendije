@@ -439,7 +439,7 @@ def _skripta_grad():
       var prvi = [], drugi = [], ostali = [];
       var qr = q.split(" ");
       for(var i=0;i<lst.length;i++){
-        var g = gol(lst[i]), rijeci = g.split(/[\s\-"]+/);
+        var g = gol(lst[i]), rijeci = g.split(/[\\s\\-"]+/);
         if(g.indexOf(q) === 0){ prvi.push(lst[i]); continue; }
         // svaka upisana rijec je pocetak neke rijeci u nazivu
         // ("ekonomski zag"), ili kratica od pocetnih slova ("fer", "pmf")
@@ -592,6 +592,36 @@ def _opcije():
     return "".join(f'<option value="{z}">{z}</option>' for z in ZUPANIJE)
 
 
+_POZIV_JS = """
+<script>
+(function(){
+  if(window.__pozivSpojen) return;
+  window.__pozivSpojen = true;
+  var p = location.pathname.toLowerCase(), tip = "";
+  if(/drzavna|stem|studentske/.test(p)) tip = "student";
+  else if(/ucenicke/.test(p)) tip = "ucenik";
+  function spoji(){
+    var obr = document.querySelectorAll("form[data-poziv]");
+    for(var i=0;i<obr.length;i++){
+      var t = obr[i].querySelector("select[name=TIP]");
+      if(tip && t && !t.value) t.value = tip;
+      obr[i].addEventListener("submit", function(){
+        try{
+          var ime = "prijava-" + (p.replace(/^\\/|\\.html$/g, "")
+                                   .replace(/\\//g, "-") || "naslovnica");
+          if(window.goatcounter && window.goatcounter.count)
+            window.goatcounter.count({path: ime, title: "Prijava na mail", event: true});
+        }catch(e){}
+      });
+    }
+  }
+  if(document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", spoji);
+  else spoji();
+})();
+</script>"""
+
+
 # Ako je covjek dosao s naslovnice gdje je vec odabrao zupaniju, ne tjeraj
 # ga da bira dvaput. U adresi stoji samo oznaka zupanije — nikad mail.
 _PRESELEKT = """
@@ -676,8 +706,15 @@ def obrazac():
 def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
           opis="Odaberi županiju i dobivaš mail samo kad se otvori natječaj "
                "koji te se tiče. Ne šaljemo ništa drugo."):
-    """Kratki blok s poveznicom na stranicu prijave. Ide na naslovnicu i
-    zupanijske stranice. Nosi vlastiti stil jer te stranice imaju drugi CSS."""
+    """Blok s prijavom na mail — u JEDNOM koraku, izravno na Brevo.
+
+    Prije je ovdje bila samo zupanija i gumb "Dalje" na zasebnu stranicu s
+    punim obrascem. 1.-8.12.2026. tu je stranicu otvorilo 466 ljudi, a
+    obrazac poslalo najvise 148: dvije trecine su odustale na drugom koraku.
+    Sad su mail, zupanija i tip ovdje; grad i fakultet ostaju neobavezni na
+    stranici prijave i u postavkama. Tip se unaprijed odabere po stranici
+    (drzavna/STEM/studentske -> student, ucenicke -> ucenik), a svako slanje
+    broji se u GoatCounteru kao dogadaj "prijava-<stranica>"."""
     if not BREVO_FORMA:
         return ""
     return f"""<style>
@@ -685,29 +722,49 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
   padding:1.1rem 1.15rem}}
 .obp b{{display:block;font-family:"Bricolage",sans-serif;font-weight:700;
   font-size:1.08rem;letter-spacing:-.012em;margin-bottom:.2rem}}
-.obp span{{display:block;font-size:.88rem;color:var(--tinta-2);margin-bottom:.9rem}}
+.obp span.uv{{display:block;font-size:.88rem;color:var(--tinta-2);margin-bottom:.9rem}}
 .obp form{{display:flex;gap:.6rem;flex-wrap:wrap}}
-.obp select,.obp input[name=GRAD]{{flex:1;min-width:13rem;font-family:"Plex",sans-serif;font-size:.92rem;
-  padding:.6rem .7rem;border:1px solid var(--linija);background:var(--papir);
-  color:var(--tinta)}}
+.obp input[type=email],.obp select{{flex:1;min-width:13rem;font-family:"Plex",sans-serif;
+  font-size:.92rem;padding:.6rem .7rem;border:1px solid var(--linija);
+  background:var(--papir);color:var(--tinta)}}
+.obp .prist{{flex-basis:100%;display:flex;gap:.5rem;align-items:flex-start;
+  font-size:.78rem;color:var(--tinta-2);line-height:1.45}}
+.obp .prist input{{margin-top:.15rem;flex-shrink:0}}
+.obp .prist a{{color:var(--plava)}}
 .obp button{{background:var(--plava);color:#fff;border:0;font-family:"Plex",sans-serif;
-  font-weight:600;font-size:.92rem;padding:.6rem 1.1rem;cursor:pointer;
+  font-weight:600;font-size:.92rem;padding:.65rem 1.1rem;cursor:pointer;
   white-space:nowrap}}
 .obp button:hover{{filter:brightness(1.12)}}
+.obp .zamka{{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}}
 @media(max-width:600px){{.obp button{{width:100%}}}}
 </style>
 <aside class="obp">
   <b>{naslov}</b>
-  <span>{opis}</span>
-  <form action="{put}prijava-obavijesti.html" method="GET">
-    <select name="z" aria-label="Županija">
+  <span class="uv">{opis}</span>
+  <form method="POST" action="{BREVO_FORMA}" data-poziv>
+    <input type="email" name="EMAIL" required placeholder="Tvoj mail"
+           autocomplete="email" aria-label="Tvoj mail">
+    <select name="ZUPANIJA" required aria-label="Županija">
       <option value="">Odaberi županiju</option>
       {_opcije()}
     </select>
-    <button type="submit">Dalje</button>
+    <select name="TIP" required aria-label="Tko si">
+      <option value="">Učenik ili student?</option>
+      <option value="ucenik">Učenik srednje škole</option>
+      <option value="student">Student</option>
+      <option value="oba">I jedno i drugo</option>
+    </select>
+    <label class="prist"><input type="checkbox" required>
+      <span>Slažem se da mi stipendije.hr šalje obavijesti o natječajima na
+      mail; odjava je u svakoj poruci. Imam 16 ili više godina, ili
+      suglasnost roditelja. <a href="{put}privatnost.html">Što radimo s
+      podacima</a></span></label>
+    <input type="text" name="email_address_check" value="" class="zamka"
+           tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="locale" value="en">
+    <button type="submit">Prijavi me</button>
   </form>
-</aside>"""
-
+</aside>""" + _POZIV_JS
 
 def stranica(mapa, broj_izvora, vrijeme):
     """Napise docs/prijava-obavijesti.html. Ne radi nista ako nije spojeno."""
