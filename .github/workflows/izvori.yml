@@ -72,7 +72,15 @@ jobs:
           git config user.email "actions@github.com"
           git add prijedlozi_izvora.json || true
           git diff --staged --quiet || git commit -m "Prijedlozi izvora $(date +'%d.%m.%Y')"
-          git push || true
+          # Pretraga traje dvadesetak minuta, a u meduvremenu se main pomakne
+          # (pregradnja stranice, Instagram). Bez pull --rebase push tiho padne
+          # i prijedlozi se izgube — 8.12.2026. tako je nestalo 105 prijedloga.
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            sleep 5
+          done
+          echo "::error::Prijedlozi nisu spremljeni — push odbijen tri puta"
+          exit 1
 
       - name: Javi koliko je nađeno
         if: steps.trazi.outputs.broj != '0' && steps.trazi.outputs.broj != ''
