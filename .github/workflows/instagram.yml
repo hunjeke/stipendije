@@ -85,6 +85,9 @@ jobs:
       # Bez tajne GLAZBA_TOKEN korak se preskace i reel ostaje bez zvuka.
       - name: Preuzmi glazbu (privatno)
         if: ${{ env.GLAZBA_TOKEN != '' }}
+        # Ako glazba ne stigne (kriv kljuc, ime repozitorija), reel ide bez zvuka
+        # umjesto da cijela objava padne (8.12.2026.).
+        continue-on-error: true
         uses: actions/checkout@v4
         with:
           repository: hunjeke/stipendije-glazba
