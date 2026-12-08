@@ -608,7 +608,8 @@ _POZIV_JS = """
       obr[i].addEventListener("submit", function(){
         try{
           var ime = "prijava-" + (p.replace(/^\\/|\\.html$/g, "")
-                                   .replace(/\\//g, "-") || "naslovnica");
+                                   .replace(/\\//g, "-") || "naslovnica")
+                    + "-" + (this.getAttribute("data-poziv") || "gore");
           if(window.goatcounter && window.goatcounter.count)
             window.goatcounter.count({path: ime, title: "Prijava na mail", event: true});
         }catch(e){}
@@ -705,7 +706,7 @@ def obrazac():
 
 def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
           opis="Odaberi županiju i dobivaš mail samo kad se otvori natječaj "
-               "koji te se tiče. Ne šaljemo ništa drugo."):
+               "koji te se tiče. Ne šaljemo ništa drugo.", mjesto="gore"):
     """Blok s prijavom na mail — u JEDNOM koraku, izravno na Brevo.
 
     Prije je ovdje bila samo zupanija i gumb "Dalje" na zasebnu stranicu s
@@ -741,7 +742,7 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
 <aside class="obp">
   <b>{naslov}</b>
   <span class="uv">{opis}</span>
-  <form method="POST" action="{BREVO_FORMA}" data-poziv>
+  <form method="POST" action="{BREVO_FORMA}" data-poziv="{mjesto}">
     <input type="email" name="EMAIL" required placeholder="Tvoj mail"
            autocomplete="email" aria-label="Tvoj mail">
     <select name="ZUPANIJA" required aria-label="Županija">
