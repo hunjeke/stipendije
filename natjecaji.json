@@ -4043,6 +4043,28 @@
     "zasto_rucno": "",
     "zupanija": "Sisačko-moslavačka županija"
   },
+  "www.smz.hr/natj/javni|2026-12-18?id=12340": {
+    "iznos": "",
+    "iznos_je_fond": false,
+    "iznosi": [],
+    "izvor_naziv": "Sisačko-moslavačka županija — natječaji i javni pozivi",
+    "napomena": "Natječaj nabraja 25 stipendija, ali u tekstu nije naveden iznos stipendije.",
+    "naslov": "Stipendije redovitim učenicima srednjih škola",
+    "podrucje": "Sisačko-moslavačka županija",
+    "potvrda": "",
+    "poveznica": "https://www.smz.hr/natj/javni?view=article&amp;id=12340:natjecaj-za-dodjelu-stipendija-redovitim-ucenicima-cetverogodisnjih-i-petogodisnjih-programa-obrazovanja-srednjih-skola-s-podrucja-smz-za-skolsku-godinu-2026-2027&amp;catid=107",
+    "prvi_put": "2026-12-08",
+    "rok_iso": "2026-12-18",
+    "rok_tekst": "od 7. prosinca 2026. do 18. prosinca 2026.",
+    "rucni": false,
+    "slug": "sisacko-moslavacka-zupanija-stipendije-redovitim-ucenicima-srednjih-sk-2026",
+    "upute_za_prijavu": "Otvorite stranicu Natječaja | Pronađite izbornik 'Srednjoškolske stipendije' | Ispunite on line prijavnicu (elektronički obrazac) | Proslijedite obrazac u roku od 7. do 18. prosinca 2026.",
+    "url": "https://www.smz.hr/natj/javni?view=article&amp;id=12340:natjecaj-za-dodjelu-stipendija-redovitim-ucenicima-cetverogodisnjih-i-petogodisnjih-programa-obrazovanja-srednjih-skola-s-podrucja-smz-za-skolsku-godinu-2026-2027&amp;catid=107",
+    "uvjeti": "Redoviti učenici četverogodišnjih i petogodišnjih programa obrazovanja srednjih škola s područja Sisačko-moslavačke županije za školsku godinu 2026./2027.",
+    "zadnji_put": "2026-12-08",
+    "zasto_rucno": "",
+    "zupanija": "Sisačko-moslavačka županija"
+  },
   "www.unizg.hr/studiji-i-studiranje/upisi-stipendije-priznavanja/stipendije|2026-12-07": {
     "iznos": "2.400,00 EUR godišnje po studentu (10 mjeseci x 240 EUR)",
     "iznos_je_fond": false,
