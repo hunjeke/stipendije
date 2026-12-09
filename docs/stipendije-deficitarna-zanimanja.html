@@ -311,7 +311,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 <aside class="obp">
   <b>Javi mi kad izađe natječaj za mene</b>
   <span class="uv">Odaberi županiju i dobivaš mail samo kad se otvori natječaj koji te se tiče. Ne šaljemo ništa drugo.</span>
-  <form method="POST" action="https://b61131ba.sibforms.com/serve/MUIFAJWhHDPHDllmv3n8haYPynJiODYXR6hb0JSOer_RGjh48yZUwYNtHCLk5L80DDSOGD4DS2TREuM_ySiaPA28xfflYaPO38yiWwFBUQn-Pf4NJua26qCfiLBIHbq8Mx7qevm2akOP1dCoxNw1GXoMqyIghRmwbWxDpM18iflgc7dOFNkg11RkYzwLE4nwoXq8_y4v5iTa9A0Q4g==" data-poziv>
+  <form method="POST" action="https://b61131ba.sibforms.com/serve/MUIFAJWhHDPHDllmv3n8haYPynJiODYXR6hb0JSOer_RGjh48yZUwYNtHCLk5L80DDSOGD4DS2TREuM_ySiaPA28xfflYaPO38yiWwFBUQn-Pf4NJua26qCfiLBIHbq8Mx7qevm2akOP1dCoxNw1GXoMqyIghRmwbWxDpM18iflgc7dOFNkg11RkYzwLE4nwoXq8_y4v5iTa9A0Q4g==" data-poziv="gore">
     <input type="email" name="EMAIL" required placeholder="Tvoj mail"
            autocomplete="email" aria-label="Tvoj mail">
     <select name="ZUPANIJA" required aria-label="Županija">
@@ -350,7 +350,8 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
       obr[i].addEventListener("submit", function(){
         try{
           var ime = "prijava-" + (p.replace(/^\/|\.html$/g, "")
-                                   .replace(/\//g, "-") || "naslovnica");
+                                   .replace(/\//g, "-") || "naslovnica")
+                    + "-" + (this.getAttribute("data-poziv") || "gore");
           if(window.goatcounter && window.goatcounter.count)
             window.goatcounter.count({path: ime, title: "Prijava na mail", event: true});
         }catch(e){}
@@ -517,7 +518,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
      Posebno nam je važno ako je netočan <strong>rok prijave</strong>.</p>
   <p>Ne procjenjujemo tvoje šanse za pojedinu stipendiju. Za to pitaj instituciju
      koja je natječaj objavila.</p>
-  <p class="sitno">Zadnja provjera 08.12.2026. &nbsp;·&nbsp; 185 izvora &nbsp;·&nbsp;
+  <p class="sitno">Zadnja provjera 09.12.2026. &nbsp;·&nbsp; 185 izvora &nbsp;·&nbsp;
      podaci prikupljeni automatski &nbsp;·&nbsp;
      <a class="tiho" href="impressum.html">Impressum</a> &nbsp;·&nbsp;
      <a class="tiho" href="privatnost.html">Privatnost</a></p>
