@@ -407,8 +407,8 @@ def _skripta_grad():
 </style>
 <script>
 (function(){
-  if(window.__gradSpojen) return;
-  window.__gradSpojen = true;
+  // Moze se ucitati vise puta (poziv gore, dolje, skocni): svaki obrazac
+  // spaja se samo jednom, pa i oni koji su na stranici nize od prve skripte.
   var MJESTA = __MJESTA__;
   var FAKULTETI = __FAKULTETI__;
   var KRATICE = __KRATICE__;
@@ -509,7 +509,34 @@ def _skripta_grad():
 
   function spoji(zup){
     var obr = zup.form;
-    if(!obr) return;
+    if(!obr || obr.__spojen) return;
+    obr.__spojen = true;
+    // Fakultet: samo za studente; prijedlozi s popisa, a upis koji se
+    // poklopi bez kvacica pretvara se u sluzbeni naziv.
+    var fak = obr.querySelector("input[name=FAKULTET]");
+    var tip = obr.querySelector("select[name=TIP]");
+    if(fak && tip){
+      var fred = fak.closest("[data-fakultet]") || fak;
+      predlozi(fak, function(){ return FAKULTETI; }, KRATICE);
+      var tipPromjena = function(){
+        var da = tip.value === "student" || tip.value === "oba";
+        if(da) fred.removeAttribute("hidden");
+        else { fred.setAttribute("hidden", ""); fak.value = ""; }
+      };
+      tip.addEventListener("change", tipPromjena);
+      tipPromjena();
+      fak.addEventListener("blur", function(){
+        var v = (fak.value || "").trim();
+        for(var kk in KRATICE)
+          if(gol(kk) === gol(v) && typeof KRATICE[kk] === "string"){
+            fak.value = KRATICE[kk]; return; }
+        for(var i=0;i<FAKULTETI.length;i++){
+          if(gol(FAKULTETI[i]) === gol(v)){ fak.value = FAKULTETI[i]; return; }
+        }
+        fak.value = v;
+      });
+    }
+
     var grad = obr.querySelector("input[name=GRAD]");
     if(!grad) return;
     var red = grad.closest(".red") || grad;
@@ -546,32 +573,6 @@ def _skripta_grad():
         "Nema takvog mjesta u toj županiji. Odaberi iz prijedloga ili "
         + "ostavi prazno.");
       return false;
-    }
-
-    // Fakultet: samo za studente; prijedlozi s popisa, a upis koji se
-    // poklopi bez kvacica pretvara se u sluzbeni naziv.
-    var fak = obr.querySelector("input[name=FAKULTET]");
-    var tip = obr.querySelector("select[name=TIP]");
-    if(fak && tip){
-      var fred = fak.closest("[data-fakultet]") || fak;
-      predlozi(fak, function(){ return FAKULTETI; }, KRATICE);
-      var tipPromjena = function(){
-        var da = tip.value === "student" || tip.value === "oba";
-        if(da) fred.removeAttribute("hidden");
-        else { fred.setAttribute("hidden", ""); fak.value = ""; }
-      };
-      tip.addEventListener("change", tipPromjena);
-      tipPromjena();
-      fak.addEventListener("blur", function(){
-        var v = (fak.value || "").trim();
-        for(var kk in KRATICE)
-          if(gol(kk) === gol(v) && typeof KRATICE[kk] === "string"){
-            fak.value = KRATICE[kk]; return; }
-        for(var i=0;i<FAKULTETI.length;i++){
-          if(gol(FAKULTETI[i]) === gol(v)){ fak.value = FAKULTETI[i]; return; }
-        }
-        fak.value = v;
-      });
     }
 
     zup.addEventListener("change", osvjezi);
@@ -633,7 +634,10 @@ _POZIV_JS = """
     var obr = document.querySelectorAll("form[data-poziv]");
     for(var i=0;i<obr.length;i++){
       var t = obr[i].querySelector("select[name=TIP]");
-      if(tip && t && !t.value) t.value = tip;
+      if(tip && t && !t.value){
+        t.value = tip;
+        t.dispatchEvent(new Event("change"));
+      }
       obr[i].addEventListener("submit", function(){
         try{
           var ime = "prijava-" + (p.replace(/^\\/|\\.html$/g, "")
@@ -765,6 +769,11 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
   font-weight:600;font-size:.92rem;padding:.65rem 1.1rem;cursor:pointer;
   white-space:nowrap}}
 .obp button:hover{{filter:brightness(1.12)}}
+.obp .fk{{flex-basis:100%;position:relative}}
+.obp .fk[hidden]{{display:none}}
+.obp .fk input{{width:100%;font-family:"Plex",sans-serif;font-size:.92rem;
+  padding:.6rem .7rem;border:1px solid var(--linija);background:var(--papir);
+  color:var(--tinta)}}
 .obp .zamka{{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}}
 @media(max-width:600px){{.obp button{{width:100%}}}}
 </style>
@@ -784,6 +793,11 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
       <option value="student">Student</option>
       <option value="oba">I jedno i drugo</option>
     </select>
+    <div class="fk" data-fakultet hidden>
+      <input name="FAKULTET" type="text" autocomplete="off"
+             aria-label="Fakultet ili veleučilište"
+             placeholder="Fakultet ili veleučilište (nije obavezno)">
+    </div>
     <label class="prist"><input type="checkbox" required>
       <span>Slažem se da mi stipendije.hr šalje obavijesti o natječajima na
       mail; odjava je u svakoj poruci. Imam 16 ili više godina, ili
@@ -794,7 +808,7 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
     <input type="hidden" name="locale" value="en">
     <button type="submit">Prijavi me</button>
   </form>
-</aside>""" + _ZASTITA_JS + _POZIV_JS
+</aside>""" + _ZASTITA_JS + _skripta_grad() + _POZIV_JS
 
 def stranica(mapa, broj_izvora, vrijeme):
     """Napise docs/prijava-obavijesti.html. Ne radi nista ako nije spojeno."""
