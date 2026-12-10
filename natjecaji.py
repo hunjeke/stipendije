@@ -312,6 +312,10 @@ CSS = """
 .izlaz{display:inline-block;margin-top:1.4rem;background:var(--plava);color:#fff;
   text-decoration:none;font-weight:600;font-size:.95rem;padding:.8rem 1.2rem}
 .izlaz:hover{filter:brightness(1.12)}
+.podijeli{display:inline-block;margin:1.4rem 0 0 .6rem;background:none;cursor:pointer;
+  border:1px solid var(--plava);color:var(--plava);font:inherit;font-weight:600;
+  font-size:.95rem;padding:calc(.8rem - 1px) 1.2rem}
+.podijeli:hover{background:var(--plava);color:#fff}
 .natrag-popis{display:block;margin-top:2.4rem;padding-top:1.2rem;
   border-top:1px solid var(--linija);font-size:.92rem}
 .upoz-n{margin-top:1.6rem;border:1px dashed var(--linija);padding:.9rem 1rem;
@@ -321,6 +325,7 @@ CSS = """
   .kutija{padding:.9rem}
   .kutija dl{grid-template-columns:7rem 1fr;gap:.4rem .7rem;font-size:.92rem}
   .izlaz{display:block;text-align:center}
+  .podijeli{display:block;width:100%;margin:.6rem 0 0}
 }
 """
 
@@ -489,8 +494,45 @@ def _strukturirano(z, naslov, pod, zup, slug_zup, opis, adresa):
              "itemListElement": put}
     return ("".join(
         f'<script type="application/ld+json">'
-        f'{_json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>'
+        f'{_json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", _ZATVARANJE)}</script>'
         for d in (program, staze)))
+
+
+# "</" u JSON-u bi zatvorio <script>; "<\/" je u JSON-u isti tekst.
+_ZATVARANJE = "<\\/"
+
+
+def _podijeli(slug, naslov, esc):
+    """Gumb "Pošalji prijatelju" (12/2026).
+
+    Za stipendije se cesto dozna od prijatelja i iz grupa razreda, pa gumb
+    olaksava upravo to: na mobitelu otvara dijeljenje (WhatsApp, Instagram...),
+    na racunalu kopira poveznicu i javi "Kopirano ✓". GoatCounter broji klik
+    kao "podijeli-<slug>".
+    """
+    adresa = f"{BAZA}/{MAPA_NATJECAJA}/{slug}.html"
+    return (f'<button type="button" class="podijeli" data-url="{esc(adresa)}" '
+            f'data-naslov="{esc(naslov)}" data-goatcounter-click="podijeli-{esc(slug)}">'
+            'Pošalji prijatelju</button>'
+            """<script>
+document.querySelectorAll(".podijeli").forEach(function(b){
+  b.addEventListener("click", function(){
+    var url = b.dataset.url, naslov = b.dataset.naslov;
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+      navigator.share({title: naslov, text: naslov + " — stipendije.hr", url: url})
+        .catch(function(){});
+      return;
+    }
+    var gotovo = function(){
+      var stari = b.textContent;
+      b.textContent = "Kopirano \u2713";
+      setTimeout(function(){ b.textContent = stari; }, 2000);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(gotovo, function(){ prompt("Kopiraj poveznicu:", url); });
+    else prompt("Kopiraj poveznicu:", url);
+  });
+});
+</script>""")
 
 
 def _poziv_mail(zup):
@@ -633,7 +675,7 @@ def stranica(mapa, z, eur, iznos_polja_f, datumi_u_brojke, esc,
 <div class="odakle">{esc(pod)}</div>
 <div class="kutija"><dl>{polja}</dl></div>
 {upute}{nap}
-{gumb}
+{gumb}{_podijeli(z.get("slug") or "", naslov, esc)}
 {upoz}
 {poziv}
 <a class="natrag-popis" href="../">&larr; Svi otvoreni natječaji za stipendije</a>
