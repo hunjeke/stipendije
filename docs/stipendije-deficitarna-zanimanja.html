@@ -305,6 +305,11 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
   font-weight:600;font-size:.92rem;padding:.65rem 1.1rem;cursor:pointer;
   white-space:nowrap}
 .obp button:hover{filter:brightness(1.12)}
+.obp .fk{flex-basis:100%;position:relative}
+.obp .fk[hidden]{display:none}
+.obp .fk input{width:100%;font-family:"Plex",sans-serif;font-size:.92rem;
+  padding:.6rem .7rem;border:1px solid var(--linija);background:var(--papir);
+  color:var(--tinta)}
 .obp .zamka{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media(max-width:600px){.obp button{width:100%}}
 </style>
@@ -324,6 +329,11 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
       <option value="student">Student</option>
       <option value="oba">I jedno i drugo</option>
     </select>
+    <div class="fk" data-fakultet hidden>
+      <input name="FAKULTET" type="text" autocomplete="off"
+             aria-label="Fakultet ili veleučilište"
+             placeholder="Fakultet ili veleučilište (nije obavezno)">
+    </div>
     <label class="prist"><input type="checkbox" required>
       <span>Slažem se da mi stipendije.hr šalje obavijesti o natječajima na
       mail; odjava je u svakoj poruci. Imam 16 ili više godina, ili
@@ -353,6 +363,199 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
     catch(x){ e.preventDefault(); }
   }, true);
 })();
+</script><style>
+.predl{position:absolute;left:0;right:0;z-index:20;margin:2px 0 0;padding:0;
+  list-style:none;background:var(--papir);border:1px solid var(--linija);
+  box-shadow:0 6px 18px rgba(0,0,0,.12);max-height:16rem;overflow:auto}
+.predl li{padding:.55rem .7rem;font-size:.92rem;cursor:pointer}
+.predl li:hover,.predl li.akt{background:var(--karta);color:var(--plava)}
+</style>
+<script>
+(function(){
+  // Moze se ucitati vise puta (poziv gore, dolje, skocni): svaki obrazac
+  // spaja se samo jednom, pa i oni koji su na stranici nize od prve skripte.
+  var MJESTA = {"Bjelovarsko-bilogorska županija": ["Berek", "Bjelovar", "Čazma", "Daruvar", "Dežanovac", "Đulovac", "Garešnica", "Grubišno Polje", "Hercegovac", "Ivanska", "Kapela", "Končanica", "Nova Rača", "Rovišće", "Šandrovac", "Severin", "Sirač", "Štefanje", "Velika Pisanica", "Velika Trnovitica", "Veliki Grđevac", "Veliko Trojstvo", "Zrinski Topolovac"], "Brodsko-posavska županija": ["Bebrina", "Brodski Stupnik", "Bukovlje", "Cernik", "Davor", "Donji Andrijevci", "Dragalić", "Garčin", "Gornja Vrba", "Gornji Bogićevci", "Gundinci", "Klakar", "Nova Gradiška", "Nova Kapela", "Okučani", "Oprisavci", "Oriovac", "Podcrkavlje", "Rešetari", "Sibinj", "Sikirevci", "Slavonski Brod", "Slavonski Šamac", "Stara Gradiška", "Staro Petrovo Selo", "Velika Kopanica", "Vrbje", "Vrpolje"], "Dubrovačko-neretvanska županija": ["Blato", "Dubrovačko primorje", "Dubrovnik", "Janjina", "Konavle", "Korčula", "Kula Norinska", "Lastovo", "Lumbarda", "Metković", "Mljet", "Opuzen", "Orebić", "Ploče", "Pojezerje", "Slivno", "Smokvica", "Ston", "Trpanj", "Vela Luka", "Zažablje", "Župa dubrovačka"], "Istarska županija": ["Bale-Valle", "Barban", "Brtonigla-Verteneglio", "Buje-Buie", "Buzet", "Cerovlje", "Fažana-Fasana", "Funtana-Fontane", "Gračišće", "Grožnjan-Grisignana", "Kanfanar", "Karojba", "Kaštelir-Labinci-Castelliere-S. Domenica", "Kršan", "Labin", "Lanišće", "Ližnjan-Lisignano", "Lupoglav", "Marčana", "Medulin", "Motovun-Montona", "Novigrad", "Oprtalj-Portole", "Pazin", "Pićan", "Poreč", "Pula", "Raša", "Rovinj", "Sveta Nedelja", "Sveti Lovreč", "Sveti Petar u Šumi", "Svetvinčenat", "Tar-Vabriga-Torre Abrega", "Tinjan", "Umag", "Višnjan-Visignano", "Vižinada-Visinada", "Vodnjan", "Vrsar-Orsera", "Žminj"], "Karlovačka županija": ["Barilović", "Bosiljevo", "Cetingrad", "Draganić", "Duga Resa", "Generalski Stol", "Josipdol", "Kamanje", "Karlovac", "Krnjak", "Lasinja", "Netretić", "Ogulin", "Ozalj", "Plaški", "Rakovica", "Ribnik", "Saborsko", "Slunj", "Tounj", "Vojnić", "Žakanje"], "Koprivničko-križevačka županija": ["Đelekovec", "Drnje", "Đurđevac", "Ferdinandovac", "Gola", "Gornja Rijeka", "Hlebine", "Kalinovac", "Kalnik", "Kloštar Podravski", "Koprivnica", "Koprivnički Bregi", "Koprivnički Ivanec", "Križevci", "Legrad", "Molve", "Novigrad Podravski", "Novo Virje", "Peteranec", "Podravske Sesvete", "Rasinja", "Sokolovac", "Sveti Ivan Žabno", "Sveti Petar Orehovec", "Virje"], "Krapinsko-zagorska županija": ["Bedekovčina", "Budinščina", "Desinić", "Donja Stubica", "Đurmanec", "Gornja Stubica", "Hrašćina", "Hum na Sutli", "Jesenje", "Klanjec", "Konjščina", "Kraljevec na Sutli", "Krapina", "Krapinske Toplice", "Kumrovec", "Lobor", "Mače", "Marija Bistrica", "Mihovljan", "Novi Golubovec", "Oroslavje", "Petrovsko", "Pregrada", "Radoboj", "Stubičke Toplice", "Sveti Križ Začretje", "Tuhelj", "Veliko Trgovišće", "Zabok", "Zagorska Sela", "Zlatar", "Zlatar Bistrica"], "Ličko-senjska županija": ["Brinje", "Donji Lapac", "Gospić", "Karlobag", "Lovinac", "Novalja", "Otočac", "Perušić", "Plitvička Jezera", "Senj", "Udbina", "Vrhovine"], "Međimurska županija": ["Belica", "Čakovec", "Dekanovec", "Domašinec", "Donja Dubrava", "Donji Kraljevec", "Donji Vidovec", "Goričan", "Gornji Mihaljevec", "Kotoriba", "Mala Subotica", "Mursko Središće", "Nedelišće", "Orehovica", "Podturen", "Prelog", "Pribislavec", "Selnica", "Šenkovec", "Strahoninec", "Štrigova", "Sveta Marija", "Sveti Juraj na Bregu", "Sveti Martin na Muri", "Vratišinec"], "Osječko-baranjska županija": ["Antunovac", "Beli Manastir", "Belišće", "Bilje", "Bizovac", "Čeminac", "Čepin", "Đakovo", "Darda", "Donja Motičina", "Donji Miholjac", "Draž", "Drenje", "Đurđenovac", "Erdut", "Ernestinovo", "Feričanci", "Gorjani", "Jagodnjak", "Kneževi Vinogradi", "Koška", "Levanjska Varoš", "Magadenovac", "Marijanci", "Našice", "Osijek", "Petlovac", "Petrijevci", "Podgorač", "Podravska Moslavina", "Popovac", "Punitovci", "Satnica Đakovačka", "Semeljci", "Šodolovci", "Strizivojna", "Trnava", "Valpovo", "Viljevo", "Viškovci", "Vladislavci", "Vuka"], "Požeško-slavonska županija": ["Brestovac", "Čaglin", "Jakšić", "Kaptol", "Kutjevo", "Lipik", "Pakrac", "Pleternica", "Požega", "Velika"], "Primorsko-goranska županija": ["Bakar", "Baška", "Brod Moravice", "Čabar", "Čavle", "Cres", "Crikvenica", "Delnice", "Dobrinj", "Fužine", "Jelenje", "Kastav", "Klana", "Kostrena", "Kraljevica", "Krk", "Lokve", "Lopar", "Lovran", "Mali Lošinj", "Malinska-Dubašnica", "Matulji", "Mošćenička Draga", "Mrkopalj", "Novi Vinodolski", "Omišalj", "Opatija", "Punat", "Rab", "Ravna Gora", "Rijeka", "Skrad", "Vinodolska općina", "Viškovo", "Vrbnik", "Vrbovsko"], "Sisačko-moslavačka županija": ["Donji Kukuruzari", "Dvor", "Glina", "Gvozd", "Hrvatska Dubica", "Hrvatska Kostajnica", "Jasenovac", "Kutina", "Lekenik", "Lipovljani", "Majur", "Martinska Ves", "Novska", "Petrinja", "Popovača", "Sisak", "Sunja", "Topusko", "Velika Ludina"], "Splitsko-dalmatinska županija": ["Baška Voda", "Bol", "Brela", "Cista Provo", "Dicmo", "Dugi Rat", "Dugopolje", "Gradac", "Hrvace", "Hvar", "Imotski", "Jelsa", "Kaštela", "Klis", "Komiža", "Lećevica", "Lokvičići", "Lovreć", "Makarska", "Marina", "Milna", "Muć", "Nerežišća", "Okrug", "Omiš", "Otok", "Podbablje", "Podgora", "Podstrana", "Postira", "Prgomet", "Primorski Dolac", "Proložac", "Pučišća", "Runovići", "Seget", "Selca", "Šestanovac", "Sinj", "Solin", "Šolta", "Split", "Stari Grad", "Sućuraj", "Supetar", "Sutivan", "Trilj", "Trogir", "Tučepi", "Vis", "Vrgorac", "Vrlika", "Zadvarje", "Zagvozd", "Zmijavci"], "Varaždinska županija": ["Bednja", "Beretinec", "Breznica", "Breznički Hum", "Cestica", "Donja Voća", "Gornji Kneginec", "Ivanec", "Jalžabet", "Klenovnik", "Lepoglava", "Ljubešćica", "Ludbreg", "Mali Bukovec", "Martijanec", "Maruševec", "Novi Marof", "Petrijanec", "Sračinec", "Sveti Đurđ", "Sveti Ilija", "Trnovec Bartolovečki", "Varaždin", "Varaždinske Toplice", "Veliki Bukovec", "Vidovec", "Vinica", "Visoko"], "Virovitičko-podravska županija": ["Čačinci", "Čađavica", "Crnac", "Gradina", "Lukač", "Mikleuš", "Nova Bukovica", "Orahovica", "Pitomača", "Slatina", "Sopje", "Špišić Bukovica", "Suhopolje", "Virovitica", "Voćin", "Zdenci"], "Vukovarsko-srijemska županija": ["Andrijaševci", "Babina Greda", "Bogdanovci", "Borovo", "Bošnjaci", "Cerna", "Drenovci", "Gradište", "Gunja", "Ilok", "Ivankovo", "Jarmina", "Lovas", "Markušica", "Negoslavci", "Nijemci", "Nuštar", "Otok", "Privlaka", "Stari Jankovci", "Stari Mikanovci", "Štitar", "Tompojevci", "Tordinci", "Tovarnik", "Trpinja", "Vinkovci", "Vođinci", "Vrbanja", "Vukovar", "Županja"], "Zadarska županija": ["Benkovac", "Bibinje", "Biograd na Moru", "Galovac", "Gračac", "Jasenice", "Kali", "Kolan", "Kukljica", "Lišane Ostrovičke", "Nin", "Novigrad", "Obrovac", "Pag", "Pakoštane", "Pašman", "Polača", "Poličnik", "Posedarje", "Povljana", "Preko", "Privlaka", "Ražanac", "Sali", "Škabrnja", "Stankovci", "Starigrad", "Sukošan", "Sveti Filip i Jakov", "Tkon", "Vir", "Vrsi", "Zadar", "Zemunik Donji"], "Zagrebačka županija": ["Bedenica", "Bistra", "Brckovljani", "Brdovec", "Dubrava", "Dubravica", "Dugo Selo", "Farkaševac", "Gradec", "Ivanić-Grad", "Jakovlje", "Jastrebarsko", "Klinča Sela", "Kloštar Ivanić", "Krašić", "Kravarsko", "Križ", "Luka", "Marija Gorica", "Orle", "Pisarovina", "Pokupsko", "Preseka", "Pušća", "Rakovec", "Rugvica", "Samobor", "Stupnik", "Sveta Nedelja", "Sveti Ivan Zelina", "Velika Gorica", "Vrbovec", "Zaprešić", "Žumberak"], "Šibensko-kninska županija": ["Bilice", "Biskupija", "Civljane", "Drniš", "Ervenik", "Kijevo", "Kistanje", "Knin", "Murter-Kornati", "Pirovac", "Primošten", "Promina", "Rogoznica", "Ružić", "Šibenik", "Skradin", "Tisno", "Tribunj", "Unešić", "Vodice"]};
+  var FAKULTETI = ["Agronomski fakultet Sveučilišta u Zagrebu", "Akademija dramske umjetnosti Sveučilišta u Zagrebu", "Akademija likovnih umjetnosti Sveučilišta u Zagrebu", "Akademija primijenjenih umjetnosti", "Akademija za umjetnost i kulturu u Osijeku", "Arhitektonski fakultet Sveučilišta u Zagrebu", "Biotehnički odjel Sveučilišta u Slavonskom Brodu", "Edukacijsko-rehabilitacijski fakultet Sveučilišta u Zagrebu", "EFFECTUS veleučilište", "Ekonomski fakultet Sveučilišta u Dubrovniku", "Ekonomski fakultet Sveučilišta u Osijeku", "Ekonomski fakultet Sveučilišta u Rijeci", "Ekonomski fakultet Sveučilišta u Splitu", "Ekonomski fakultet Sveučilišta u Zagrebu", "Evanđeosko teološko veleučilište", "Fakultet agrobiotehničkih znanosti Osijek", "Fakultet biotehnologije i razvoja lijekova Sveučilišta u Rijeci", "Fakultet dentalne medicine Sveučilišta u Rijeci", "Fakultet ekonomije i turizma Dr. Mijo Mirković u Puli", "Fakultet elektrotehnike i primijenjenog računarstva Sveučilišta u Dubrovniku", "Fakultet elektrotehnike i računarstva Sveučilišta u Zagrebu", "Fakultet elektrotehnike, računarstva i informacijskih tehnologija Osijek", "Fakultet elektrotehnike, strojarstva i brodogradnje Sveučilišta u Splitu", "Fakultet filozofije i religijskih znanosti", "Fakultet građevinarstva, arhitekture i geodezije Sveučilišta u Splitu", "Fakultet hrvatskih studija Sveučilišta u Zagrebu", "Fakultet informatike i digitalnih tehnologija Sveučilišta u Rijeci", "Fakultet informatike u Puli", "Fakultet kemijskog inženjerstva i tehnologije Sveučilišta u Zagrebu", "Fakultet organizacije i informatike u Varaždinu Sveučilišta u Zagrebu", "Fakultet političkih znanosti Sveučilišta u Zagrebu", "Fakultet primijenjene matematike i informatike", "Fakultet prirodnih znanosti u Puli", "Fakultet prometnih znanosti Sveučilišta u Zagrebu", "Fakultet strojarstva i brodogradnje Sveučilišta u Zagrebu", "Fakultet šumarstva i drvne tehnologije", "Fakultet turizma i ruralnog razvoja u Požegi Sveučilišta u Osijeku", "Fakultet za dentalnu medicinu i zdravstvo Osijek", "Fakultet za fiziku Sveučilišta u Rijeci", "Fakultet za forenzičke znanosti bez pravne osobnosti Sveučilišta u Splitu", "Fakultet za matematiku Sveučilišta u Rijeci", "Fakultet za medije i odnose s javnošću Sveučilišta u Dubrovniku", "Fakultet za menadžment u turizmu i ugostiteljstvu Sveučilišta u Rijeci", "Fakultet za odgojne i obrazovne znanosti Sveučilišta u Osijeku", "Fakultet za odgojne i obrazovne znanosti u Puli", "Fakultet zdravstvenih studija Sveučilišta u Rijeci", "Fakultet zdravstvenih znanosti Sveučilišta u Splitu", "Fakultet znanosti o moru bez pravne osobnosti Sveučilišta u Splitu", "Farmaceutsko-biokemijski fakultet Sveučilišta u Zagrebu", "Filozofski fakultet Sveučilišta u Osijeku", "Filozofski fakultet Sveučilišta u Rijeci", "Filozofski fakultet Sveučilišta u Zagrebu", "Filozofski fakultet u Puli", "Filozofski fakultet u Splitu", "Geodetski fakultet Sveučilišta u Zagrebu", "Geotehnički fakultet Sveučilišta u Zagrebu", "Građevinski fakultet Sveučilišta u Rijeci", "Građevinski fakultet Sveučilišta u Zagrebu", "Građevinski i arhitektonski fakultet Sveučilišta u Osijeku", "Grafički fakultet Sveučilišta u Zagrebu", "Hrvatsko katoličko sveučilište u Zagrebu", "Istarsko veleučilište", "Katolički bogoslovni fakultet Sveučilišta u Splitu", "Katolički bogoslovni fakultet Sveučilišta u Zagrebu", "Katolički bogoslovni fakultet u Đakovu Sveučilišta u Osijeku", "Kemijsko-tehnološki fakultet Sveučilišta u Splitu", "Kineziološki fakultet Sveučilišta u Osijeku", "Kineziološki fakultet Sveučilišta u Splitu", "Kineziološki fakultet Sveučilišta u Zagrebu", "Libertas Međunarodno sveučilište", "Medicinski fakultet Sveučilišta u Osijeku", "Medicinski fakultet Sveučilišta u Rijeci", "Medicinski fakultet Sveučilišta u Splitu", "Medicinski fakultet Sveučilišta u Zagrebu", "Medicinski fakultet u Puli", "Metalurški fakultet Sveučilišta u Zagrebu", "MUP - Veleučilište kriminalistike i javne sigurnosti", "Muzička akademija Sveučilišta u Zagrebu", "Muzička akademija u Puli", "Odjel društveno-humanističkih znanosti Sveučilišta u Slavonskom Brodu", "Odjel za anglistiku Sveučilišta u Zadru", "Odjel za arheologiju Sveučilišta u Zadru", "Odjel za biologiju Sveučilišta u Osijeku", "Odjel za ekologiju, agronomiju i akvakulturu Sveučilišta u Zadru", "Odjel za ekonomiju Sveučilišta u Zadru", "Odjel za etnologiju i antropologiju Sveučilišta u Zadru", "Odjel za filozofiju Sveučilišta u Zadru", "Odjel za fiziku Sveučilišta u Osijeku", "Odjel za francuske i frankofonske studije Sveučilišta u Zadru", "Odjel za geografiju Sveučilišta u Zadru", "Odjel za germanistiku Sveučilišta u Zadru", "Odjel za hispanistiku i iberske studije Sveučilišta u Zadru", "Odjel za informacijske znanosti i tehnologije Sveučilišta u Zadru", "Odjel za izobrazbu učitelja i odgojitelja Sveučilišta u Zadru", "Odjel za kemiju Sveučilišta u Osijeku", "Odjel za klasičnu filologiju Sveučilišta u Zadru", "Odjel za kroatistiku Sveučilišta u Zadru", "Odjel za lingvistiku Sveučilišta u Zadru", "Odjel za nastavničke studije u Gospiću", "Odjel za pedagogiju Sveučilišta u Zadru", "Odjel za povijest Sveučilišta u Zadru", "Odjel za povijest umjetnosti Sveučilišta u Zadru", "Odjel za primijenjene komunikacijske znanosti Sveučilišta u Zadru", "Odjel za primijenjenu ekologiju Sveučilišta u Dubrovniku", "Odjel za psihologiju Sveučilišta u Zadru", "Odjel za rusistiku Sveučilišta u Zadru", "Odjel za sociologiju Sveučilišta u Zadru", "Odjel za talijanistiku Sveučilišta u Zadru", "Odjel za zdravstvene studije Sveučilišta u Dubrovniku", "Odjel za zdravstvene studije Sveučilišta u Zadru", "Pomorski fakultet Sveučilišta u Dubrovniku", "Pomorski fakultet Sveučilišta u Rijeci", "Pomorski fakultet Sveučilišta u Splitu", "Pomorski odjel Sveučilišta u Zadru", "Poslovno veleučilište Zagreb", "Pravni fakultet Sveučilišta u Osijeku", "Pravni fakultet Sveučilišta u Rijeci", "Pravni fakultet Sveučilišta u Splitu", "Pravni fakultet Sveučilišta u Zagrebu", "Prehrambeno tehnološki fakultet Sveučilišta u Osijeku", "Prehrambeno-biotehnološki fakultet Sveučilišta u Zagrebu", "Prirodoslovno-matematički fakultet Sveučilišta u Splitu", "Prirodoslovno-matematički fakultet Sveučilišta u Zagrebu", "RIT Croatia", "Rudarsko-geološko-naftni fakultet Sveučilišta u Zagrebu", "Stomatološki fakultet Sveučilišta u Zagrebu", "Strojarski fakultet Sveučilišta u Slavonskom Brodu", "Sveučilišni centar za protestantsku teologiju Matija Vlačić Ilirik", "Sveučilišni odjel za stručne studije", "Sveučilište Algebra Bernays", "Sveučilište Josipa Jurja Strossmayera u Osijeku", "Sveučilište Jurja Dobrile u Puli", "Sveučilište obrane i sigurnosti \"Dr. Franjo Tuđman\"", "Sveučilište Sjever", "Sveučilište u Dubrovniku", "Sveučilište u Rijeci", "Sveučilište u Slavonskom Brodu", "Sveučilište u Splitu", "Sveučilište u Zadru", "Sveučilište u Zagrebu", "Sveučilište VERN", "Tehnički fakultet Sveučilišta u Rijeci", "Tehnički fakultet u Puli", "Tehnički odjel Sveučilišta u Slavonskom Brodu", "Tehničko veleučilište u Zagrebu", "Tekstilno-tehnološki fakultet Sveučilišta u Zagrebu", "Teološko-katehetski odjel Sveučilišta u Zadru", "Učiteljski fakultet Sveučilišta u Rijeci", "Učiteljski fakultet Sveučilišta u Zagrebu", "Umjetnička akademija Sveučilišta u Splitu", "Veleučilište \"Lavoslav Ružička\" u Vukovaru", "Veleučilište \"Nikola Tesla\" u Gospiću", "Veleučilište Aspira", "Veleučilište Ivanić-Grad", "Veleučilište PAR", "Veleučilište s pravom javnosti BALTAZAR ZAPREŠIĆ", "Veleučilište studija sigurnosti", "Veleučilište u Bjelovaru", "Veleučilište u Karlovcu", "Veleučilište u Križevcima", "Veleučilište u Rijeci", "Veleučilište u Šibeniku", "Veleučilište u Virovitici", "Veleučilište Velika Gorica", "Veterinarski fakultet Sveučilišta u Zagrebu", "Zagrebačka škola ekonomije i managementa", "Zdravstveno veleučilište u Zagrebu"];
+  var KRATICE = {"EFZG": "Ekonomski fakultet Sveučilišta u Zagrebu", "FFZG": "Filozofski fakultet Sveučilišta u Zagrebu", "FER": "Fakultet elektrotehnike i računarstva Sveučilišta u Zagrebu", "FSB": "Fakultet strojarstva i brodogradnje Sveučilišta u Zagrebu", "FOI": "Fakultet organizacije i informatike u Varaždinu Sveučilišta u Zagrebu", "PMF": "Prirodoslovno-matematički fakultet Sveučilišta u Zagrebu", "PMFST": "Prirodoslovno-matematički fakultet Sveučilišta u Splitu", "PBF": "Prehrambeno-biotehnološki fakultet Sveučilišta u Zagrebu", "RGN": "Rudarsko-geološko-naftni fakultet Sveučilišta u Zagrebu", "TTF": "Tekstilno-tehnološki fakultet Sveučilišta u Zagrebu", "ALU": "Akademija likovnih umjetnosti Sveučilišta u Zagrebu", "ADU": "Akademija dramske umjetnosti Sveučilišta u Zagrebu", "ERF": "Edukacijsko-rehabilitacijski fakultet Sveučilišta u Zagrebu", "FPZG": "Fakultet političkih znanosti Sveučilišta u Zagrebu", "FPZ": "Fakultet prometnih znanosti Sveučilišta u Zagrebu", "FKIT": "Fakultet kemijskog inženjerstva i tehnologije Sveučilišta u Zagrebu", "FBF": "Farmaceutsko-biokemijski fakultet Sveučilišta u Zagrebu", "TVZ": "Tehničko veleučilište u Zagrebu", "ZŠEM": "Zagrebačka škola ekonomije i managementa", "EFRI": "Ekonomski fakultet Sveučilišta u Rijeci", "FFRI": "Filozofski fakultet Sveučilišta u Rijeci", "PFRI": "Pomorski fakultet Sveučilišta u Rijeci", "MEDRI": "Medicinski fakultet Sveučilišta u Rijeci", "EFST": "Ekonomski fakultet Sveučilišta u Splitu", "FFST": "Filozofski fakultet u Splitu", "KTF": "Kemijsko-tehnološki fakultet Sveučilišta u Splitu", "FESB": "Fakultet elektrotehnike, strojarstva i brodogradnje Sveučilišta u Splitu", "EFOS": "Ekonomski fakultet Sveučilišta u Osijeku", "FFOS": "Filozofski fakultet Sveučilišta u Osijeku", "PRAVOS": "Pravni fakultet Sveučilišta u Osijeku", "FERIT": "Fakultet elektrotehnike, računarstva i informacijskih tehnologija Osijek", "Varaždin": ["Fakultet organizacije i informatike u Varaždinu Sveučilišta u Zagrebu", "Geotehnički fakultet Sveučilišta u Zagrebu", "Sveučilište Sjever"]};
+  var brojac = 0;
+
+  function gol(s){
+    s = (s || "").toLowerCase();
+    var a = "čćđšž", b = "ccdsz";
+    var out = "";
+    for(var i=0;i<s.length;i++){
+      var j = a.indexOf(s[i]);
+      out += j < 0 ? s[i] : b[j];
+    }
+    return out.replace(/\s+/g, " ").trim();
+  }
+
+  // Padajuci prijedlozi dok se tipka; usporeduje bez kvacica i velikih
+  // slova, a naziv koji pocinje upisanim ide prvi.
+  var SITNE = ["i", "u", "o", "s", "za", "na", "bez", "dr."];
+  function predlozi(polje, dohvati, kratice){
+    var omot = polje.parentNode;
+    omot.style.position = "relative";
+    var ul = document.createElement("ul");
+    ul.className = "predl";
+    ul.hidden = true;
+    polje.insertAdjacentElement("afterend", ul);
+    var akt = -1;
+    function zatvori(){ ul.hidden = true; ul.innerHTML = ""; akt = -1; }
+    function odaberi(v){ polje.value = v; zatvori();
+      polje.dispatchEvent(new Event("change")); }
+    function prikazi(){
+      var q = gol(polje.value), lst = dohvati() || [];
+      ul.innerHTML = ""; akt = -1;
+      if(!q){ zatvori(); return; }
+      var prvi = [], drugi = [], ostali = [];
+      var qr = q.split(" ");
+      for(var i=0;i<lst.length;i++){
+        var g = gol(lst[i]), rijeci = g.split(/[\s\-"]+/);
+        if(g.indexOf(q) === 0){ prvi.push(lst[i]); continue; }
+        // svaka upisana rijec je pocetak neke rijeci u nazivu
+        // ("ekonomski zag"), ili kratica od pocetnih slova ("fer", "pmf")
+        var sve = true;
+        for(var k=0;k<qr.length && sve;k++){
+          var ima = false;
+          for(var m=0;m<rijeci.length;m++)
+            if(rijeci[m].indexOf(qr[k]) === 0){ ima = true; break; }
+          sve = ima;
+        }
+        var krat = "";
+        for(var m=0;m<rijeci.length;m++)
+          if(rijeci[m] && SITNE.indexOf(rijeci[m]) < 0) krat += rijeci[m][0];
+        if(sve || (q.length > 1 && qr.length === 1 && krat.indexOf(q) === 0))
+          drugi.push(lst[i]);
+        else if(g.indexOf(q) > 0) ostali.push(lst[i]);
+      }
+      if(kratice){
+        var po_kratici = [];
+        for(var kk in kratice){
+          if(gol(kk).indexOf(q) !== 0) continue;
+          var cilj = [].concat(kratice[kk]);
+          for(var c=0;c<cilj.length;c++)
+            if(po_kratici.indexOf(cilj[c]) < 0) po_kratici.push(cilj[c]);
+        }
+        var rest = prvi.concat(drugi, ostali).filter(function(x){
+          return po_kratici.indexOf(x) < 0; });
+        prvi = po_kratici; drugi = rest; ostali = [];
+      }
+      var nadeno = prvi.concat(drugi, ostali).slice(0, 8);
+      if(!nadeno.length){ zatvori(); return; }
+      for(var j=0;j<nadeno.length;j++){
+        var li = document.createElement("li");
+        li.textContent = nadeno[j];
+        li.addEventListener("mousedown", function(e){
+          e.preventDefault(); odaberi(this.textContent); });
+        ul.appendChild(li);
+      }
+      ul.hidden = false;
+    }
+    function oznaci(n){
+      var li = ul.children;
+      if(!li.length) return;
+      if(akt >= 0) li[akt].className = "";
+      akt = (n + li.length) % li.length;
+      li[akt].className = "akt";
+    }
+    polje.addEventListener("input", prikazi);
+    polje.addEventListener("focus", prikazi);
+    polje.addEventListener("blur", function(){ setTimeout(zatvori, 100); });
+    polje.addEventListener("keydown", function(e){
+      if(ul.hidden) return;
+      if(e.key === "ArrowDown"){ e.preventDefault(); oznaci(akt + 1); }
+      else if(e.key === "ArrowUp"){ e.preventDefault(); oznaci(akt - 1); }
+      else if(e.key === "Enter" && akt >= 0){
+        e.preventDefault(); odaberi(ul.children[akt].textContent); }
+      else if(e.key === "Escape"){ zatvori(); }
+    });
+  }
+
+  function spoji(zup){
+    var obr = zup.form;
+    if(!obr || obr.__spojen) return;
+    obr.__spojen = true;
+    // Fakultet: samo za studente; prijedlozi s popisa, a upis koji se
+    // poklopi bez kvacica pretvara se u sluzbeni naziv.
+    var fak = obr.querySelector("input[name=FAKULTET]");
+    var tip = obr.querySelector("select[name=TIP]");
+    if(fak && tip){
+      var fred = fak.closest("[data-fakultet]") || fak;
+      predlozi(fak, function(){ return FAKULTETI; }, KRATICE);
+      var tipPromjena = function(){
+        var da = tip.value === "student" || tip.value === "oba";
+        if(da) fred.removeAttribute("hidden");
+        else { fred.setAttribute("hidden", ""); fak.value = ""; }
+      };
+      tip.addEventListener("change", tipPromjena);
+      tipPromjena();
+      fak.addEventListener("blur", function(){
+        var v = (fak.value || "").trim();
+        for(var kk in KRATICE)
+          if(gol(kk) === gol(v) && typeof KRATICE[kk] === "string"){
+            fak.value = KRATICE[kk]; return; }
+        for(var i=0;i<FAKULTETI.length;i++){
+          if(gol(FAKULTETI[i]) === gol(v)){ fak.value = FAKULTETI[i]; return; }
+        }
+        fak.value = v;
+      });
+    }
+
+    var grad = obr.querySelector("input[name=GRAD]");
+    if(!grad) return;
+    var red = grad.closest(".red") || grad;
+
+    grad.setAttribute("autocomplete", "off");
+    var popis = [];
+    // Vlastiti prijedlozi umjesto <datalist>: preglednik u datalisti trazi
+    // s kvacicama, pa "cak" nije nudio Čakovec (12/2026).
+    predlozi(grad, function(){ return popis; });
+
+    function osvjezi(){
+      popis = MJESTA[zup.value] || [];
+      grad.value = "";
+      grad.placeholder = popis.length
+        ? "Počni tipkati, npr. " + popis[0]
+        : "";
+      if(red.setAttribute){
+        if(popis.length) red.removeAttribute("hidden");
+        else red.setAttribute("hidden", "");
+      }
+    }
+
+    function sredi(){
+      var v = (grad.value || "").trim();
+      if(!v){ grad.value = ""; grad.setCustomValidity(""); return true; }
+      for(var i=0;i<popis.length;i++){
+        if(gol(popis[i]) === gol(v)){
+          grad.value = popis[i];        // upisano -> sluzbeno ime
+          grad.setCustomValidity("");
+          return true;
+        }
+      }
+      grad.setCustomValidity(
+        "Nema takvog mjesta u toj županiji. Odaberi iz prijedloga ili "
+        + "ostavi prazno.");
+      return false;
+    }
+
+    zup.addEventListener("change", osvjezi);
+    grad.addEventListener("input", function(){ grad.setCustomValidity(""); });
+    grad.addEventListener("blur", sredi);
+    obr.addEventListener("submit", function(e){
+      if(!sredi()){
+        e.preventDefault();
+        grad.reportValidity();
+        grad.focus();
+      }
+    });
+    osvjezi();
+  }
+
+  var sve = document.querySelectorAll("select[name=ZUPANIJA]");
+  for(var i=0;i<sve.length;i++) spoji(sve[i]);
+})();
 </script>
 <script>
 (function(){
@@ -365,7 +568,10 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
     var obr = document.querySelectorAll("form[data-poziv]");
     for(var i=0;i<obr.length;i++){
       var t = obr[i].querySelector("select[name=TIP]");
-      if(tip && t && !t.value) t.value = tip;
+      if(tip && t && !t.value){
+        t.value = tip;
+        t.dispatchEvent(new Event("change"));
+      }
       obr[i].addEventListener("submit", function(){
         try{
           var ime = "prijava-" + (p.replace(/^\/|\.html$/g, "")
