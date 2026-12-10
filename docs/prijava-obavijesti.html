@@ -213,7 +213,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
   rokovi su kratki — često petnaest dana od objave. Umjesto da provjeravaš,
   ostavi mail i javimo ti.</p>
 
-<form class="obr" method="POST" action="https://b61131ba.sibforms.com/serve/MUIFAJWhHDPHDllmv3n8haYPynJiODYXR6hb0JSOer_RGjh48yZUwYNtHCLk5L80DDSOGD4DS2TREuM_ySiaPA28xfflYaPO38yiWwFBUQn-Pf4NJua26qCfiLBIHbq8Mx7qevm2akOP1dCoxNw1GXoMqyIghRmwbWxDpM18iflgc7dOFNkg11RkYzwLE4nwoXq8_y4v5iTa9A0Q4g==">
+<form class="obr" method="POST" action="#" data-cilj="aHR0cHM6Ly9iNjExMzFiYS5zaWJmb3Jtcy5jb20vc2VydmUvTVVJRkFKV2hIRFBIRGxsbXYzbjhoYVlQeW5KaU9EWVhSNmhiMEpTT2VyX1JHamg0OHlaVXdZTnRIQ0xrNUw4MEREU09HRDREUzJUUkV1TV95U2lhUEEyOHhmZmxZYVBPMzh5aVd3RkJVUW4tUGY0Tkp1YTI2cUNmaUxCSUhicThNeDdxZXZtMmFrT1AxZENveE53MUdYb01xeUlnaFJtd2JXeERwTTE4aWZsZ2M3ZE9GTmtnMTFSa1l6d0xFNG53b1hxOF95NHY1aVRhOUEwUTRnPT0=">
   <div class="red">
     <label for="EMAIL">Tvoj mail</label>
     <input type="email" id="EMAIL" name="EMAIL" required
@@ -267,7 +267,26 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
          tabindex="-1" autocomplete="off" aria-hidden="true">
   <input type="hidden" name="locale" value="en">
   <button type="submit">Prijavi me na obavijesti</button>
-</form><style>
+</form>
+<script>
+(function(){
+  if(window.__zastitaSpojena) return;
+  window.__zastitaSpojena = true;
+  var t0 = Date.now();
+  document.addEventListener("submit", function(e){
+    var f = e.target;
+    if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
+    var zamka = f.querySelector("input[name=email_address_check]");
+    // Covjek ne ispuni skriveno polje i ne posalje obrazac u 3 sekunde.
+    if((zamka && zamka.value) || Date.now() - t0 < 3000){
+      e.preventDefault();
+      return;
+    }
+    try { f.action = atob(f.getAttribute("data-cilj")); }
+    catch(x){ e.preventDefault(); }
+  }, true);
+})();
+</script><style>
 .predl{position:absolute;left:0;right:0;z-index:20;margin:2px 0 0;padding:0;
   list-style:none;background:var(--papir);border:1px solid var(--linija);
   box-shadow:0 6px 18px rgba(0,0,0,.12);max-height:16rem;overflow:auto}
@@ -517,7 +536,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
      Posebno nam je važno ako je netočan <strong>rok prijave</strong>.</p>
   <p>Ne procjenjujemo tvoje šanse za pojedinu stipendiju. Za to pitaj instituciju
      koja je natječaj objavila.</p>
-  <p class="sitno">Zadnja provjera 09.12.2026. &nbsp;·&nbsp; 185 izvora &nbsp;·&nbsp;
+  <p class="sitno">Zadnja provjera 10.12.2026. &nbsp;·&nbsp; 248 izvora &nbsp;·&nbsp;
      podaci prikupljeni automatski &nbsp;·&nbsp;
      <a class="tiho" href="impressum.html">Impressum</a> &nbsp;·&nbsp;
      <a class="tiho" href="privatnost.html">Privatnost</a></p>

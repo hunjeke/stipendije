@@ -328,7 +328,7 @@ korisnije znati u kojem mjesecu gledati nego provjeravati svaki tjedan.</p>
 <aside class="obp">
   <b>Javi mi kad izađe natječaj za mene</b>
   <span class="uv">Odaberi županiju i dobivaš mail samo kad se otvori natječaj koji te se tiče. Ne šaljemo ništa drugo.</span>
-  <form method="POST" action="https://b61131ba.sibforms.com/serve/MUIFAJWhHDPHDllmv3n8haYPynJiODYXR6hb0JSOer_RGjh48yZUwYNtHCLk5L80DDSOGD4DS2TREuM_ySiaPA28xfflYaPO38yiWwFBUQn-Pf4NJua26qCfiLBIHbq8Mx7qevm2akOP1dCoxNw1GXoMqyIghRmwbWxDpM18iflgc7dOFNkg11RkYzwLE4nwoXq8_y4v5iTa9A0Q4g==" data-poziv="gore">
+  <form method="POST" action="#" data-cilj="aHR0cHM6Ly9iNjExMzFiYS5zaWJmb3Jtcy5jb20vc2VydmUvTVVJRkFKV2hIRFBIRGxsbXYzbjhoYVlQeW5KaU9EWVhSNmhiMEpTT2VyX1JHamg0OHlaVXdZTnRIQ0xrNUw4MEREU09HRDREUzJUUkV1TV95U2lhUEEyOHhmZmxZYVBPMzh5aVd3RkJVUW4tUGY0Tkp1YTI2cUNmaUxCSUhicThNeDdxZXZtMmFrT1AxZENveE53MUdYb01xeUlnaFJtd2JXeERwTTE4aWZsZ2M3ZE9GTmtnMTFSa1l6d0xFNG53b1hxOF95NHY1aVRhOUEwUTRnPT0=" data-poziv="gore">
     <input type="email" name="EMAIL" required placeholder="Tvoj mail"
            autocomplete="email" aria-label="Tvoj mail">
     <select name="ZUPANIJA" required aria-label="Županija">
@@ -352,6 +352,25 @@ korisnije znati u kojem mjesecu gledati nego provjeravati svaki tjedan.</p>
     <button type="submit">Prijavi me</button>
   </form>
 </aside>
+<script>
+(function(){
+  if(window.__zastitaSpojena) return;
+  window.__zastitaSpojena = true;
+  var t0 = Date.now();
+  document.addEventListener("submit", function(e){
+    var f = e.target;
+    if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
+    var zamka = f.querySelector("input[name=email_address_check]");
+    // Covjek ne ispuni skriveno polje i ne posalje obrazac u 3 sekunde.
+    if((zamka && zamka.value) || Date.now() - t0 < 3000){
+      e.preventDefault();
+      return;
+    }
+    try { f.action = atob(f.getAttribute("data-cilj")); }
+    catch(x){ e.preventDefault(); }
+  }, true);
+})();
+</script>
 <script>
 (function(){
   if(window.__pozivSpojen) return;
@@ -537,7 +556,7 @@ korisnije znati u kojem mjesecu gledati nego provjeravati svaki tjedan.</p>
      Posebno nam je važno ako je netočan <strong>rok prijave</strong>.</p>
   <p>Ne procjenjujemo tvoje šanse za pojedinu stipendiju. Za to pitaj instituciju
      koja je natječaj objavila.</p>
-  <p class="sitno">Zadnja provjera 09.12.2026. &nbsp;·&nbsp; 185 izvora &nbsp;·&nbsp;
+  <p class="sitno">Zadnja provjera 10.12.2026. &nbsp;·&nbsp; 248 izvora &nbsp;·&nbsp;
      podaci prikupljeni automatski &nbsp;·&nbsp;
      <a class="tiho" href="impressum.html">Impressum</a> &nbsp;·&nbsp;
      <a class="tiho" href="privatnost.html">Privatnost</a></p>

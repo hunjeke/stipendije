@@ -390,7 +390,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
   </nav>
 </div></header><main>
 <section class="hero"><div class="w">
-  <span class="meta oznaka">Ažurirano 09.12.2026.</span>
+  <span class="meta oznaka">Ažurirano 10.12.2026.</span>
   <h1>Sve stipendije u Hrvatskoj<br>na jednom mjestu.</h1>
   <div class="brojke" id="brojke"><span><b data-broj-otv-n>10</b> <i>otvorenih natječaja</i></span><span><b data-najblizi>—</b> <i>najbliži rok</i></span><span><b data-najveci>—</b> <i>najveći iznos</i></span></div>
   <div class="prazno" id="nema-otvorenih" style="display:none">
@@ -437,7 +437,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 <aside class="obp">
   <b>Javi mi kad izađe natječaj za mene</b>
   <span class="uv">Odaberi županiju i dobivaš mail samo kad se otvori natječaj koji te se tiče. Ne šaljemo ništa drugo.</span>
-  <form method="POST" action="https://b61131ba.sibforms.com/serve/MUIFAJWhHDPHDllmv3n8haYPynJiODYXR6hb0JSOer_RGjh48yZUwYNtHCLk5L80DDSOGD4DS2TREuM_ySiaPA28xfflYaPO38yiWwFBUQn-Pf4NJua26qCfiLBIHbq8Mx7qevm2akOP1dCoxNw1GXoMqyIghRmwbWxDpM18iflgc7dOFNkg11RkYzwLE4nwoXq8_y4v5iTa9A0Q4g==" data-poziv="gore">
+  <form method="POST" action="#" data-cilj="aHR0cHM6Ly9iNjExMzFiYS5zaWJmb3Jtcy5jb20vc2VydmUvTVVJRkFKV2hIRFBIRGxsbXYzbjhoYVlQeW5KaU9EWVhSNmhiMEpTT2VyX1JHamg0OHlaVXdZTnRIQ0xrNUw4MEREU09HRDREUzJUUkV1TV95U2lhUEEyOHhmZmxZYVBPMzh5aVd3RkJVUW4tUGY0Tkp1YTI2cUNmaUxCSUhicThNeDdxZXZtMmFrT1AxZENveE53MUdYb01xeUlnaFJtd2JXeERwTTE4aWZsZ2M3ZE9GTmtnMTFSa1l6d0xFNG53b1hxOF95NHY1aVRhOUEwUTRnPT0=" data-poziv="gore">
     <input type="email" name="EMAIL" required placeholder="Tvoj mail"
            autocomplete="email" aria-label="Tvoj mail">
     <select name="ZUPANIJA" required aria-label="Županija">
@@ -461,6 +461,25 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
     <button type="submit">Prijavi me</button>
   </form>
 </aside>
+<script>
+(function(){
+  if(window.__zastitaSpojena) return;
+  window.__zastitaSpojena = true;
+  var t0 = Date.now();
+  document.addEventListener("submit", function(e){
+    var f = e.target;
+    if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
+    var zamka = f.querySelector("input[name=email_address_check]");
+    // Covjek ne ispuni skriveno polje i ne posalje obrazac u 3 sekunde.
+    if((zamka && zamka.value) || Date.now() - t0 < 3000){
+      e.preventDefault();
+      return;
+    }
+    try { f.action = atob(f.getAttribute("data-cilj")); }
+    catch(x){ e.preventDefault(); }
+  }, true);
+})();
+</script>
 <script>
 (function(){
   if(window.__pozivSpojen) return;
@@ -512,7 +531,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 <aside class="obp">
   <b>Nisi našao ništa za sebe?</b>
   <span class="uv">Natječaji izlaze kroz cijelu godinu, a najviše ujesen. Ostavi mail i odaberi županiju: javimo ti čim se otvori natječaj koji te se tiče. Ne šaljemo ništa drugo.</span>
-  <form method="POST" action="https://b61131ba.sibforms.com/serve/MUIFAJWhHDPHDllmv3n8haYPynJiODYXR6hb0JSOer_RGjh48yZUwYNtHCLk5L80DDSOGD4DS2TREuM_ySiaPA28xfflYaPO38yiWwFBUQn-Pf4NJua26qCfiLBIHbq8Mx7qevm2akOP1dCoxNw1GXoMqyIghRmwbWxDpM18iflgc7dOFNkg11RkYzwLE4nwoXq8_y4v5iTa9A0Q4g==" data-poziv="dolje">
+  <form method="POST" action="#" data-cilj="aHR0cHM6Ly9iNjExMzFiYS5zaWJmb3Jtcy5jb20vc2VydmUvTVVJRkFKV2hIRFBIRGxsbXYzbjhoYVlQeW5KaU9EWVhSNmhiMEpTT2VyX1JHamg0OHlaVXdZTnRIQ0xrNUw4MEREU09HRDREUzJUUkV1TV95U2lhUEEyOHhmZmxZYVBPMzh5aVd3RkJVUW4tUGY0Tkp1YTI2cUNmaUxCSUhicThNeDdxZXZtMmFrT1AxZENveE53MUdYb01xeUlnaFJtd2JXeERwTTE4aWZsZ2M3ZE9GTmtnMTFSa1l6d0xFNG53b1hxOF95NHY1aVRhOUEwUTRnPT0=" data-poziv="dolje">
     <input type="email" name="EMAIL" required placeholder="Tvoj mail"
            autocomplete="email" aria-label="Tvoj mail">
     <select name="ZUPANIJA" required aria-label="Županija">
@@ -536,6 +555,25 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
     <button type="submit">Prijavi me</button>
   </form>
 </aside>
+<script>
+(function(){
+  if(window.__zastitaSpojena) return;
+  window.__zastitaSpojena = true;
+  var t0 = Date.now();
+  document.addEventListener("submit", function(e){
+    var f = e.target;
+    if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
+    var zamka = f.querySelector("input[name=email_address_check]");
+    // Covjek ne ispuni skriveno polje i ne posalje obrazac u 3 sekunde.
+    if((zamka && zamka.value) || Date.now() - t0 < 3000){
+      e.preventDefault();
+      return;
+    }
+    try { f.action = atob(f.getAttribute("data-cilj")); }
+    catch(x){ e.preventDefault(); }
+  }, true);
+})();
+</script>
 <script>
 (function(){
   if(window.__pozivSpojen) return;
@@ -847,7 +885,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
     <b id="sk-naslov">Javimo ti kad izađe natječaj za tebe</b>
     <p class="sk-p">Ostavi mail i županiju. Stiže samo natječaj koji se odnosi
       na tebe — ništa drugo ti ne šaljemo.</p>
-    <form method="POST" action="https://b61131ba.sibforms.com/serve/MUIFAJWhHDPHDllmv3n8haYPynJiODYXR6hb0JSOer_RGjh48yZUwYNtHCLk5L80DDSOGD4DS2TREuM_ySiaPA28xfflYaPO38yiWwFBUQn-Pf4NJua26qCfiLBIHbq8Mx7qevm2akOP1dCoxNw1GXoMqyIghRmwbWxDpM18iflgc7dOFNkg11RkYzwLE4nwoXq8_y4v5iTa9A0Q4g==">
+    <form method="POST" action="#" data-cilj="aHR0cHM6Ly9iNjExMzFiYS5zaWJmb3Jtcy5jb20vc2VydmUvTVVJRkFKV2hIRFBIRGxsbXYzbjhoYVlQeW5KaU9EWVhSNmhiMEpTT2VyX1JHamg0OHlaVXdZTnRIQ0xrNUw4MEREU09HRDREUzJUUkV1TV95U2lhUEEyOHhmZmxZYVBPMzh5aVd3RkJVUW4tUGY0Tkp1YTI2cUNmaUxCSUhicThNeDdxZXZtMmFrT1AxZENveE53MUdYb01xeUlnaFJtd2JXeERwTTE4aWZsZ2M3ZE9GTmtnMTFSa1l6d0xFNG53b1hxOF95NHY1aVRhOUEwUTRnPT0=">
       <input type="email" name="EMAIL" required placeholder="ime@primjer.com"
              autocomplete="email" aria-label="Tvoj mail">
       <select name="ZUPANIJA" required aria-label="Županija">
@@ -881,7 +919,26 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
       Odjava je u svakoj poruci. <a href="privatnost.html">Što radimo s podacima</a></p>
   </div>
 </div>
-<style>
+
+<script>
+(function(){
+  if(window.__zastitaSpojena) return;
+  window.__zastitaSpojena = true;
+  var t0 = Date.now();
+  document.addEventListener("submit", function(e){
+    var f = e.target;
+    if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
+    var zamka = f.querySelector("input[name=email_address_check]");
+    // Covjek ne ispuni skriveno polje i ne posalje obrazac u 3 sekunde.
+    if((zamka && zamka.value) || Date.now() - t0 < 3000){
+      e.preventDefault();
+      return;
+    }
+    try { f.action = atob(f.getAttribute("data-cilj")); }
+    catch(x){ e.preventDefault(); }
+  }, true);
+})();
+</script><style>
 .predl{position:absolute;left:0;right:0;z-index:20;margin:2px 0 0;padding:0;
   list-style:none;background:var(--papir);border:1px solid var(--linija);
   box-shadow:0 6px 18px rgba(0,0,0,.12);max-height:16rem;overflow:auto}
@@ -1159,7 +1216,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
      Posebno nam je važno ako je netočan <strong>rok prijave</strong>.</p>
   <p>Ne procjenjujemo tvoje šanse za pojedinu stipendiju. Za to pitaj instituciju
      koja je natječaj objavila.</p>
-  <p class="sitno">Zadnja provjera 09.12.2026. &nbsp;·&nbsp; 185 izvora &nbsp;·&nbsp;
+  <p class="sitno">Zadnja provjera 10.12.2026. &nbsp;·&nbsp; 248 izvora &nbsp;·&nbsp;
      podaci prikupljeni automatski &nbsp;·&nbsp;
      <a class="tiho" href="impressum.html">Impressum</a> &nbsp;·&nbsp;
      <a class="tiho" href="privatnost.html">Privatnost</a></p>

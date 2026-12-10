@@ -181,6 +181,10 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 .izlaz{display:inline-block;margin-top:1.4rem;background:var(--plava);color:#fff;
   text-decoration:none;font-weight:600;font-size:.95rem;padding:.8rem 1.2rem}
 .izlaz:hover{filter:brightness(1.12)}
+.podijeli{display:inline-block;margin:1.4rem 0 0 .6rem;background:none;cursor:pointer;
+  border:1px solid var(--plava);color:var(--plava);font:inherit;font-weight:600;
+  font-size:.95rem;padding:calc(.8rem - 1px) 1.2rem}
+.podijeli:hover{background:var(--plava);color:#fff}
 .natrag-popis{display:block;margin-top:2.4rem;padding-top:1.2rem;
   border-top:1px solid var(--linija);font-size:.92rem}
 .upoz-n{margin-top:1.6rem;border:1px dashed var(--linija);padding:.9rem 1rem;
@@ -190,6 +194,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
   .kutija{padding:.9rem}
   .kutija dl{grid-template-columns:7rem 1fr;gap:.4rem .7rem;font-size:.92rem}
   .izlaz{display:block;text-align:center}
+  .podijeli{display:block;width:100%;margin:.6rem 0 0}
 }
 </style>
 <script data-goatcounter="https://stipendije.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -216,7 +221,25 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 <div class="odakle">Dubrovnik</div>
 <div class="kutija"><dl><dt>Iznos</dt><dd class="iznos"><span class="za">učenici u Dubrovniku</span> 90 €</dd><dt></dt><dd class="iznos"><span class="za">učenici izvan Dubrovnika</span> 170 €</dd><dt></dt><dd class="iznos"><span class="za">studenti u Dubrovniku</span> 140 €</dd><dt></dt><dd class="iznos"><span class="za">studenti izvan Dubrovnika</span> 250 €</dd><dt>Isplata</dt><dd class="">mjesečno · 10 mjeseci</dd><dt>Rok prijave</dt><dd>03.11.2026.</dd><dt>Tko se prijavljuje</dt><dd>Učenici i studenti koji su djeca stradalnika iz Domovinskog rata, državljani RH s prebivalištem u Gradu Dubrovniku najmanje šest mjeseci prije raspisivanja natječaja.</dd><dt>Izvor</dt><dd>Grad Dubrovnik — natječaji</dd></dl></div>
 <h2>Kako se prijaviti</h2><ol><li>Prijava poštom na Grad Dubrovnik, Upravni odjel za obrazovanje, socijalnu skrb i civilno društvo, Gundulićeva poljana 10, 20000 Dubrovnik. Obrazac je na dubrovnik.hr.</li></ol><h2>Obrati pažnju</h2><p>Rok je izračunat kao 15 dana od objave natječaja na stranicama Grada Dubrovnika (19.10.2026.). Službeni rok teče od objave obavijesti u tjedniku Dubrovački vjesnik, pa može biti koji dan kasnije — ovo je najraniji mogući datum. Točan rok provjeri u Upravnom odjelu za obrazovanje, 020 640-826.</p><p class="upoz-n">Rok nije datum nego „15 dana od dana objave obavijesti u tjedniku Dubrovački vjesnik”, a datum te objave nije na stranici. Zato ga scraper ostavlja neodređenim i natječaj nije vidljiv nikome. Podatke smo preuzeli s <a href="https://www.dubrovnik.hr/natjecaji/natjecaj-za-dodjelu-stipendija-ucenicima-i-studentima-koji-su-djeca-stradalnika-iz-domovinskoga-rata-za-skolsku-godinu-2026-2027-21099" target="_blank" rel="noopener">ove objave</a>.</p>
-<a class="izlaz" href="https://www.dubrovnik.hr/natjecaji/natjecaj-za-dodjelu-stipendija-ucenicima-i-studentima-koji-su-djeca-stradalnika-iz-domovinskoga-rata-za-skolsku-godinu-2026-2027-21099" target="_blank" rel="noopener">Službena stranica &rarr;</a>
+<a class="izlaz" href="https://www.dubrovnik.hr/natjecaji/natjecaj-za-dodjelu-stipendija-ucenicima-i-studentima-koji-su-djeca-stradalnika-iz-domovinskoga-rata-za-skolsku-godinu-2026-2027-21099" target="_blank" rel="noopener">Službena stranica &rarr;</a><button type="button" class="podijeli" data-url="https://stipendije.hr/natjecaj/dubrovnik-stipendije-djecu-stradalnika-domovinskog-rata-2026.html" data-naslov="Stipendije za djecu stradalnika Domovinskog rata 2026./2027." data-goatcounter-click="podijeli-dubrovnik-stipendije-djecu-stradalnika-domovinskog-rata-2026">Pošalji prijatelju</button><script>
+document.querySelectorAll(".podijeli").forEach(function(b){
+  b.addEventListener("click", function(){
+    var url = b.dataset.url, naslov = b.dataset.naslov;
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+      navigator.share({title: naslov, text: naslov + " — stipendije.hr", url: url})
+        .catch(function(){});
+      return;
+    }
+    var gotovo = function(){
+      var stari = b.textContent;
+      b.textContent = "Kopirano ✓";
+      setTimeout(function(){ b.textContent = stari; }, 2000);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(gotovo, function(){ prompt("Kopiraj poveznicu:", url); });
+    else prompt("Kopiraj poveznicu:", url);
+  });
+});
+</script>
 <p class="upoz-n">Ovaj natječaj više nije otvoren. Podaci su zapisani onako kako su stajali dok je trajao, da se vidi koliki je iznos bio i u kojem se dijelu godine objavljuje. Novi se obično raspisuje u isto doba — čim izađe, pojavit će se na <a href="../zupanija/dubrovacko-neretvanska.html">popisu stipendija za Dubrovačko-neretvanska županija</a>.</p>
 <style>
 .obp{margin:1.6rem 0 .4rem;border:1.5px solid var(--tinta);background:var(--karta);
@@ -242,7 +265,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 <aside class="obp">
   <b>Javi mi kad izađe natječaj za mene</b>
   <span class="uv">Odaberi županiju i dobivaš mail samo kad se otvori natječaj koji te se tiče. Ne šaljemo ništa drugo.</span>
-  <form method="POST" action="https://b61131ba.sibforms.com/serve/MUIFAJWhHDPHDllmv3n8haYPynJiODYXR6hb0JSOer_RGjh48yZUwYNtHCLk5L80DDSOGD4DS2TREuM_ySiaPA28xfflYaPO38yiWwFBUQn-Pf4NJua26qCfiLBIHbq8Mx7qevm2akOP1dCoxNw1GXoMqyIghRmwbWxDpM18iflgc7dOFNkg11RkYzwLE4nwoXq8_y4v5iTa9A0Q4g==" data-poziv="gore">
+  <form method="POST" action="#" data-cilj="aHR0cHM6Ly9iNjExMzFiYS5zaWJmb3Jtcy5jb20vc2VydmUvTVVJRkFKV2hIRFBIRGxsbXYzbjhoYVlQeW5KaU9EWVhSNmhiMEpTT2VyX1JHamg0OHlaVXdZTnRIQ0xrNUw4MEREU09HRDREUzJUUkV1TV95U2lhUEEyOHhmZmxZYVBPMzh5aVd3RkJVUW4tUGY0Tkp1YTI2cUNmaUxCSUhicThNeDdxZXZtMmFrT1AxZENveE53MUdYb01xeUlnaFJtd2JXeERwTTE4aWZsZ2M3ZE9GTmtnMTFSa1l6d0xFNG53b1hxOF95NHY1aVRhOUEwUTRnPT0=" data-poziv="gore">
     <input type="email" name="EMAIL" required placeholder="Tvoj mail"
            autocomplete="email" aria-label="Tvoj mail">
     <select name="ZUPANIJA" required aria-label="Županija">
@@ -266,6 +289,25 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
     <button type="submit">Prijavi me</button>
   </form>
 </aside>
+<script>
+(function(){
+  if(window.__zastitaSpojena) return;
+  window.__zastitaSpojena = true;
+  var t0 = Date.now();
+  document.addEventListener("submit", function(e){
+    var f = e.target;
+    if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
+    var zamka = f.querySelector("input[name=email_address_check]");
+    // Covjek ne ispuni skriveno polje i ne posalje obrazac u 3 sekunde.
+    if((zamka && zamka.value) || Date.now() - t0 < 3000){
+      e.preventDefault();
+      return;
+    }
+    try { f.action = atob(f.getAttribute("data-cilj")); }
+    catch(x){ e.preventDefault(); }
+  }, true);
+})();
+</script>
 <script>
 (function(){
   if(window.__pozivSpojen) return;
@@ -327,7 +369,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
      Posebno nam je važno ako je netočan <strong>rok prijave</strong>.</p>
   <p>Ne procjenjujemo tvoje šanse za pojedinu stipendiju. Za to pitaj instituciju
      koja je natječaj objavila.</p>
-  <p class="sitno">Zadnja provjera 09.12.2026. &nbsp;·&nbsp; 185 izvora &nbsp;·&nbsp;
+  <p class="sitno">Zadnja provjera 10.12.2026. &nbsp;·&nbsp; 248 izvora &nbsp;·&nbsp;
      podaci prikupljeni automatski &nbsp;·&nbsp;
      <a class="tiho" href="../impressum.html">Impressum</a> &nbsp;·&nbsp;
      <a class="tiho" href="../privatnost.html">Privatnost</a></p>
