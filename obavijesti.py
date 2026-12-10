@@ -28,6 +28,13 @@ from zajednicko import glava, navigacija, podnozje, WA_KANAL
 
 # --- UKLJUCIVANJE --------------------------------------------------------
 BREVO_FORMA = "https://b61131ba.sibforms.com/serve/MUIFAJWhHDPHDllmv3n8haYPynJiODYXR6hb0JSOer_RGjh48yZUwYNtHCLk5L80DDSOGD4DS2TREuM_ySiaPA28xfflYaPO38yiWwFBUQn-Pf4NJua26qCfiLBIHbq8Mx7qevm2akOP1dCoxNw1GXoMqyIghRmwbWxDpM18iflgc7dOFNkg11RkYzwLE4nwoXq8_y4v5iTa9A0Q4g=="
+
+# Adresa Brevo obrasca nije u HTML-u kao action, nego kodirana u data-cilj, a
+# postavlja je skripta tek pri slanju (vidi _ZASTITA_JS). Od 7.12.2026. robot je
+# obrascem upisivao tude poslovne adrese (uvijek prva zupanija i "ucenik"); robot
+# koji samo cita HTML sad nema kamo poslati.
+import base64 as _b64
+_CILJ = _b64.b64encode(BREVO_FORMA.encode()).decode() if BREVO_FORMA else ""
 # -------------------------------------------------------------------------
 
 IZVORI = "sources.json"
@@ -592,6 +599,28 @@ def _opcije():
     return "".join(f'<option value="{z}">{z}</option>' for z in ZUPANIJE)
 
 
+_ZASTITA_JS = """
+<script>
+(function(){
+  if(window.__zastitaSpojena) return;
+  window.__zastitaSpojena = true;
+  var t0 = Date.now();
+  document.addEventListener("submit", function(e){
+    var f = e.target;
+    if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
+    var zamka = f.querySelector("input[name=email_address_check]");
+    // Covjek ne ispuni skriveno polje i ne posalje obrazac u 3 sekunde.
+    if((zamka && zamka.value) || Date.now() - t0 < 3000){
+      e.preventDefault();
+      return;
+    }
+    try { f.action = atob(f.getAttribute("data-cilj")); }
+    catch(x){ e.preventDefault(); }
+  }, true);
+})();
+</script>"""
+
+
 _POZIV_JS = """
 <script>
 (function(){
@@ -647,7 +676,7 @@ def obrazac():
     """Sam obrazac. Vraca prazno ako servis nije spojen."""
     if not BREVO_FORMA:
         return ""
-    return f"""<form class="obr" method="POST" action="{BREVO_FORMA}">
+    return f"""<form class="obr" method="POST" action="#" data-cilj="{_CILJ}">
   <div class="red">
     <label for="EMAIL">Tvoj mail</label>
     <input type="email" id="EMAIL" name="EMAIL" required
@@ -701,7 +730,7 @@ def obrazac():
          tabindex="-1" autocomplete="off" aria-hidden="true">
   <input type="hidden" name="locale" value="en">
   <button type="submit">Prijavi me na obavijesti</button>
-</form>""" + _skripta_grad() + _PRESELEKT
+</form>""" + _ZASTITA_JS + _skripta_grad() + _PRESELEKT
 
 
 def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
@@ -742,7 +771,7 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
 <aside class="obp">
   <b>{naslov}</b>
   <span class="uv">{opis}</span>
-  <form method="POST" action="{BREVO_FORMA}" data-poziv="{mjesto}">
+  <form method="POST" action="#" data-cilj="{_CILJ}" data-poziv="{mjesto}">
     <input type="email" name="EMAIL" required placeholder="Tvoj mail"
            autocomplete="email" aria-label="Tvoj mail">
     <select name="ZUPANIJA" required aria-label="Županija">
@@ -765,7 +794,7 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
     <input type="hidden" name="locale" value="en">
     <button type="submit">Prijavi me</button>
   </form>
-</aside>""" + _POZIV_JS
+</aside>""" + _ZASTITA_JS + _POZIV_JS
 
 def stranica(mapa, broj_izvora, vrijeme):
     """Napise docs/prijava-obavijesti.html. Ne radi nista ako nije spojeno."""
@@ -889,7 +918,7 @@ def skocni():
     <b id="sk-naslov">Javimo ti kad izađe natječaj za tebe</b>
     <p class="sk-p">Ostavi mail i županiju. Stiže samo natječaj koji se odnosi
       na tebe — ništa drugo ti ne šaljemo.</p>
-    <form method="POST" action="{BREVO_FORMA}">
+    <form method="POST" action="#" data-cilj="{_CILJ}">
       <input type="email" name="EMAIL" required placeholder="ime@primjer.com"
              autocomplete="email" aria-label="Tvoj mail">
       <select name="ZUPANIJA" required aria-label="Županija">
@@ -923,7 +952,7 @@ def skocni():
       Odjava je u svakoj poruci. <a href="privatnost.html">Što radimo s podacima</a></p>
   </div>
 </div>
-""" + _skripta_grad() + _SKOCNI_JS.replace(
+""" + _ZASTITA_JS + _skripta_grad() + _SKOCNI_JS.replace(
         "__DANA__", str(DANA_MIRA)).replace(
         "__PIKS__", str(PRAG_PIKSELA)).replace(
         "__SEK__", str(PRAG_SEKUNDI))
