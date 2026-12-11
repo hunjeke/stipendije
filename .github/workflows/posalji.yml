@@ -92,7 +92,7 @@ jobs:
           # provjeriti prije slanja.
           BREVO_LISTA_ID: "3"
           BREVO_FOLDER_ID: "1"
-          BREVO_DNEVNO: "300"
+          BREVO_DNEVNO: "10000"
         run: |
           case "$NACIN" in
             proba)   python posalji.py ;;
