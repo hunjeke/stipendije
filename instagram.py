@@ -328,8 +328,14 @@ def _video(slike, trajanja, izlaz):
         af = []
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
                     "-i", popis] + zvuk + ["-t", f"{ukupno:.2f}", "-map", "0:v",
-                    "-map", "1:a", "-vf", "fps=30,format=yuv420p"] + af + [
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                    "-map", "1:a", "-vf",
+                    "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p"] + af + [
+                    # Stalna brzina 6 Mbit/s. S "-crf 20" mirni slajdovi
+                    # izasli su na ~100 kbit/s, a Instagram takav video
+                    # dodatno sazme pa tekst bude mutan (12/2026).
+                    "-c:v", "libx264", "-preset", "slow", "-tune", "stillimage",
+                    "-b:v", "6M", "-minrate", "6M", "-maxrate", "6M",
+                    "-bufsize", "6M", "-x264-params", "nal-hrd=cbr:force-cfr=1",
                     "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
                     "-movflags", "+faststart", izlaz], check=True)
     os.remove(popis)
@@ -399,7 +405,8 @@ def priprema(vrsta=None):
     slike = []
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        s = b.new_page(viewport={"width": 1080, "height": 1920})
+        s = b.new_page(viewport={"width": 1080, "height": 1920},
+                       device_scale_factor=2)  # ostriji rubovi slova
         for i, (h, _t) in enumerate(html, 1):
             put = os.path.abspath(os.path.join(mapa, f"s{i}.html"))
             open(put, "w", encoding="utf-8").write(h)
