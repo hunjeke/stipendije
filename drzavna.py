@@ -133,6 +133,20 @@ POVEZNICA = ("https://mzom.gov.hr/istaknute-teme/natjecaji-196/natjecaj-za-"
              "2027-studentima-u-redovitom-statusu-koji-studiraju-na-visokim-"
              "ucilistima-u-republici-hrvatskoj/8096")
 BROJ = "12.150"
+# Rang-liste za 2026./2027. objavljene su 11.12.2026. Podaci su prepisani sa
+# stranice rezultata Ministarstva. Kad je REZULTATI prazan, stranica ostaje
+# u stanju "ceka se rang-lista". Za iducu godinu: REZULTATI = {}.
+REZULTATI = {
+    "objavljeno": "11. prosinca 2026.",
+    "prihvat_do": "18. prosinca 2026. do 16:00",
+    "prihvat_iso": "2026-12-18",
+    "prigovor_do": "19. prosinca 2026.",
+    "veza": ("https://mzom.gov.hr/istaknute-teme/natjecaji-196/rezultati-"
+             "natjecaja-za-dodjelu-drzavnih-stipendija-za-akademsku-godinu-"
+             "2026-2027/8241"),
+    "dodijeljeno": "11.450 studenata s prebivalištem u Hrvatskoj i 600 "
+                   "izvan nje (kategorija E) te 2 u kategoriji P",
+}
                   # jer scraper iznose i brojeve vraca kao jednu pomijesanu
                   # recenicu, pa je bolje da brojke nema nego da bude kriva
 PODACI = "output.json"
@@ -493,7 +507,7 @@ def _blok_otvoreno(zupanije, ukupno):
     je = oblik(ukupno, "otvoren je", "otvorena su", "otvoreno je")
     nat = oblik(ukupno, "natječaj", "natječaja", "natječaja")
     return f"""<div class="sada">
-  <b>Dok čekaš rang-listu — ovo je otvoreno sada</b>
+  <b>{"Ovo je otvoreno sada" if REZULTATI else "Dok čekaš rang-listu — ovo je otvoreno sada"}</b>
   <p>Gradovi i županije raspisuju svoje stipendije kroz listopad i
      studeni, neovisno o državnoj. {je.capitalize()} {ukupno} {nat}.
      Broj uz županiju je koliko ih je raspisano baš ondje — uz njih
@@ -511,6 +525,12 @@ def _naslov_i_opis():
     onih koji su je vidjeli. Nakon roka ljudi traze rezultate i rang-listu
     ("rezultati drzavne stipendije 2026"), pa naslov mora reci da je to tu."""
     danas = date.today().isoformat()
+    if REZULTATI:
+        return ("Rezultati državne stipendije 2026./2027. — rang-lista objavljena",
+                "Rang-liste za državnu stipendiju objavljene su " +
+                REZULTATI["objavljeno"] + " Uvjete prihvaćaš u VIDRI do " +
+                REZULTATI["prihvat_do"] + " — kako, s kojim računom i rok "
+                "za prigovor.")
     if OTVOREN and ROK_ISO and danas > ROK_ISO:
         return ("Državna stipendija 2026./2027. — rezultati, rang-lista i isplata",
                 "Prijave za državnu stipendiju zatvorene su " +
@@ -534,6 +554,31 @@ def _blok_stanja(zupanije=(), ukupno=0):
     otvoren = citan_otvoren if OTVOREN is None else OTVOREN
     rok_txt = ROK or citan_rok
     veza = POVEZNICA or citana_veza
+
+    if REZULTATI:
+        r = REZULTATI
+        if date.today().isoformat() <= r["prihvat_iso"]:
+            hitno = (f'<strong>Ako si na rang-listi, uvjete moraš prihvatiti do '
+                     f'{r["prihvat_do"]}</strong> \u2014 inače se smatra da '
+                     f'stipendiju ne prihvaćaš. ')
+        else:
+            hitno = (f'Rok za prihvat uvjeta bio je {r["prihvat_do"]}. ')
+        return f"""<div class="stanje">
+  <div class="txt">
+    <b>Rang-liste su objavljene \u2014 {r["objavljeno"]}</b>
+    <span>{hitno}Prijavi se u <a href="https://vidra.srce.hr" target="_blank"
+      rel="noopener" style="display:inline;background:none;color:var(--plava);
+      padding:0;font-weight:600">VIDRU</a>, otvori <em>Moje prijave \u2192
+      Aktivne prijave</em>, upiši IBAN svog tekućeg računa i potvrdi uvjete.
+      Ako ti je račun blokiran, prvo u Fini otvori zaštićeni račun.
+      Stipendiju je dobilo {r["dodijeljeno"]}. Tko je nije dobio, može
+      pisani prigovor poslati poštom Ministarstvu do {r["prigovor_do"]}
+      (vrijedi datum na pošti). Isplata je 9 rata po 200,00 eura i
+      počinje najkasnije 31. prosinca.</span>
+  </div>
+  <a href="{r["veza"]}" target="_blank" rel="noopener"
+     data-goatcounter-click="rezultati-drzavna">Pogledaj rang-liste &rarr;</a>
+</div>""" + _blok_otvoreno(zupanije, ukupno)
 
     if otvoren and ROK_ISO and date.today().isoformat() > ROK_ISO:
         return f"""<div class="stanje">
@@ -649,7 +694,14 @@ def stranica(mapa, broj_izvora, vrijeme, zupanije=(), ukupno=0):
         from obavijesti import poziv as _poziv_obavijesti
         # Dok se ceka rang-lista, ljudi na ovu stranicu dolaze po rezultate,
         # pa poziv obecava upravo to (mail o rang-listi ide svim pretplatnicima).
-        if OTVOREN and ROK_ISO and date.today().isoformat() > ROK_ISO:
+        if REZULTATI:
+            prijava = _poziv_obavijesti(
+                naslov="Javimo ti kad se otvori natječaj za tebe",
+                opis="Državna je gotova, ali gradovi, županije i tvrtke "
+                     "raspisuju stipendije kroz cijelu godinu. Ostavi mail i "
+                     "odaberi županiju: javimo ti kad se otvori natječaj koji "
+                     "te se tiče. Ne šaljemo ništa drugo.")
+        elif OTVOREN and ROK_ISO and date.today().isoformat() > ROK_ISO:
             prijava = _poziv_obavijesti(
                 naslov="Javimo ti čim izađe rang-lista",
                 opis="Ostavi mail i odaberi županiju: javljamo ti rezultate "
