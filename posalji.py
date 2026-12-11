@@ -746,7 +746,16 @@ def main():
 
     napravljeno, preskoceno = [], []
     for k in stane:
-        kid, lid = posalji_grupu(k, grupe[k], salji)
+        # Greska jedne skupine ne smije srusiti cijelo slanje: tada se ne
+        # zapise ni ono sto je VEC otislo, pa iduce pokretanje salje isto
+        # ponovno. 11.12.2026. Brevo je odbio skupinu ("There are no contacts
+        # associated...", kontakt odjavljen ili blokiran) i pad je ostavio
+        # nezapisanu obavijest za 901 osobu i pet poslanih skupina.
+        try:
+            kid, lid = posalji_grupu(k, grupe[k], salji)
+        except Exception as e:
+            print(f"  GREŠKA  {ime_skupine(k):44} {str(e)[:160]}")
+            kid, lid = None, None
         if kid is None:
             preskoceno.append(k)
             print(f"  PRESKOČENO  {ime_skupine(k):44} "
