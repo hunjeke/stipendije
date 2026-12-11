@@ -112,7 +112,8 @@ jobs:
       # Poslije slanja poslano.json nosi nove slugove — bez ovoga bi isti
       # natječaji otišli i idući tjedan.
       - name: Zabilježi poslano
-        if: env.NACIN == 'salji'
+        # always(): i kad slanje padne na pola, zapisi ono sto je otislo.
+        if: always() && env.NACIN == 'salji'
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
