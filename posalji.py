@@ -629,6 +629,10 @@ def obavijest(salji, proba):
     ostali.sort(key=lambda c: 1 if c["tip"] == "ucenik" else 0)
     dana = max(1, int(o.get("dana") or 4))
     kvota = min(DNEVNO, -(-len(ljudi) // dana))
+    # "dnevno" u obavijest.json: stalno toliko na dan, ostatak dnevne granice
+    # ostaje za potvrde novih prijava i mailove o natjecajima.
+    if o.get("dnevno"):
+        kvota = min(DNEVNO, int(o["dnevno"]))
     danas = ostali[:kvota]
     tijelo = "".join(_odlomak(p) for p in o["tekst"].split("\n\n") if p.strip())
     html = _omot(tijelo)
