@@ -122,7 +122,17 @@ def rok_u_proslosti(zapisi, _):
     for r in zapisi:
         iso = _iso(r)
         if _otvoren(r) and iso and iso < danas:
-            yield "stop", (f"otvoren, a rok je prošao ({iso}): {_naslov(r)[:60]}")
+            # "rok za N dana" znaci da je na dan citanja rok jos trajao:
+            # output.json je samo stariji od roka, scraper nije pogrijesio.
+            # Mail takav natjecaj ionako ne salje (novosti._otvoren gleda
+            # danasnji datum). Bez ovoga je rucno slanje 11.12.2026. stalo
+            # zbog Pozege kojoj je rok istekao dan ranije.
+            m = re.search(r"rok za (\d+) dan", r.get("status") or "")
+            if m:
+                yield "pazi", (f"rok je prošao nakon zadnjeg čitanja ({iso}): "
+                               f"{_naslov(r)[:60]}")
+            else:
+                yield "stop", (f"otvoren, a rok je prošao ({iso}): {_naslov(r)[:60]}")
 
 
 def rok_predaleko(zapisi, _):
