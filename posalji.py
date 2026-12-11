@@ -616,6 +616,10 @@ def obavijest(salji, proba):
         cilj = bez_kvacica(o["zupanija"]).lower()
         ljudi = [c for c in ljudi
                  if bez_kvacica(c["zupanija"] or "").lower() == cilj]
+    # Obavijest samo za neke tipove, npr. ["student", ""]: rang-lista drzavne
+    # ne tice se ucenika. "" su kontakti bez upisanog tipa.
+    if o.get("tip"):
+        ljudi = [c for c in ljudi if c.get("tip", "") in o["tip"]]
     ostali = [c for c in ljudi if c.get("id") is not None and c["id"] not in vec]
     if not ostali:
         print(f"Obavijest '{o['id']}': dovršena, otišla je svima.")
