@@ -1748,5 +1748,68 @@
     "kategorija": "Općina",
     "podrucje": "Župa dubrovačka",
     "zupanija": "Dubrovačko-neretvanska županija"
+  },
+  {
+    "naziv": "PBZ — stipendije za studente",
+    "url": "https://www.pbz.hr/studenti/stipendije-za-studente.html",
+    "kategorija": "Tvrtka",
+    "podrucje": "Cijela Hrvatska",
+    "zupanija": ""
+  },
+  {
+    "naziv": "Best of South-East — stipendija Uni Graz i Erste grupe",
+    "url": "https://international.uni-graz.at/en/incoming-students-and-staff/incoming-students/best-of-south-east-scholarship",
+    "kategorija": "Međunarodno",
+    "podrucje": "Cijela Hrvatska",
+    "zupanija": ""
+  },
+  {
+    "naziv": "Općina Bogdanovci — službene obavijesti",
+    "url": "https://www.opcina-bogdanovci.hr/sluzbene-obavijesti/",
+    "kategorija": "Općina",
+    "podrucje": "Bogdanovci",
+    "zupanija": "Vukovarsko-srijemska županija"
+  },
+  {
+    "naziv": "Općina Špišić Bukovica — natječaji",
+    "url": "https://www.spisicbukovica.hr/category/natjecaji/",
+    "kategorija": "Općina",
+    "podrucje": "Špišić Bukovica",
+    "zupanija": "Virovitičko-podravska županija"
+  },
+  {
+    "naziv": "Općina Nova Bukovica — natječaji i javni pozivi",
+    "url": "https://novabukovica.hr/2016/11/30/natjecaji-i-javni-pozivi/",
+    "kategorija": "Općina",
+    "podrucje": "Nova Bukovica",
+    "zupanija": "Virovitičko-podravska županija"
+  },
+  {
+    "naziv": "Općina Bilje — natječaji",
+    "url": "https://bilje.hr/category/natjecaji/",
+    "kategorija": "Općina",
+    "podrucje": "Bilje",
+    "zupanija": "Osječko-baranjska županija"
+  },
+  {
+    "naziv": "Općina Proložac — važno",
+    "url": "https://prolozac.hr/category/vazno/",
+    "kategorija": "Općina",
+    "podrucje": "Proložac",
+    "zupanija": "Splitsko-dalmatinska županija"
+  },
+  {
+    "naziv": "Grad Kutjevo — natječaji i javni pozivi",
+    "url": "https://www.kutjevo.hr/natjecaji-i-javni-pozivi/",
+    "kategorija": "Grad",
+    "podrucje": "Kutjevo",
+    "zupanija": "Požeško-slavonska županija"
+  },
+  {
+    "naziv": "Općina Semeljci — natječaji",
+    "url": "https://semeljci.hr/natjecaji/",
+    "kategorija": "Općina",
+    "podrucje": "Semeljci",
+    "zupanija": "Osječko-baranjska županija"
   }
 ]
