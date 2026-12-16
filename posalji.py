@@ -168,6 +168,7 @@ def kontakti(list_id):
                 # i propustio bi samo natjecaje koji su izricito za oboje:
                 # u Primorsko-goranskoj bi dobio tri umjesto pet natjecaja.
                 "tip": _tip(a.get("TIP")),
+                "fakultet": (a.get("FAKULTET") or "").strip(),
             })
         offset += 500
         if len(dio) < 500:
@@ -584,6 +585,25 @@ def pocisti():
 # a obavijest-stanje.json pamti kome je vec otislo (Brevov ID kontakta,
 # ne adresa — repozitorij je javan).
 OBAVIJEST = "obavijest.json"
+
+# Fakulteti na kojima ima studija u STEM podrucjima (prirodno, tehnicko,
+# biomedicinsko, biotehnicko, informatika). Pravo na STEM stipendiju ovisi o
+# studijskom programu, ne o fakultetu, pa je popis namjerno sirok: ukljucuje
+# i sveucilista i veleucilista upisana bez fakulteta. Izvan su samo cisto
+# drustvene, humanisticke, umjetnicke i poslovne skole.
+_STEM = re.compile(
+    r"elektrotehn|računar|strojar|brodogr|građevin|arhitekt|geodet|geotehn|"
+    r"grafičk|kemij|tehnolog|tehničk|prirodoslov|prirodnih znanosti|matemat|"
+    r"fizik|informat|prometn|rudarsk|metalur|tekstil|agronom|agrobio|šumarstv|"
+    r"veterin|medicin|farmac|biotehn|prehramben|znanosti o moru|zdravstv|"
+    r"pomorsk|forenzi|biologij|stomatolo|ekologij|geografij|algebra|rit croatia|"
+    r"^sveučilište (sjever|u |jurja|josipa)|sveučilišni odjel za stručne|"
+    r"^veleučilište (u |\"lavoslav|\"nikola|velika gorica)|istarsko veleučilište",
+    re.I)
+
+
+def je_stem(fakultet):
+    return bool(fakultet) and bool(_STEM.search(fakultet))
 OBAVIJEST_STANJE = "obavijest-stanje.json"
 
 
@@ -616,6 +636,10 @@ def obavijest(salji, proba):
         cilj = bez_kvacica(o["zupanija"]).lower()
         ljudi = [c for c in ljudi
                  if bez_kvacica(c["zupanija"] or "").lower() == cilj]
+    # Obavijest samo za neke fakultete, npr. "fakulteti": "stem" za rang-listu
+    # STEM stipendije (Erik 16.12.2026.: mail studentima sa STEM fakulteta).
+    if o.get("fakulteti") == "stem":
+        ljudi = [c for c in ljudi if je_stem(c.get("fakultet", ""))]
     # Obavijest samo za neke tipove, npr. ["student", ""]: rang-lista drzavne
     # ne tice se ucenika. "" su kontakti bez upisanog tipa.
     if o.get("tip"):
