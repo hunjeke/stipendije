@@ -601,14 +601,71 @@ def _opcije():
 
 
 _ZASTITA_JS = """
+<style>
+@keyframes obrTresi{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.obr-tresi{animation:obrTresi .35s;border-color:#C2410C!important}
+form[data-cilj] button[type=submit].obr-siv{background:#8A93A6!important}
+form[data-cilj] button[type=submit].obr-salje{opacity:.85;pointer-events:none}
+.obr-vrti{display:inline-block;width:1em;height:1em;margin-right:.45em;vertical-align:-.15em;
+  border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;
+  animation:obrVrti .7s linear infinite}
+@keyframes obrVrti{to{transform:rotate(360deg)}}
+</style>
 <script>
 (function(){
   if(window.__zastitaSpojena) return;
   window.__zastitaSpojena = true;
   var t0 = Date.now();
+
+  // Sto fali, redom kojim se ispunjava. Gumb to kaze umjesto "Prijavi me"
+  // i posivi, ali ostaje klikljiv: klik pokaze i protrese polje koje fali.
+  function fali(f){
+    var p = [].slice.call(f.querySelectorAll("input,select")).filter(function(x){
+      return x.required && x.offsetParent !== null; });
+    for(var i=0;i<p.length;i++){
+      var x = p[i];
+      if(x.validity.valid) continue;   // checkValidity bi protresao polje
+      if(x.type === "checkbox") return "Označi pristanak";
+      if(x.name === "EMAIL") return x.value ? "Provjeri mail" : "Upiši mail";
+      if(x.name === "ZUPANIJA") return "Odaberi županiju";
+      if(x.name === "TIP") return "Učenik ili student?";
+      return "Ispuni što fali";
+    }
+    return "";
+  }
+  function osvjezi(f){
+    var b = f.querySelector("button[type=submit]");
+    if(!b || b.classList.contains("obr-salje")) return;
+    if(!b.dataset.tekst) b.dataset.tekst = b.textContent;
+    var poruka = fali(f);
+    b.textContent = poruka || b.dataset.tekst;
+    b.classList.toggle("obr-siv", !!poruka);
+  }
+  function spoji(){
+    [].forEach.call(document.querySelectorAll("form[data-cilj]"), function(f){
+      if(f.__ux) return; f.__ux = true;
+      f.addEventListener("input", function(){ osvjezi(f); });
+      f.addEventListener("change", function(){ osvjezi(f); });
+      // Polje koje ne prode provjeru preglednika se protrese.
+      f.addEventListener("invalid", function(e){
+        var x = e.target; x.classList.remove("obr-tresi");
+        void x.offsetWidth; x.classList.add("obr-tresi");
+      }, true);
+      f.addEventListener("animationend", function(e){
+        e.target.classList.remove("obr-tresi"); });
+      osvjezi(f);
+    });
+  }
+  if(document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", spoji);
+  else spoji();
+  // Tip se zna odabrati skriptom nakon ucitavanja; tada gumb treba osvjeziti.
+  setTimeout(spoji, 800);
+
   document.addEventListener("submit", function(e){
     var f = e.target;
     if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
+    if(e.defaultPrevented) return;   // npr. krivo upisano mjesto
     var zamka = f.querySelector("input[name=email_address_check]");
     // Covjek ne ispuni skriveno polje i ne posalje obrazac u 3 sekunde.
     if((zamka && zamka.value) || Date.now() - t0 < 3000){
@@ -616,8 +673,20 @@ _ZASTITA_JS = """
       return;
     }
     try { f.action = atob(f.getAttribute("data-cilj")); }
-    catch(x){ e.preventDefault(); }
-  }, true);
+    catch(x){ e.preventDefault(); return; }
+    // Dok Brevo ne odgovori: vrtnja na gumbu, pa se ne klikne dvaput.
+    var b = f.querySelector("button[type=submit]");
+    if(b){
+      b.classList.remove("obr-siv"); b.classList.add("obr-salje");
+      b.innerHTML = '<span class="obr-vrti"></span>Šaljem…';
+    }
+  }, false);
+  // Natrag u pregledniku vrati stranicu iz memorije s gumbom "Šaljem…".
+  window.addEventListener("pageshow", function(){
+    [].forEach.call(document.querySelectorAll("button.obr-salje"), function(b){
+      b.classList.remove("obr-salje"); b.textContent = b.dataset.tekst || "Prijavi me";
+    });
+  });
 })();
 </script>"""
 
