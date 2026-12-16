@@ -600,6 +600,10 @@ def _opcije():
     return "".join(f'<option value="{z}">{z}</option>' for z in ZUPANIJE)
 
 
+# Javni kljuc Cloudflare Turnstile widgeta "stipendije.hr" (Site Key nije
+# tajna; Secret Key je samo u Brevu). Prazno = bez provjere.
+TURNSTILE_KLJUC = "0x4AAAAAAAGy-1I2bsRtCVjHC"
+
 _ZASTITA_JS = """
 <style>
 @keyframes obrTresi{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -662,6 +666,53 @@ form[data-cilj] button[type=submit].obr-salje{opacity:.85;pointer-events:none}
   // Tip se zna odabrati skriptom nakon ucitavanja; tada gumb treba osvjeziti.
   setTimeout(spoji, 800);
 
+  // Cloudflare Turnstile (12/2026). Brevo obrazac ima Captcha blok, pa
+  // Brevo odbija prijavu bez valjanog tokena; robot koji salje izravno na
+  // Brevoovu adresu vise ne prolazi. Provjera je nevidljiva. Skripta se
+  // ucitava tek kad covjek dirne obrazac, pa Cloudflare ne vidi svaki posjet.
+  // Svaki obrazac ima svoj token (vrijedi jednom i oko 5 minuta).
+  var KLJUC = "__TURNSTILE__";
+  var cekaju = [];
+  function ucitaj(){
+    if(window.__tsUcitan) return; window.__tsUcitan = true;
+    window.__tsSpreman = function(){ var c = cekaju; cekaju = []; c.forEach(function(f){ f(); }); };
+    var sc = document.createElement("script");
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsSpreman";
+    sc.async = true; document.head.appendChild(sc);
+  }
+  function upisi(f, tok){
+    ["cf-turnstile-response", "g-recaptcha-response"].forEach(function(ime){
+      var x = f.querySelector('input[name="' + ime + '"]');
+      if(!x){ x = document.createElement("input"); x.type = "hidden"; x.name = ime; f.appendChild(x); }
+      x.value = tok;
+    });
+  }
+  function provjera(f){
+    if(f.__ts !== undefined || !KLJUC) return;
+    f.__ts = null;
+    var kut = document.createElement("div");
+    kut.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    f.appendChild(kut);
+    var kreni = function(){
+      f.__ts = turnstile.render(kut, {
+        sitekey: KLJUC, "response-field": false, language: "hr",
+        callback: function(tok){
+          f.__tok = tok; upisi(f, tok);
+          if(f.__cekam){ f.__cekam = false; f.submit(); }
+        },
+        "expired-callback": function(){ f.__tok = ""; turnstile.reset(f.__ts); },
+        "error-callback": function(){ f.__tok = ""; }
+      });
+    };
+    if(window.turnstile && turnstile.render) kreni(); else { cekaju.push(kreni); ucitaj(); }
+  }
+  ["focusin", "pointerdown"].forEach(function(dog){
+    document.addEventListener(dog, function(e){
+      var f = e.target && e.target.closest && e.target.closest("form[data-cilj]");
+      if(f) provjera(f);
+    }, true);
+  });
+
   document.addEventListener("submit", function(e){
     var f = e.target;
     if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
@@ -680,6 +731,21 @@ form[data-cilj] button[type=submit].obr-salje{opacity:.85;pointer-events:none}
       b.classList.remove("obr-siv"); b.classList.add("obr-salje");
       b.innerHTML = '<span class="obr-vrti"></span>Šaljem…';
     }
+    // Provjera jos nije gotova: posalji cim stigne token.
+    if(KLJUC && !f.__tok){
+      e.preventDefault();
+      f.__cekam = true;
+      provjera(f);
+      // Ako provjera ne stigne (npr. blokator oglasa blokira Cloudflare),
+      // ne ostavljaj covjeka na "Šaljem…" zauvijek.
+      setTimeout(function(){
+        if(!f.__cekam) return;
+        f.__cekam = false;
+        if(b){ b.classList.remove("obr-salje");
+               b.textContent = "Provjera nije uspjela, klikni ponovno"; }
+        if(window.turnstile && f.__ts) turnstile.reset(f.__ts);
+      }, 10000);
+    }
   }, false);
   // Natrag u pregledniku vrati stranicu iz memorije s gumbom "Šaljem…".
   window.addEventListener("pageshow", function(){
@@ -688,7 +754,7 @@ form[data-cilj] button[type=submit].obr-salje{opacity:.85;pointer-events:none}
     });
   });
 })();
-</script>"""
+</script>""".replace("__TURNSTILE__", TURNSTILE_KLJUC)
 
 
 _POZIV_JS = """
