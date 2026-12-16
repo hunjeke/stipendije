@@ -422,14 +422,118 @@ devet rata. Ovdje je kako se prijaviti, korak po korak.</p>
     <button type="submit">Prijavi me</button>
   </form>
 </aside>
+<style>
+@keyframes obrTresi{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.obr-tresi{animation:obrTresi .35s;border-color:#C2410C!important}
+form[data-cilj] button[type=submit].obr-siv{background:#8A93A6!important}
+form[data-cilj] button[type=submit].obr-salje{opacity:.85;pointer-events:none}
+.obr-vrti{display:inline-block;width:1em;height:1em;margin-right:.45em;vertical-align:-.15em;
+  border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;
+  animation:obrVrti .7s linear infinite}
+@keyframes obrVrti{to{transform:rotate(360deg)}}
+</style>
 <script>
 (function(){
   if(window.__zastitaSpojena) return;
   window.__zastitaSpojena = true;
   var t0 = Date.now();
+
+  // Sto fali, redom kojim se ispunjava. Gumb to kaze umjesto "Prijavi me"
+  // i posivi, ali ostaje klikljiv: klik pokaze i protrese polje koje fali.
+  function fali(f){
+    var p = [].slice.call(f.querySelectorAll("input,select")).filter(function(x){
+      return x.required && x.offsetParent !== null; });
+    for(var i=0;i<p.length;i++){
+      var x = p[i];
+      if(x.validity.valid) continue;   // checkValidity bi protresao polje
+      if(x.type === "checkbox") return "Označi pristanak";
+      if(x.name === "EMAIL") return x.value ? "Provjeri mail" : "Upiši mail";
+      if(x.name === "ZUPANIJA") return "Odaberi županiju";
+      if(x.name === "TIP") return "Učenik ili student?";
+      return "Ispuni što fali";
+    }
+    return "";
+  }
+  function osvjezi(f){
+    var b = f.querySelector("button[type=submit]");
+    if(!b || b.classList.contains("obr-salje")) return;
+    if(!b.dataset.tekst) b.dataset.tekst = b.textContent;
+    var poruka = fali(f);
+    b.textContent = poruka || b.dataset.tekst;
+    b.classList.toggle("obr-siv", !!poruka);
+  }
+  function spoji(){
+    [].forEach.call(document.querySelectorAll("form[data-cilj]"), function(f){
+      if(f.__ux) return; f.__ux = true;
+      f.addEventListener("input", function(){ osvjezi(f); });
+      f.addEventListener("change", function(){ osvjezi(f); });
+      // Polje koje ne prode provjeru preglednika se protrese.
+      f.addEventListener("invalid", function(e){
+        var x = e.target; x.classList.remove("obr-tresi");
+        void x.offsetWidth; x.classList.add("obr-tresi");
+      }, true);
+      f.addEventListener("animationend", function(e){
+        e.target.classList.remove("obr-tresi"); });
+      osvjezi(f);
+    });
+  }
+  if(document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", spoji);
+  else spoji();
+  // Tip se zna odabrati skriptom nakon ucitavanja; tada gumb treba osvjeziti.
+  setTimeout(spoji, 800);
+
+  // Cloudflare Turnstile (12/2026). Brevo obrazac ima Captcha blok, pa
+  // Brevo odbija prijavu bez valjanog tokena; robot koji salje izravno na
+  // Brevoovu adresu vise ne prolazi. Provjera je nevidljiva. Skripta se
+  // ucitava tek kad covjek dirne obrazac, pa Cloudflare ne vidi svaki posjet.
+  // Svaki obrazac ima svoj token (vrijedi jednom i oko 5 minuta).
+  var KLJUC = "0x4AAAAAAAGy-1I2bsRtCVjHC";
+  var cekaju = [];
+  function ucitaj(){
+    if(window.__tsUcitan) return; window.__tsUcitan = true;
+    window.__tsSpreman = function(){ var c = cekaju; cekaju = []; c.forEach(function(f){ f(); }); };
+    var sc = document.createElement("script");
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsSpreman";
+    sc.async = true; document.head.appendChild(sc);
+  }
+  function upisi(f, tok){
+    ["cf-turnstile-response", "g-recaptcha-response"].forEach(function(ime){
+      var x = f.querySelector('input[name="' + ime + '"]');
+      if(!x){ x = document.createElement("input"); x.type = "hidden"; x.name = ime; f.appendChild(x); }
+      x.value = tok;
+    });
+  }
+  function provjera(f){
+    if(f.__ts !== undefined || !KLJUC) return;
+    f.__ts = null;
+    var kut = document.createElement("div");
+    kut.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    f.appendChild(kut);
+    var kreni = function(){
+      f.__ts = turnstile.render(kut, {
+        sitekey: KLJUC, "response-field": false, language: "hr",
+        callback: function(tok){
+          f.__tok = tok; upisi(f, tok);
+          if(f.__cekam){ f.__cekam = false; f.submit(); }
+        },
+        "expired-callback": function(){ f.__tok = ""; turnstile.reset(f.__ts); },
+        "error-callback": function(){ f.__tok = ""; }
+      });
+    };
+    if(window.turnstile && turnstile.render) kreni(); else { cekaju.push(kreni); ucitaj(); }
+  }
+  ["focusin", "pointerdown"].forEach(function(dog){
+    document.addEventListener(dog, function(e){
+      var f = e.target && e.target.closest && e.target.closest("form[data-cilj]");
+      if(f) provjera(f);
+    }, true);
+  });
+
   document.addEventListener("submit", function(e){
     var f = e.target;
     if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
+    if(e.defaultPrevented) return;   // npr. krivo upisano mjesto
     var zamka = f.querySelector("input[name=email_address_check]");
     // Covjek ne ispuni skriveno polje i ne posalje obrazac u 3 sekunde.
     if((zamka && zamka.value) || Date.now() - t0 < 3000){
@@ -437,8 +541,35 @@ devet rata. Ovdje je kako se prijaviti, korak po korak.</p>
       return;
     }
     try { f.action = atob(f.getAttribute("data-cilj")); }
-    catch(x){ e.preventDefault(); }
-  }, true);
+    catch(x){ e.preventDefault(); return; }
+    // Dok Brevo ne odgovori: vrtnja na gumbu, pa se ne klikne dvaput.
+    var b = f.querySelector("button[type=submit]");
+    if(b){
+      b.classList.remove("obr-siv"); b.classList.add("obr-salje");
+      b.innerHTML = '<span class="obr-vrti"></span>Šaljem…';
+    }
+    // Provjera jos nije gotova: posalji cim stigne token.
+    if(KLJUC && !f.__tok){
+      e.preventDefault();
+      f.__cekam = true;
+      provjera(f);
+      // Ako provjera ne stigne (npr. blokator oglasa blokira Cloudflare),
+      // ne ostavljaj covjeka na "Šaljem…" zauvijek.
+      setTimeout(function(){
+        if(!f.__cekam) return;
+        f.__cekam = false;
+        if(b){ b.classList.remove("obr-salje");
+               b.textContent = "Provjera nije uspjela, klikni ponovno"; }
+        if(window.turnstile && f.__ts) turnstile.reset(f.__ts);
+      }, 10000);
+    }
+  }, false);
+  // Natrag u pregledniku vrati stranicu iz memorije s gumbom "Šaljem…".
+  window.addEventListener("pageshow", function(){
+    [].forEach.call(document.querySelectorAll("button.obr-salje"), function(b){
+      b.classList.remove("obr-salje"); b.textContent = b.dataset.tekst || "Prijavi me";
+    });
+  });
 })();
 </script><style>
 .predl{position:absolute;left:0;right:0;z-index:20;margin:2px 0 0;padding:0;
@@ -844,14 +975,118 @@ zastarjelo, javi nam i ispravit ćemo.</p>
     <button type="submit">Prijavi me</button>
   </form>
 </aside>
+<style>
+@keyframes obrTresi{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.obr-tresi{animation:obrTresi .35s;border-color:#C2410C!important}
+form[data-cilj] button[type=submit].obr-siv{background:#8A93A6!important}
+form[data-cilj] button[type=submit].obr-salje{opacity:.85;pointer-events:none}
+.obr-vrti{display:inline-block;width:1em;height:1em;margin-right:.45em;vertical-align:-.15em;
+  border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;
+  animation:obrVrti .7s linear infinite}
+@keyframes obrVrti{to{transform:rotate(360deg)}}
+</style>
 <script>
 (function(){
   if(window.__zastitaSpojena) return;
   window.__zastitaSpojena = true;
   var t0 = Date.now();
+
+  // Sto fali, redom kojim se ispunjava. Gumb to kaze umjesto "Prijavi me"
+  // i posivi, ali ostaje klikljiv: klik pokaze i protrese polje koje fali.
+  function fali(f){
+    var p = [].slice.call(f.querySelectorAll("input,select")).filter(function(x){
+      return x.required && x.offsetParent !== null; });
+    for(var i=0;i<p.length;i++){
+      var x = p[i];
+      if(x.validity.valid) continue;   // checkValidity bi protresao polje
+      if(x.type === "checkbox") return "Označi pristanak";
+      if(x.name === "EMAIL") return x.value ? "Provjeri mail" : "Upiši mail";
+      if(x.name === "ZUPANIJA") return "Odaberi županiju";
+      if(x.name === "TIP") return "Učenik ili student?";
+      return "Ispuni što fali";
+    }
+    return "";
+  }
+  function osvjezi(f){
+    var b = f.querySelector("button[type=submit]");
+    if(!b || b.classList.contains("obr-salje")) return;
+    if(!b.dataset.tekst) b.dataset.tekst = b.textContent;
+    var poruka = fali(f);
+    b.textContent = poruka || b.dataset.tekst;
+    b.classList.toggle("obr-siv", !!poruka);
+  }
+  function spoji(){
+    [].forEach.call(document.querySelectorAll("form[data-cilj]"), function(f){
+      if(f.__ux) return; f.__ux = true;
+      f.addEventListener("input", function(){ osvjezi(f); });
+      f.addEventListener("change", function(){ osvjezi(f); });
+      // Polje koje ne prode provjeru preglednika se protrese.
+      f.addEventListener("invalid", function(e){
+        var x = e.target; x.classList.remove("obr-tresi");
+        void x.offsetWidth; x.classList.add("obr-tresi");
+      }, true);
+      f.addEventListener("animationend", function(e){
+        e.target.classList.remove("obr-tresi"); });
+      osvjezi(f);
+    });
+  }
+  if(document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", spoji);
+  else spoji();
+  // Tip se zna odabrati skriptom nakon ucitavanja; tada gumb treba osvjeziti.
+  setTimeout(spoji, 800);
+
+  // Cloudflare Turnstile (12/2026). Brevo obrazac ima Captcha blok, pa
+  // Brevo odbija prijavu bez valjanog tokena; robot koji salje izravno na
+  // Brevoovu adresu vise ne prolazi. Provjera je nevidljiva. Skripta se
+  // ucitava tek kad covjek dirne obrazac, pa Cloudflare ne vidi svaki posjet.
+  // Svaki obrazac ima svoj token (vrijedi jednom i oko 5 minuta).
+  var KLJUC = "0x4AAAAAAAGy-1I2bsRtCVjHC";
+  var cekaju = [];
+  function ucitaj(){
+    if(window.__tsUcitan) return; window.__tsUcitan = true;
+    window.__tsSpreman = function(){ var c = cekaju; cekaju = []; c.forEach(function(f){ f(); }); };
+    var sc = document.createElement("script");
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsSpreman";
+    sc.async = true; document.head.appendChild(sc);
+  }
+  function upisi(f, tok){
+    ["cf-turnstile-response", "g-recaptcha-response"].forEach(function(ime){
+      var x = f.querySelector('input[name="' + ime + '"]');
+      if(!x){ x = document.createElement("input"); x.type = "hidden"; x.name = ime; f.appendChild(x); }
+      x.value = tok;
+    });
+  }
+  function provjera(f){
+    if(f.__ts !== undefined || !KLJUC) return;
+    f.__ts = null;
+    var kut = document.createElement("div");
+    kut.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    f.appendChild(kut);
+    var kreni = function(){
+      f.__ts = turnstile.render(kut, {
+        sitekey: KLJUC, "response-field": false, language: "hr",
+        callback: function(tok){
+          f.__tok = tok; upisi(f, tok);
+          if(f.__cekam){ f.__cekam = false; f.submit(); }
+        },
+        "expired-callback": function(){ f.__tok = ""; turnstile.reset(f.__ts); },
+        "error-callback": function(){ f.__tok = ""; }
+      });
+    };
+    if(window.turnstile && turnstile.render) kreni(); else { cekaju.push(kreni); ucitaj(); }
+  }
+  ["focusin", "pointerdown"].forEach(function(dog){
+    document.addEventListener(dog, function(e){
+      var f = e.target && e.target.closest && e.target.closest("form[data-cilj]");
+      if(f) provjera(f);
+    }, true);
+  });
+
   document.addEventListener("submit", function(e){
     var f = e.target;
     if(!f || !f.getAttribute || !f.getAttribute("data-cilj")) return;
+    if(e.defaultPrevented) return;   // npr. krivo upisano mjesto
     var zamka = f.querySelector("input[name=email_address_check]");
     // Covjek ne ispuni skriveno polje i ne posalje obrazac u 3 sekunde.
     if((zamka && zamka.value) || Date.now() - t0 < 3000){
@@ -859,8 +1094,35 @@ zastarjelo, javi nam i ispravit ćemo.</p>
       return;
     }
     try { f.action = atob(f.getAttribute("data-cilj")); }
-    catch(x){ e.preventDefault(); }
-  }, true);
+    catch(x){ e.preventDefault(); return; }
+    // Dok Brevo ne odgovori: vrtnja na gumbu, pa se ne klikne dvaput.
+    var b = f.querySelector("button[type=submit]");
+    if(b){
+      b.classList.remove("obr-siv"); b.classList.add("obr-salje");
+      b.innerHTML = '<span class="obr-vrti"></span>Šaljem…';
+    }
+    // Provjera jos nije gotova: posalji cim stigne token.
+    if(KLJUC && !f.__tok){
+      e.preventDefault();
+      f.__cekam = true;
+      provjera(f);
+      // Ako provjera ne stigne (npr. blokator oglasa blokira Cloudflare),
+      // ne ostavljaj covjeka na "Šaljem…" zauvijek.
+      setTimeout(function(){
+        if(!f.__cekam) return;
+        f.__cekam = false;
+        if(b){ b.classList.remove("obr-salje");
+               b.textContent = "Provjera nije uspjela, klikni ponovno"; }
+        if(window.turnstile && f.__ts) turnstile.reset(f.__ts);
+      }, 10000);
+    }
+  }, false);
+  // Natrag u pregledniku vrati stranicu iz memorije s gumbom "Šaljem…".
+  window.addEventListener("pageshow", function(){
+    [].forEach.call(document.querySelectorAll("button.obr-salje"), function(b){
+      b.classList.remove("obr-salje"); b.textContent = b.dataset.tekst || "Prijavi me";
+    });
+  });
 })();
 </script><style>
 .predl{position:absolute;left:0;right:0;z-index:20;margin:2px 0 0;padding:0;
