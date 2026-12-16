@@ -365,6 +365,14 @@ Francuska), koji za nas obavlja slanje poruka. Podaci se obrađuju unutar
 Europske unije.</p>
 <p>Čuvamo ih dok si prijavljen. Kad se odjaviš, briše se i zapis.</p></div>
 
+<div class="q"><h3>Zaštita od robota</h3>
+<p>Obrazac za prijavu na obavijesti štiti <strong>Cloudflare Turnstile</strong>
+(Cloudflare, Inc.), koji u pozadini provjerava šalje li prijavu čovjek ili
+robot. Ne traži nikakav upis ni klik. Za to Cloudflare na kratko obrađuje
+tehničke podatke o pregledniku i uređaju, samo radi te provjere. Više u
+<a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank"
+rel="noopener">Cloudflareovom Turnstile Privacy Addendumu</a>.</p></div>
+
 <div class="q"><h3>Odjava i brisanje</h3>
 <p>Poveznica za odjavu stoji u svakoj poruci koju pošaljemo i radi odmah,
 bez pitanja.</p>
