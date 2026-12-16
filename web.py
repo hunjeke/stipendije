@@ -903,7 +903,10 @@ def kartica(r, otvorena, podrucje, zupanija, vlastita=None):
     naziv = esc(naslov_kartice(r))
     # ako je scraper nasao izravnu poveznicu na natjecaj, koristi nju
     izravna = r.get("poveznica_natjecaj")
-    url = esc(izravna or r.get("url"))
+    url = izravna or r.get("url") or ""
+    # Samo http(s): poveznica "javascript:..." s neke provaljene stranice ne
+    # smije postati gumb na nasoj.
+    url = esc(url) if str(url).lower().startswith(("http://", "https://")) else "#"
     tekst_veze = ("Otvori natječaj" if izravna and otvorena
                   else "Službena stranica")
     polja_iznosa = iznos_polja(r, otvorena, bool(izravna))
