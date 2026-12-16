@@ -602,7 +602,7 @@ def _opcije():
 
 # Javni kljuc Cloudflare Turnstile widgeta "stipendije.hr" (Site Key nije
 # tajna; Secret Key je samo u Brevu). Prazno = bez provjere.
-TURNSTILE_KLJUC = "0x4AAAAAAAGy-1I2bsRtCVjHC"
+TURNSTILE_KLJUC = "0x4AAAAAAGy-1I2bsRtCVjHC"
 
 _ZASTITA_JS = """
 <style>
