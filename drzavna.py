@@ -631,7 +631,10 @@ def stranica(mapa, broj_izvora, vrijeme, zupanije=(), ukupno=0):
         stem_uvod = ('Ako studiraš u STEM području, postoji drugi javni poziv, '
                      's većim iznosom i vlastitim rang-listama. '
                      f'<strong>Prijave su zatvorene {_stem.ROK.split(" do ")[0]}'
-                     '</strong> Čeka se rang-lista. ')
+                     '</strong> ' + ('Rang-liste su objavljene '
+                     + _stem.REZULTATI['objavljeno'] + ' '
+                     if getattr(_stem, 'REZULTATI', None)
+                     else 'Čeka se rang-lista. '))
         stem_cetvrta = ('<div><b>zatvoreno</b>'
                         f'<span>rok je bio {_stem.ROK.split(" do ")[0]}</span></div>')
         stem_biljeska = ('Poziv je objavljen ' + _stem.OTVOREN_OD +
