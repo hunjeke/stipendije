@@ -160,6 +160,17 @@ def rok_bez_godine(zapisi, _):
         # na mail svima. STEM je tocno to bio: recenica iz pravilnika, bez
         # godine, pretvorena u rok za 12.000 ljudi. Tu se staje.
         svima = _podrucje(r).lower() == "cijela hrvatska"
+        # Zaustavlja samo ako bi takav natjecaj stvarno isao mailom svima.
+        # Sveucilista, zaklade, tvrtke i strane stipendije stoje samo na
+        # stranici (novosti._kome vraca None), pa pogodena godina ne moze
+        # otici na mail. 17.12.2026. RIT Croatia ("do 15. veljace") je bez
+        # toga zaustavio sve mailove.
+        if svima:
+            try:
+                from novosti import _kome
+                svima = _kome(r) == ("svi",)
+            except Exception:
+                pass
         yield ("stop" if svima else "pazi",
                f"rok bez godine, pogođena je: {t[:40]!r} — {_naslov(r)[:46]}")
 
