@@ -50,7 +50,19 @@ POVEZNICA = ("https://mzom.gov.hr/javni-poziv-za-dodjelu-drzavnih-stipendija-"
 
 RATA = 9
 ROK_OBJAVE = "25. listopada"
-PROVJERENO = "2. prosinca 2026"
+PROVJERENO = "17. prosinca 2026"
+# Rezultati za 2026./2027. objavljeni su 17.12.2026. (stranica Ministarstva).
+# Za iducu godinu: REZULTATI = {}.
+REZULTATI = {
+    "objavljeno": "17. prosinca 2026.",
+    "prihvat_do": "24. prosinca 2026. do 10:00",
+    "prihvat_iso": "2026-12-24",
+    "prigovor_do": "25. prosinca 2026.",
+    "veza": ("https://mzom.gov.hr/istaknute-teme/natjecaji-196/rezultati-javnog-"
+             "poziva-za-dodjelu-drzavnih-stipendija-u-stem-podrucjima-znanosti-"
+             "za-akademsku-godinu-2026-2027/8257"),
+    "prijava": "8.010",
+}
 
 # Postoci po kojima se dijeli ono sto ostane nakon nastavnickih studija.
 # Iz pravilnika; prepisano, ne procitano strojno.
@@ -96,6 +108,28 @@ def _rang_lista_do():
 
 
 def _blok_stanja():
+    if REZULTATI:
+        r = REZULTATI
+        from datetime import date as _d
+        if _d.today().isoformat() <= r["prihvat_iso"]:
+            hitno = (f'<strong>Ako si na rang-listi, uvjete moraš prihvatiti do '
+                     f'{r["prihvat_do"]}</strong> \u2014 inače se smatra da '
+                     f'stipendiju ne prihvaćaš. ')
+        else:
+            hitno = f'Rok za prihvat uvjeta bio je {r["prihvat_do"]}. '
+        return f"""<div class="stanje">
+  <div class="txt">
+    <b>Rang-liste su objavljene \u2014 {r["objavljeno"]}</b>
+    <span>{hitno}Prijavi se u VIDRU (vidra.srce.hr) s AAI@EduHr
+      identitetom, otvori <em>Moje prijave \u2192 Aktivne prijave</em>, upiši
+      IBAN računa koji glasi na tebe i potvrdi uvjete. Za {STEM_BROJ}
+      stipendija stiglo je {r["prijava"]} prijava. Tko je nije dobio, može
+      pisani prigovor poslati mailom na stem-stipendije@mzom.hr ili poštom
+      Ministarstvu do {r["prigovor_do"]}</span>
+  </div>
+  <a href="{r["veza"]}" target="_blank" rel="noopener"
+     data-goatcounter-click="rezultati-stem">Pogledaj rang-liste &rarr;</a>
+</div>"""
     if zatvoren():
         return f"""<div class="stanje">
   <div class="txt">
@@ -148,7 +182,16 @@ def stranica(mapa, broj_izvora, vrijeme):
         prijava = ""
 
     zatv = zatvoren()
-    if zatv:
+    if REZULTATI:
+        naslov_str = "Rezultati STEM stipendije 2026./2027. — rang-lista objavljena"
+        opis_str = (f"Rang-liste državne STEM stipendije objavljene su "
+                    f"{REZULTATI['objavljeno']} Uvjete prihvaćaš u VIDRI do "
+                    f"{REZULTATI['prihvat_do']} — kako, s kojim računom i rok "
+                    "za prigovor.")
+        lead_rok = (f"rang-liste su objavljene <strong>"
+                    f"{REZULTATI['objavljeno']}</strong> Uvjete treba prihvatiti "
+                    f"do {REZULTATI['prihvat_do']}")
+    elif zatv:
         naslov_str = "STEM stipendije 2026./2027. — rezultati, bodovanje i iznos"
         opis_str = (f"Prijave za državnu STEM stipendiju zatvorene su "
                     f"{ROK.split(' do ')[0]} Rang-lista izlazi najkasnije "
