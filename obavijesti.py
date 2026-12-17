@@ -880,8 +880,11 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
     Prije je ovdje bila samo zupanija i gumb "Dalje" na zasebnu stranicu s
     punim obrascem. 1.-8.12.2026. tu je stranicu otvorilo 466 ljudi, a
     obrazac poslalo najvise 148: dvije trecine su odustale na drugom koraku.
-    Sad su mail, zupanija i tip ovdje; grad i fakultet ostaju neobavezni na
-    stranici prijave i u postavkama. Tip se unaprijed odabere po stranici
+    Sad su mail, zupanija i tip ovdje; grad (kad se odabere zupanija) i
+    fakultet (za studente) su neobavezni i pojavljuju se u istom okviru.
+    Do 17.12.2026. grada ovdje nije bilo, pa gradski natjecaji nisu imali
+    kome ici: obrazac mora nuditi SVA polja koja Brevo prima (EMAIL,
+    ZUPANIJA, GRAD, TIP, FAKULTET). Tip se unaprijed odabere po stranici
     (drzavna/STEM/studentske -> student, ucenicke -> ucenik), a svako slanje
     broji se u GoatCounteru kao dogadaj "prijava-<stranica>"."""
     if not BREVO_FORMA:
@@ -906,6 +909,7 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
 .obp button:hover{{filter:brightness(1.12)}}
 .obp .fk{{flex-basis:100%;position:relative}}
 .obp .fk[hidden]{{display:none}}
+.obp .fk input[name=GRAD]{{margin-bottom:0}}
 .obp .fk input{{width:100%;font-family:"Plex",sans-serif;font-size:.92rem;
   padding:.6rem .7rem;border:1px solid var(--linija);background:var(--papir);
   color:var(--tinta)}}
@@ -928,6 +932,10 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
       <option value="student">Student</option>
       <option value="oba">I jedno i drugo</option>
     </select>
+    <div class="fk red" hidden>
+      <input name="GRAD" type="text" autocomplete="off"
+             aria-label="Grad ili općina" placeholder="Grad ili općina (nije obavezno)">
+    </div>
     <div class="fk" data-fakultet hidden>
       <input name="FAKULTET" type="text" autocomplete="off"
              aria-label="Fakultet ili veleučilište"
