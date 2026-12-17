@@ -290,6 +290,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 .obp button:hover{filter:brightness(1.12)}
 .obp .fk{flex-basis:100%;position:relative}
 .obp .fk[hidden]{display:none}
+.obp .fk input[name=GRAD]{margin-bottom:0}
 .obp .fk input{width:100%;font-family:"Plex",sans-serif;font-size:.92rem;
   padding:.6rem .7rem;border:1px solid var(--linija);background:var(--papir);
   color:var(--tinta)}
@@ -312,6 +313,10 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
       <option value="student">Student</option>
       <option value="oba">I jedno i drugo</option>
     </select>
+    <div class="fk red" hidden>
+      <input name="GRAD" type="text" autocomplete="off"
+             aria-label="Grad ili općina" placeholder="Grad ili općina (nije obavezno)">
+    </div>
     <div class="fk" data-fakultet hidden>
       <input name="FAKULTET" type="text" autocomplete="off"
              aria-label="Fakultet ili veleučilište"
@@ -721,6 +726,7 @@ form[data-cilj] button[type=submit].obr-salje{opacity:.85;pointer-events:none}
 .obp button:hover{filter:brightness(1.12)}
 .obp .fk{flex-basis:100%;position:relative}
 .obp .fk[hidden]{display:none}
+.obp .fk input[name=GRAD]{margin-bottom:0}
 .obp .fk input{width:100%;font-family:"Plex",sans-serif;font-size:.92rem;
   padding:.6rem .7rem;border:1px solid var(--linija);background:var(--papir);
   color:var(--tinta)}
@@ -743,6 +749,10 @@ form[data-cilj] button[type=submit].obr-salje{opacity:.85;pointer-events:none}
       <option value="student">Student</option>
       <option value="oba">I jedno i drugo</option>
     </select>
+    <div class="fk red" hidden>
+      <input name="GRAD" type="text" autocomplete="off"
+             aria-label="Grad ili općina" placeholder="Grad ili općina (nije obavezno)">
+    </div>
     <div class="fk" data-fakultet hidden>
       <input name="FAKULTET" type="text" autocomplete="off"
              aria-label="Fakultet ili veleučilište"
