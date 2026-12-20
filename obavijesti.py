@@ -349,13 +349,13 @@ CSS = """
 .obr label{display:block;font-size:.84rem;font-weight:600;color:var(--tinta);
   margin:0 0 .3rem}
 .obr .red{margin-bottom:1rem}
-.obr input[type=email],.obr input[name=GRAD],.obr input[name=FAKULTET],.obr select{width:100%;font-family:"Plex",sans-serif;
+.obr input[type=email],.obr input[name=GRAD],.obr input[name=FAKULTET],.obr select{width:100%;font-family:"PublicSans",sans-serif;
   font-size:.95rem;padding:.65rem .7rem;border:1px solid var(--linija);
   background:var(--papir);color:var(--tinta)}
 .obr input[type=email]:focus,.obr input[name=GRAD]:focus,.obr input[name=FAKULTET]:focus,.obr select:focus{outline:2px solid var(--plava);
   outline-offset:-1px}
 .obr button{width:100%;background:var(--plava);color:#fff;border:0;
-  font-family:"Plex",sans-serif;font-weight:600;font-size:.98rem;
+  font-family:"PublicSans",sans-serif;font-weight:600;font-size:.98rem;
   padding:.8rem 1rem;cursor:pointer}
 .obr button:hover{filter:brightness(1.12)}
 .obr .pom{font-size:.8rem;color:var(--tinta-2);margin:.35rem 0 0;line-height:1.45}
@@ -368,7 +368,7 @@ CSS = """
 
 .sto{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:.4rem 0 0}
 .sto div{border:1px solid var(--linija);background:var(--karta);padding:.95rem 1rem}
-.sto .ozn{font-family:"PlexMono",monospace;font-size:.68rem;letter-spacing:.09em;
+.sto .ozn{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;letter-spacing:.09em;
   text-transform:uppercase;color:var(--plava);margin-bottom:.35rem}
 .sto p{margin:0;font-size:.9rem;line-height:1.55}
 @media(max-width:600px){.sto{grid-template-columns:1fr}}
@@ -892,25 +892,25 @@ def poziv(put="", naslov="Javi mi kad izađe natječaj za mene",
     return f"""<style>
 .obp{{margin:1.6rem 0 .4rem;border:1.5px solid var(--tinta);background:var(--karta);
   padding:1.1rem 1.15rem}}
-.obp b{{display:block;font-family:"Bricolage",sans-serif;font-weight:700;
+.obp b{{display:block;font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.08rem;letter-spacing:-.012em;margin-bottom:.2rem}}
 .obp span.uv{{display:block;font-size:.88rem;color:var(--tinta-2);margin-bottom:.9rem}}
 .obp form{{display:flex;gap:.6rem;flex-wrap:wrap}}
-.obp input[type=email],.obp select{{flex:1;min-width:13rem;font-family:"Plex",sans-serif;
+.obp input[type=email],.obp select{{flex:1;min-width:13rem;font-family:"PublicSans",sans-serif;
   font-size:.92rem;padding:.6rem .7rem;border:1px solid var(--linija);
   background:var(--papir);color:var(--tinta)}}
 .obp .prist{{flex-basis:100%;display:flex;gap:.5rem;align-items:flex-start;
   font-size:.78rem;color:var(--tinta-2);line-height:1.45}}
 .obp .prist input{{margin-top:.15rem;flex-shrink:0}}
 .obp .prist a{{color:var(--plava)}}
-.obp button{{background:var(--plava);color:#fff;border:0;font-family:"Plex",sans-serif;
+.obp button{{background:var(--plava);color:#fff;border:0;font-family:"PublicSans",sans-serif;
   font-weight:600;font-size:.92rem;padding:.65rem 1.1rem;cursor:pointer;
   white-space:nowrap}}
 .obp button:hover{{filter:brightness(1.12)}}
 .obp .fk{{flex-basis:100%;position:relative}}
 .obp .fk[hidden]{{display:none}}
 .obp .fk input[name=GRAD]{{margin-bottom:0}}
-.obp .fk input{{width:100%;font-family:"Plex",sans-serif;font-size:.92rem;
+.obp .fk input{{width:100%;font-family:"PublicSans",sans-serif;font-size:.92rem;
   padding:.6rem .7rem;border:1px solid var(--linija);background:var(--papir);
   color:var(--tinta)}}
 .obp .zamka{{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}}
@@ -1046,14 +1046,14 @@ def skocni():
   border-top:3px solid var(--plava);position:relative;
   animation:sk-gore .22s ease-out}}
 @keyframes sk-gore{{from{{transform:translateY(14px);opacity:0}}to{{transform:none;opacity:1}}}}
-.sk b{{display:block;font-family:"Bricolage",sans-serif;font-weight:800;
+.sk b{{display:block;font-family:"PublicSans",sans-serif;font-weight:800;
   font-size:1.2rem;letter-spacing:-.015em;margin-bottom:.3rem;padding-right:1.6rem}}
 .sk .sk-p{{font-size:.89rem;color:var(--tinta-2);line-height:1.5;margin:0 0 1rem}}
-.sk input[type=email],.sk input[name=GRAD],.sk input[name=FAKULTET],.sk select{{width:100%;font-family:"Plex",sans-serif;
+.sk input[type=email],.sk input[name=GRAD],.sk input[name=FAKULTET],.sk select{{width:100%;font-family:"PublicSans",sans-serif;
   font-size:.95rem;padding:.62rem .7rem;margin-bottom:.6rem;
   border:1px solid var(--linija);background:var(--karta);color:var(--tinta)}}
 .sk button[type=submit]{{width:100%;background:var(--plava);color:#fff;border:0;
-  font-family:"Plex",sans-serif;font-weight:600;font-size:.97rem;
+  font-family:"PublicSans",sans-serif;font-weight:600;font-size:.97rem;
   padding:.78rem 1rem;cursor:pointer;margin-top:.25rem}}
 .sk button[type=submit]:hover{{filter:brightness(1.12)}}
 .sk .sk-x{{position:absolute;top:.55rem;right:.6rem;background:none;border:0;
@@ -1284,7 +1284,7 @@ def potvrda(mapa, broj_izvora, vrijeme):
 .hv .gumbi{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;
   margin-top:1.4rem}
 .hv .gumb{display:inline-block;background:var(--plava);color:#fff;
-  font-family:"Plex",sans-serif;font-weight:600;font-size:.95rem;
+  font-family:"PublicSans",sans-serif;font-weight:600;font-size:.95rem;
   padding:.72rem 1.3rem;text-decoration:none}
 .hv .gumb:hover{filter:brightness(1.12)}
 .hv .gumb.drugi{background:var(--karta);color:var(--tinta);

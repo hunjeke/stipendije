@@ -184,7 +184,7 @@ CSS = """
   padding:1.15rem 1.2rem;display:flex;gap:1rem;align-items:center;
   flex-wrap:wrap;margin-bottom:2rem}
 .stanje .txt{flex:1;min-width:16rem}
-.stanje b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;
+.stanje b{display:block;font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.1rem;letter-spacing:-.012em;margin-bottom:.2rem}
 .stanje span{font-size:.9rem;color:var(--tinta-2)}
 .stanje a{display:inline-block;background:var(--plava);color:#fff;
@@ -198,7 +198,7 @@ CSS = """
    cekanje. Gradske i zupanijske stipendije traju i dalje. */
 .sada{border:1px solid var(--linija);background:var(--karta);
   padding:1.1rem 1.15rem;margin:1rem 0 0}
-.sada b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;
+.sada b{display:block;font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.02rem;margin-bottom:.3rem}
 .sada p{margin:0 0 .8rem;font-size:.9rem;color:var(--tinta-2)}
 .popis-z{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -206,7 +206,7 @@ CSS = """
   font-size:.85rem;text-decoration:none;color:var(--tinta);
   border:1px solid var(--linija);padding:.34rem .6rem;background:var(--papir)}
 .popis-z a:hover{border-color:var(--plava);color:var(--plava)}
-.popis-z span{font-family:"PlexMono",monospace;font-size:.76rem;
+.popis-z span{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.76rem;
   color:var(--tinta-2)}
 @media(max-width:600px){.popis-z a{font-size:.82rem;padding:.32rem .5rem}}
 
@@ -214,14 +214,14 @@ CSS = """
 .cifre{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
   background:var(--linija);border:1px solid var(--linija);margin:0 0 .6rem}
 .cifre div{background:var(--papir);padding:.95rem .9rem}
-.cifre b{display:block;font-family:"PlexMono",monospace;font-size:1.32rem;
+.cifre b{display:block;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:1.32rem;
   font-weight:500;line-height:1.15;color:var(--tinta)}
 .cifre span{font-size:.76rem;color:var(--tinta-2)}
 
 /* tko ima pravo */
 .tko{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
 .tko div{border:1px solid var(--linija);background:var(--karta);padding:1rem}
-.tko .ozn{font-family:"PlexMono",monospace;font-size:.68rem;letter-spacing:.09em;
+.tko .ozn{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;letter-spacing:.09em;
   text-transform:uppercase;color:var(--plava);margin-bottom:.35rem}
 .tko b{display:block;font-size:.98rem;margin-bottom:.3rem}
 .tko p{margin:0;font-size:.88rem;color:var(--tinta-2);line-height:1.55}
@@ -234,7 +234,7 @@ CSS = """
 .koraci li:last-child{padding-bottom:0}
 .kbroj{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;
   background:var(--plava);color:#fff;display:flex;align-items:center;
-  justify-content:center;font-family:"PlexMono",monospace;font-size:1rem;
+  justify-content:center;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:1rem;
   font-weight:500;z-index:1}
 .koraci h3{font-size:1.02rem;margin:.35rem 0 .3rem}
 .koraci p{margin:0;font-size:.93rem;color:var(--tinta-2);line-height:1.6;
@@ -263,10 +263,10 @@ CSS = """
   border:1px solid var(--linija);background:var(--karta)}
 .bod th,.bod td{text-align:left;padding:.6rem .8rem;font-size:.92rem;
   border-bottom:1px solid var(--linija)}
-.bod th{font-family:"PlexMono",monospace;font-size:.68rem;letter-spacing:.09em;
+.bod th{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;letter-spacing:.09em;
   text-transform:uppercase;color:var(--tinta-2);background:var(--papir)}
 .bod tr:last-child td{border-bottom:0}
-.bod td.b{font-family:"PlexMono",monospace;font-weight:500;white-space:nowrap;
+.bod td.b{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap;
   width:7.5rem}
 .ne-moze{list-style:none;margin:1rem 0 0;padding:0}
 .ne-moze li{position:relative;padding:.4rem 0 .4rem 1.4rem;font-size:.93rem;
@@ -275,7 +275,7 @@ CSS = """
   color:var(--hitno);font-weight:700}
 .papir{border:1px solid var(--linija);background:var(--karta);padding:.95rem 1rem}
 .papir h3{font-size:.98rem;margin:0 0 .35rem;line-height:1.35}
-.papir .gdje{margin:0 0 .45rem;font-family:"PlexMono",monospace;font-size:.72rem;
+.papir .gdje{margin:0 0 .45rem;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;
   letter-spacing:.03em;color:var(--plava);line-height:1.5}
 .papir p{margin:0;font-size:.88rem;color:var(--tinta-2);line-height:1.6}
 
@@ -283,7 +283,7 @@ CSS = """
 .crta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
   background:var(--linija);border:1px solid var(--linija)}
 .crta div{background:var(--papir);padding:.9rem}
-.crta b{display:block;font-family:"PlexMono",monospace;font-size:.95rem;
+.crta b{display:block;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.95rem;
   color:var(--tinta)}
 .crta span{font-size:.8rem;color:var(--tinta-2)}
 

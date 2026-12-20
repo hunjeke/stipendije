@@ -17,19 +17,19 @@ GA_ID = "G-2BPS973W81"
 
 FONTS = ""   # pisma se ucitavaju iz vlastite mape /f/, bez vanjskih zahtjeva
 
+# Public Sans (12/2026; prije Bricolage Grotesque + IBM Plex, koji su
+# odavali "AI izgled"). Podskup s hintingom, iz paketa public-sans.
 PISMA_CSS = """
-@font-face{font-family:"Bricolage";src:url("{put}f/bricolage-700.woff2") format("woff2");
-  font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Bricolage";src:url("{put}f/bricolage-800.woff2") format("woff2");
-  font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:"Plex";src:url("{put}f/plex-400.woff2") format("woff2");
+@font-face{font-family:"PublicSans";src:url("{put}f/publicsans-400.woff2") format("woff2");
   font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Plex";src:url("{put}f/plex-500.woff2") format("woff2");
+@font-face{font-family:"PublicSans";src:url("{put}f/publicsans-500.woff2") format("woff2");
   font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Plex";src:url("{put}f/plex-600.woff2") format("woff2");
+@font-face{font-family:"PublicSans";src:url("{put}f/publicsans-600.woff2") format("woff2");
   font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"PlexMono";src:url("{put}f/plexmono-500.woff2") format("woff2");
-  font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:"PublicSans";src:url("{put}f/publicsans-700.woff2") format("woff2");
+  font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"PublicSans";src:url("{put}f/publicsans-800.woff2") format("woff2");
+  font-weight:800;font-style:normal;font-display:swap}
 """
 
 KOLACICI_CSS = """
@@ -41,7 +41,7 @@ KOLACICI_CSS = """
 .kol p{margin:0;font-size:.86rem;line-height:1.5;max-width:52ch;color:#D6D9D2}
 .kol a{color:#F2F4F8;text-decoration:underline}
 .kol-gumbi{display:flex;gap:.6rem;flex-shrink:0}
-.kol button{font-family:"Plex",sans-serif;font-size:.87rem;
+.kol button{font-family:"PublicSans",sans-serif;font-size:.87rem;
   padding:.55rem 1rem;border:1.5px solid #F2F4F8;background:none;
   color:#F2F4F8;cursor:pointer}
 .kol button.da{background:#F2F4F8;color:var(--tinta);font-weight:600}
@@ -71,7 +71,7 @@ CSS = KOLACICI_CSS + """
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papir);color:var(--tinta);
-  font-family:"Plex",system-ui,sans-serif;font-size:16px;line-height:1.6;
+  font-family:"PublicSans",system-ui,sans-serif;font-size:16px;line-height:1.6;
   -webkit-font-smoothing:antialiased}
 .w{max-width:780px;margin:0 auto;padding:0 1.15rem}
 
@@ -83,7 +83,7 @@ body{margin:0;background:var(--papir);color:var(--tinta);
 .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;
   color:var(--tinta)}
 .znak{width:40px;height:40px;flex-shrink:0;display:block}
-.ime{font-family:"Bricolage",sans-serif;font-weight:800;
+.ime{font-family:"PublicSans",sans-serif;font-weight:800;
   font-size:1.32rem;letter-spacing:-.022em}
 .ime span{color:var(--plava)}
 footer .teme-p{margin:0 0 1rem;padding-bottom:.9rem;font-size:.9rem;
@@ -114,21 +114,21 @@ footer .teme-p a:hover{color:var(--plava);border-bottom-color:var(--plava)}
 }
 
 /* --- tipografija --- */
-h1{font-family:"Bricolage",sans-serif;font-weight:800;
+h1{font-family:"PublicSans",sans-serif;font-weight:800;
   font-size:clamp(1.9rem,5.5vw,2.7rem);line-height:1.08;letter-spacing:-.028em;
   margin:0 0 .5rem}
-h2{font-family:"Bricolage",sans-serif;font-weight:700;
+h2{font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.18rem;letter-spacing:-.015em;margin:0}
-h3{font-family:"Bricolage",sans-serif;font-weight:700;
+h3{font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.04rem;letter-spacing:-.012em;margin:0 0 .15rem;line-height:1.28}
-.meta{font-family:"PlexMono",monospace;font-size:.7rem;
+.meta{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;
   letter-spacing:.09em;text-transform:uppercase;color:var(--tinta-2)}
 
 /* --- sekcije --- */
 .sek{padding:2.6rem 0 0}
 .sek-vrh{display:flex;align-items:baseline;gap:.7rem;
   padding-bottom:.7rem;border-bottom:1.5px solid var(--tinta);margin-bottom:1.1rem}
-.sek-vrh .broj{font-family:"PlexMono",monospace;font-size:.95rem;
+.sek-vrh .broj{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.95rem;
   font-weight:500;color:var(--tinta);margin-left:auto}
 .uvod{color:var(--tinta-2);font-size:.92rem;margin:-.5rem 0 1.2rem}
 
@@ -140,7 +140,7 @@ footer .upoz-p{border-left:3px solid var(--plava);padding-left:.9rem;
   margin:0 0 1rem;color:var(--tinta-2)}
 footer .upoz-p strong{color:var(--tinta)}
 footer a{color:var(--plava)}
-footer .sitno{font-family:"PlexMono",monospace;font-size:.7rem;
+footer .sitno{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;
   letter-spacing:.05em;margin-top:1.4rem;color:#8A909E}
 
 /* --- upozorenje --- */
@@ -167,7 +167,7 @@ CSS_KARTICE = """
 .k.skriveno{display:none}
 .k .zag{display:flex;justify-content:flex-start;gap:.7rem;
   align-items:baseline;flex-wrap:wrap}
-.status{font-family:"PlexMono",monospace;font-size:.66rem;letter-spacing:.09em;
+.status{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.66rem;letter-spacing:.09em;
   text-transform:uppercase;padding:.2rem .5rem;white-space:nowrap;
   flex-shrink:0;align-self:flex-start;max-width:100%}
 .status.otv{background:#DCFCE7;color:var(--otvoreno)}
@@ -175,18 +175,18 @@ CSS_KARTICE = """
 /* stupnjevi hitnosti: crveno do 3 dana, zuto do 14, dalje ostaje zeleno */
 .status.hitno{background:#FEE2E2;color:var(--hitno)}
 .status.uskoro{background:#FEF3C7;color:#92400E}
-.k .izvor{font-family:"PlexMono",monospace;font-size:.68rem;
+.k .izvor{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;
   letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);
   margin-bottom:.55rem}
 .polja{display:grid;grid-template-columns:8.5rem minmax(0,1fr);
   gap:.28rem .9rem;font-size:.9rem;margin:.5rem 0 0}
 .polja dt{color:var(--tinta-2)}
 .polja dd{margin:0;min-width:0;overflow-wrap:anywhere}
-.polja dd.iznos{font-family:"PlexMono",monospace;font-weight:500}
+.polja dd.iznos{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-weight:500}
 /* podatak kojeg na izvoru nema — vidljiv, ali tisi od stvarnog iznosa */
 .polja .nema{color:var(--tinta-2);font-style:italic}
 /* kome pripada koji iznos kad ih natjecaj ima vise (ucenici / studenti) */
-.polja .za{color:var(--tinta-2);font-family:"Plex",sans-serif;font-weight:400}
+.polja .za{color:var(--tinta-2);font-family:"PublicSans",sans-serif;font-weight:400}
 .polja .za::after{content:" —";}
 /* duga recenica o uvjetima zauzme pola kartice; skracena je na dva retka
    i otvara se klikom. Bez JS-a ostaje skracena, ali je "vise" skriven. */
@@ -450,7 +450,7 @@ def navigacija(tu, put=""):
     <svg class="znak" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <rect x="0" y="0" width="100" height="100" rx="22" fill="#1D4ED8"/>
       <text x="50" y="53" text-anchor="middle" dominant-baseline="central"
-            font-family="'Plex',sans-serif" font-weight="700"
+            font-family="'PublicSans',sans-serif" font-weight="700"
             font-size="62" fill="#FFFFFF">S</text>
     </svg>
     <span class="ime">Stipendije<span>.hr</span></span>

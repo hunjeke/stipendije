@@ -169,26 +169,26 @@ def kviz():
 # Reel je 1080x1920; tekst je u sigurnoj zoni (gore 260, dolje 380 px) da ga
 # Instagramove tipke ne prekriju.
 CSS = """<!doctype html><meta charset=utf-8><style>
-@font-face{font-family:Bricolage;src:url(../../f/bricolage-800.woff2);font-weight:800}
-@font-face{font-family:Plex;src:url(../../f/plex-400.woff2);font-weight:400}
-@font-face{font-family:Plex;src:url(../../f/plex-600.woff2);font-weight:600}
-@font-face{font-family:PlexMono;src:url(../../f/plexmono-500.woff2);font-weight:500}
+@font-face{font-family:PublicSans;src:url(../../f/publicsans-800.woff2);font-weight:800}
+@font-face{font-family:PublicSans;src:url(../../f/publicsans-400.woff2);font-weight:400}
+@font-face{font-family:PublicSans;src:url(../../f/publicsans-600.woff2);font-weight:600}
+@font-face{font-family:PublicSans;src:url(../../f/publicsans-500.woff2);font-weight:500}
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1920px;background:#F2F4F8;color:#141B2D;font-family:Plex,sans-serif;
+body{width:1080px;height:1920px;background:#F2F4F8;color:#141B2D;font-family:PublicSans,sans-serif;
  padding:260px 84px 380px;display:flex;flex-direction:column}
 body.tamno{background:#1D4ED8;color:#fff}
-.marka{font-family:Bricolage;font-weight:800;font-size:40px;letter-spacing:-.02em}
+.marka{font-family:PublicSans;font-weight:800;font-size:40px;letter-spacing:-.02em}
 .marka span{color:#1D4ED8}.tamno .marka span{color:#fff;opacity:.7}
 main{flex:1;display:flex;flex-direction:column;justify-content:center}
-h1{font-family:Bricolage;font-weight:800;font-size:108px;line-height:1.03;letter-spacing:-.03em}
-h2{font-family:Bricolage;font-weight:800;font-size:76px;line-height:1.06;letter-spacing:-.025em;margin-bottom:44px}
+h1{font-family:PublicSans;font-weight:800;font-size:108px;line-height:1.03;letter-spacing:-.03em}
+h2{font-family:PublicSans;font-weight:800;font-size:76px;line-height:1.06;letter-spacing:-.025em;margin-bottom:44px}
 p{font-size:48px;line-height:1.4;color:#565F76}.tamno p{color:#E3EAFB}
 ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;gap:30px;font-size:44px;
- padding:24px 0;border-bottom:2px solid #DBE0EA}li b{font-family:PlexMono;font-weight:500;color:#1D4ED8;font-size:40px;white-space:nowrap}
+ padding:24px 0;border-bottom:2px solid #DBE0EA}li b{font-family:PublicSans;font-variant-numeric:tabular-nums;font-weight:500;color:#1D4ED8;font-size:40px;white-space:nowrap}
 li span{font-weight:600}
-.opc{font-family:Bricolage;font-weight:800;font-size:76px;line-height:1.5}
-.velik{font-family:Bricolage;font-weight:800;font-size:200px;line-height:1;letter-spacing:-.04em}
-.url{font-family:Bricolage;font-weight:800;font-size:76px;margin-top:30px;border-bottom:6px solid #fff;display:inline-block;padding-bottom:6px}
+.opc{font-family:PublicSans;font-weight:800;font-size:76px;line-height:1.5}
+.velik{font-family:PublicSans;font-weight:800;font-size:200px;line-height:1;letter-spacing:-.04em}
+.url{font-family:PublicSans;font-weight:800;font-size:76px;margin-top:30px;border-bottom:6px solid #fff;display:inline-block;padding-bottom:6px}
 </style>"""
 
 

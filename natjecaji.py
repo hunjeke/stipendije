@@ -290,9 +290,9 @@ CSS = """
 .put a{color:var(--tinta-2);text-decoration:none;border-bottom:1px solid var(--linija)}
 .put a:hover{color:var(--plava)}
 .nat h1{font-size:clamp(1.5rem,4.4vw,2.1rem);margin-bottom:.4rem;line-height:1.18}
-.nat .odakle{font-family:"PlexMono",monospace;font-size:.72rem;letter-spacing:.08em;
+.nat .odakle{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;letter-spacing:.08em;
   text-transform:uppercase;color:var(--tinta-2);margin-bottom:1.3rem}
-.stanje-n{display:inline-block;font-family:"PlexMono",monospace;font-size:.68rem;
+.stanje-n{display:inline-block;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;
   letter-spacing:.09em;text-transform:uppercase;padding:.25rem .6rem;margin-bottom:1.1rem}
 .stanje-n.otv{background:#DCFCE7;color:var(--otvoreno)}
 .stanje-n.zat{background:var(--papir);color:var(--tinta-2);border:1px solid var(--linija)}
@@ -302,7 +302,7 @@ CSS = """
   font-size:.95rem}
 .kutija dt{color:var(--tinta-2)}
 .kutija dd{margin:0}
-.kutija dd.iznos{font-family:"PlexMono",monospace;font-weight:500}
+.kutija dd.iznos{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-weight:500}
 .kutija .za{color:var(--tinta-2);font-weight:400}
 .kutija .za::after{content:" —"}
 .nat h2{font-size:1.1rem;margin:2rem 0 .5rem}

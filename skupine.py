@@ -63,14 +63,14 @@ CSS = CSS_KARTICE + """
   gap:.1rem;border:1px solid var(--linija);background:var(--linija);
   margin:1.4rem 0 .4rem}
 .brojke-sk div{background:var(--papir);padding:.85rem .9rem}
-.brojke-sk b{display:block;font-family:"PlexMono",monospace;font-size:1.26rem;
+.brojke-sk b{display:block;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:1.26rem;
   font-weight:500;color:var(--tinta);line-height:1.2}
 .brojke-sk span{display:block;font-size:.8rem;color:var(--tinta-2);
   margin-top:.2rem;line-height:1.35}
 .tablica-sk{width:100%;border-collapse:collapse;margin:.7rem 0 0;
   font-size:.92rem;max-width:34rem}
 .tablica-sk td{padding:.4rem .3rem;border-bottom:1px solid var(--linija)}
-.tablica-sk td:last-child{text-align:right;font-family:"PlexMono",monospace;
+.tablica-sk td:last-child{text-align:right;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;
   color:var(--tinta-2);white-space:nowrap}
 .traka{display:inline-block;height:.5rem;background:var(--plava);
   opacity:.5;vertical-align:middle;margin-right:.45rem;min-width:2px}
@@ -79,7 +79,7 @@ CSS = CSS_KARTICE + """
   padding:.3rem .65rem;font-size:.86rem;color:var(--tinta);
   text-decoration:none}
 .gdje-sk a:hover{border-color:var(--plava);color:var(--plava)}
-.gdje-sk a b{font-family:"PlexMono",monospace;font-weight:500;
+.gdje-sk a b{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-weight:500;
   color:var(--tinta-2);margin-left:.3rem}
 """
 

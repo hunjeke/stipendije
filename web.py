@@ -82,7 +82,7 @@ CSS_INDEX = CSS_KARTICE + """
 /* prazno stanje */
 .prazno{margin-top:1.8rem;border:1.5px solid var(--tinta);background:var(--karta);
   padding:1.3rem 1.15rem}
-.prazno .kad{font-family:"Bricolage",sans-serif;font-weight:700;
+.prazno .kad{font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.35rem;letter-spacing:-.02em;margin:0 0 .35rem}
 .prazno p{margin:.35rem 0;font-size:.92rem;color:var(--tinta-2)}
 
@@ -91,7 +91,7 @@ CSS_INDEX = CSS_KARTICE + """
   padding:.85rem 0;border-top:1px solid var(--linija);
   border-bottom:1px solid var(--linija)}
 .brojke span{display:flex;align-items:baseline;gap:.4rem}
-.brojke b{font-family:"PlexMono",monospace;font-size:1.22rem;font-weight:500;
+.brojke b{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:1.22rem;font-weight:500;
   color:var(--tinta);line-height:1.1}
 .brojke i{font-style:normal;font-size:.8rem;color:var(--tinta-2)}
 .brojke .hitno{color:var(--hitno)}
@@ -103,18 +103,18 @@ CSS_INDEX = CSS_KARTICE + """
 .red-f #zupanija{flex:1;min-width:13rem;margin:0}
 /* tipke "za koga": pola otvorenih je samo za ucenike, pola samo za studente */
 .za-koga{display:flex;flex-shrink:0}
-.cip{font-family:"Plex",sans-serif;font-size:.9rem;font-weight:500;
+.cip{font-family:"PublicSans",sans-serif;font-size:.9rem;font-weight:500;
   padding:.72rem .85rem;border:1.5px solid var(--tinta);border-left-width:0;
   background:var(--papir);color:var(--tinta-2);cursor:pointer}
 .cip:first-child{border-left-width:1.5px}
 .cip:hover{background:#fff;color:var(--tinta)}
 .cip.odabran{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-.oznaka-f{display:block;font-family:"Bricolage",sans-serif;
+.oznaka-f{display:block;font-family:"PublicSans",sans-serif;
   font-weight:700;font-size:1.06rem;letter-spacing:-.012em;
   color:var(--tinta);margin-bottom:.65rem}
 #zupanija{width:100%;max-width:460px;background:var(--papir);
   border:1.5px solid var(--tinta);border-radius:0;padding:.78rem 2.6rem .78rem .9rem;
-  font-family:"Plex",sans-serif;font-size:1rem;font-weight:500;
+  font-family:"PublicSans",sans-serif;font-size:1rem;font-weight:500;
   color:var(--tinta);cursor:pointer;appearance:none;-webkit-appearance:none;
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='8'%3E%3Cpath d='M1 1l5.5 5.5L12 1' stroke='%231D4ED8' stroke-width='2' fill='none'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 1rem center}
@@ -130,7 +130,7 @@ CSS_INDEX = CSS_KARTICE + """
 .rd:hover{background:var(--karta)}
 .rd-naziv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
   white-space:nowrap}
-.rd-pod{font-family:"PlexMono",monospace;font-size:.68rem;letter-spacing:.06em;
+.rd-pod{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;letter-spacing:.06em;
   text-transform:uppercase;color:var(--tinta-2);white-space:nowrap;flex-shrink:0}
 .rd-str{color:var(--tinta-2);font-size:.85rem;flex-shrink:0}
 .rd:hover .rd-str{color:var(--otvoreno)}
@@ -158,10 +158,10 @@ CSS_INDEX = CSS_KARTICE + """
   list-style:none;border-bottom:1.5px solid var(--tinta);padding-bottom:.5rem;
   margin:2.4rem 0 1.1rem}
 .zat-sklop>summary::-webkit-details-marker{display:none}
-.zat-sklop>summary::after{content:"Prikaži";margin-left:auto;font-family:"Plex",sans-serif;
+.zat-sklop>summary::after{content:"Prikaži";margin-left:auto;font-family:"PublicSans",sans-serif;
   font-size:.86rem;color:var(--plava);white-space:nowrap}
 .zat-sklop[open]>summary::after{content:"Sakrij"}
-.zat-naslov{font-family:"Bricolage",sans-serif;font-weight:700;font-size:1.35rem;
+.zat-naslov{font-family:"PublicSans",sans-serif;font-weight:700;font-size:1.35rem;
   letter-spacing:-.02em;color:var(--tinta)}
 .zat-sklop>summary:hover .zat-naslov{color:var(--plava)}
 .grupa{display:flex;flex-direction:column}
@@ -174,7 +174,7 @@ CSS_INDEX = CSS_KARTICE + """
 .grupa .k.drzavna{order:2}
 .grupa .nema-rez{order:3}
 .medja{order:1;display:none;margin:.5rem 0 .9rem;
-  font-family:"PlexMono",monospace;font-size:.7rem;letter-spacing:.09em;
+  font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:.09em;
   text-transform:uppercase;color:var(--tinta-2);
   border-top:1px solid var(--linija);padding-top:.85rem}
 .medja.vidljiva{display:block}
@@ -182,7 +182,7 @@ CSS_INDEX = CSS_KARTICE + """
 .k.drzavna.sklopljena{display:none}
 .prekidac{order:2;display:none;background:var(--karta);
   border:1px dashed var(--linija);width:100%;padding:.75rem 1rem;
-  font-family:"Plex",sans-serif;font-size:.88rem;color:var(--tinta-2);
+  font-family:"PublicSans",sans-serif;font-size:.88rem;color:var(--tinta-2);
   cursor:pointer;text-align:left;margin-bottom:.9rem}
 .prekidac:hover{border-color:var(--plava);color:var(--tinta)}
 .prekidac.vidljiv{display:block}
@@ -1555,7 +1555,7 @@ def poziv_kanal():
 .kanal{{margin:1.6rem 0 .4rem;border:1.5px solid var(--tinta);background:var(--karta);
   padding:1.1rem 1.15rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}}
 .kanal-txt{{flex:1;min-width:15rem}}
-.kanal-txt b{{display:block;font-family:"Bricolage",sans-serif;font-weight:700;
+.kanal-txt b{{display:block;font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.08rem;letter-spacing:-.012em;color:var(--tinta);margin-bottom:.2rem}}
 .kanal-txt span{{font-size:.88rem;color:var(--tinta-2)}}
 .kanal-gumb{{display:inline-block;background:var(--plava);color:#fff;

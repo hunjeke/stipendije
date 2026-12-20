@@ -184,7 +184,7 @@ CSS_ZUP = CSS_KARTICE + """
 .sazetak{font-size:1rem;color:var(--tinta-2);max-width:52ch;margin:0 0 1.6rem}
 .brojke{display:flex;gap:1.6rem;flex-wrap:wrap;padding:.9rem 0 0;
   border-top:1px solid var(--linija);margin-bottom:2rem}
-.brojka b{display:block;font-family:"PlexMono",monospace;
+.brojka b{display:block;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;
   font-size:1.5rem;line-height:1.1}
 .brojka span{font-size:.78rem;color:var(--tinta-2)}
 .druge{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--linija)}

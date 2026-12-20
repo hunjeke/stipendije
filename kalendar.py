@@ -24,7 +24,7 @@ CSS_DOD = """
 .kal-mj{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));
   gap:.6rem;margin:1rem 0 1.6rem;max-width:44rem}
 .kal-mj div{border:1px solid var(--linija);background:var(--karta);padding:.7rem .8rem}
-.kal-mj b{display:block;font-family:"Bricolage",sans-serif;font-size:1.35rem}
+.kal-mj b{display:block;font-family:"PublicSans",sans-serif;font-size:1.35rem}
 .kal-mj span{font-size:.82rem;color:var(--tinta-2)}
 .kal-t{width:100%;border-collapse:collapse;margin:.4rem 0 1.4rem;font-size:.92rem}
 .kal-t th{text-align:left;font-weight:600;font-size:.78rem;color:var(--tinta-2);
