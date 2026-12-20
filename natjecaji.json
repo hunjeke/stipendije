@@ -1044,6 +1044,28 @@
     "zasto_rucno": "Dodano ručno 15.11.2026. na Erikov upozor; pročitano na murter.hr (stranica natječaja i PDF). Izvor murter.hr još nije u sources.json.",
     "zupanija": "Šibensko-kninska županija"
   },
+  "mvep.gov.hr/print.aspx|2027-01-13": {
+    "iznos": "puna školarina, smještaj i prehrana",
+    "iznos_je_fond": false,
+    "iznosi": [],
+    "izvor_naziv": "Ministarstvo vanjskih i europskih poslova — stipendije za College of Europe",
+    "napomena": "Stipendija pokriva punu školarinu, smještaj i prehranu na sva tri kampusa; u Natolinu i Tirani i studijska putovanja, u Bruggeu djelomično. Broj stipendija nije objavljen. Prijave otvorene od 14. listopada 2026.",
+    "naslov": "Stipendije MVEP-a za poslijediplomski studij na College of Europe 2027./2028.",
+    "podrucje": "Cijela Hrvatska",
+    "potvrda": "https://mvep.gov.hr/print.aspx?id=271169&url=print",
+    "poveznica": "https://www.coleurope.eu/",
+    "prvi_put": "2026-12-20",
+    "rok_iso": "2027-01-13",
+    "rok_tekst": "13. siječnja 2027.",
+    "rucni": true,
+    "slug": "stipendije-mvep-a-poslijediplomski-studij-college-of-2027",
+    "upute_za_prijavu": "Prijavi se na studij na College of Europe (coleurope.eu, Admission) do 13. siječnja 2027. u 23:59 | Stipendiste Ministarstvo bira nakon što College završi svoj izbor kandidata | Pitanja o studiju: info.admissions@coleurope.eu (u predmetu navedi državljanstvo) | Pitanja o stipendiji: diplomatska-akademija@mvep.hr",
+    "url": "https://mvep.gov.hr/print.aspx?id=271169&url=print",
+    "uvjeti": "Hrvatski državljani koji se prijavljuju na jednogodišnji poslijediplomski (master) studij na College of Europe u akademskoj godini 2027./2028., na kampusu u Bruggeu (Belgija), Natolinu (Varšava) ili Tirani. Uvjeti upisa (završen studij, jezik) su uvjeti College of Europe.",
+    "zadnji_put": "2026-12-20",
+    "zasto_rucno": "Dodano ručno 20.12.2026. (Erik vidio oglas na Instagramu); podaci sa stranice MVEP-a i coleurope.eu.",
+    "zupanija": ""
+  },
   "mzom.gov.hr/istaknute-teme/natjecaji-196/8068|2026-10-31": {
     "iznos": "360,00 eura mjesečno za studente koji upisuju višu godinu; 292,00 eura mjesečno uz zaostajanje ili ponavljanje godine — deset rata, listopad 2026. do srpanj 2027.",
     "iznos_je_fond": false,
