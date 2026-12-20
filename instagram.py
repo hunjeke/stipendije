@@ -274,13 +274,15 @@ def slajdovi_kviz():
     html = [
         (_s('<h2>Kviz</h2><h1 style="font-size:92px">Koji grad trenutno daje najveću '
             'stipendiju?</h1><div style="margin-top:60px">' + opc + "</div>", True), 6),
-        (_s('<h1>Glasaj u anketi u našem storyju</h1><div class=opc style="font-size:150px;'
+        # Bez storyja (Erik 12/2026): anketu u storyju API ne moze dodati, a
+        # rucni story se propustao. Glasa se samo u komentarima.
+        (_s('<h1>Napiši odgovor u komentar</h1><div class=opc style="font-size:150px;'
             'color:#1D4ED8;margin:30px 0">A, B ili C?</div>'
             '<p>Točan odgovor objavljujemo sutra u komentarima.</p>'), 6),
     ]
     opis = ("🧠 Kviz: koji grad trenutno daje najveću stipendiju?\n\n"
             + "\n".join(f"{slova[i]}) {n['podrucje']}" for i, n in enumerate(ponudeno))
-            + "\n\nGlasaj u anketi u našem storyju ili napiši A, B ili C u komentar. "
+            + "\n\nNapiši A, B ili C u komentar. "
             "Točan odgovor objavljujemo sutra 👇\n\nSvi natječaji i rokovi su preko linka u opisu profila.\n\n"
             "#stipendije #stipendija #studenti #srednjaskola #studij #kviz")
     dodatno = {"potpis": [prvi["podrucje"], prvi["eur"]],
@@ -418,8 +420,6 @@ def priprema(vrsta=None):
             slike.append(slika)
         b.close()
     _video(slike, [t for _h, t in html], os.path.join(mapa, "reel.mp4"))
-    if vrsta == "kviz":
-        _story_ankete(mapa, dodatno)
     json.dump(dict(dodatno, vrsta=vrsta, opis=opis),
               open(os.path.join(mapa, "objava.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
