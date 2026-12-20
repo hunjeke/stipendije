@@ -25,18 +25,16 @@
 <link rel="preload" href="f/bricolage-800.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
-@font-face{font-family:"Bricolage";src:url("f/bricolage-700.woff2") format("woff2");
-  font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Bricolage";src:url("f/bricolage-800.woff2") format("woff2");
-  font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:"Plex";src:url("f/plex-400.woff2") format("woff2");
+@font-face{font-family:"PublicSans";src:url("f/publicsans-400.woff2") format("woff2");
   font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Plex";src:url("f/plex-500.woff2") format("woff2");
+@font-face{font-family:"PublicSans";src:url("f/publicsans-500.woff2") format("woff2");
   font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Plex";src:url("f/plex-600.woff2") format("woff2");
+@font-face{font-family:"PublicSans";src:url("f/publicsans-600.woff2") format("woff2");
   font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"PlexMono";src:url("f/plexmono-500.woff2") format("woff2");
-  font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:"PublicSans";src:url("f/publicsans-700.woff2") format("woff2");
+  font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"PublicSans";src:url("f/publicsans-800.woff2") format("woff2");
+  font-weight:800;font-style:normal;font-display:swap}
 
 .kol{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--tinta);
   color:#F2F4F8;padding:1rem 1.15rem;display:none}
@@ -46,7 +44,7 @@
 .kol p{margin:0;font-size:.86rem;line-height:1.5;max-width:52ch;color:#D6D9D2}
 .kol a{color:#F2F4F8;text-decoration:underline}
 .kol-gumbi{display:flex;gap:.6rem;flex-shrink:0}
-.kol button{font-family:"Plex",sans-serif;font-size:.87rem;
+.kol button{font-family:"PublicSans",sans-serif;font-size:.87rem;
   padding:.55rem 1rem;border:1.5px solid #F2F4F8;background:none;
   color:#F2F4F8;cursor:pointer}
 .kol button.da{background:#F2F4F8;color:var(--tinta);font-weight:600}
@@ -74,7 +72,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papir);color:var(--tinta);
-  font-family:"Plex",system-ui,sans-serif;font-size:16px;line-height:1.6;
+  font-family:"PublicSans",system-ui,sans-serif;font-size:16px;line-height:1.6;
   -webkit-font-smoothing:antialiased}
 .w{max-width:780px;margin:0 auto;padding:0 1.15rem}
 
@@ -86,7 +84,7 @@ body{margin:0;background:var(--papir);color:var(--tinta);
 .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;
   color:var(--tinta)}
 .znak{width:40px;height:40px;flex-shrink:0;display:block}
-.ime{font-family:"Bricolage",sans-serif;font-weight:800;
+.ime{font-family:"PublicSans",sans-serif;font-weight:800;
   font-size:1.32rem;letter-spacing:-.022em}
 .ime span{color:var(--plava)}
 footer .teme-p{margin:0 0 1rem;padding-bottom:.9rem;font-size:.9rem;
@@ -117,21 +115,21 @@ footer .teme-p a:hover{color:var(--plava);border-bottom-color:var(--plava)}
 }
 
 /* --- tipografija --- */
-h1{font-family:"Bricolage",sans-serif;font-weight:800;
+h1{font-family:"PublicSans",sans-serif;font-weight:800;
   font-size:clamp(1.9rem,5.5vw,2.7rem);line-height:1.08;letter-spacing:-.028em;
   margin:0 0 .5rem}
-h2{font-family:"Bricolage",sans-serif;font-weight:700;
+h2{font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.18rem;letter-spacing:-.015em;margin:0}
-h3{font-family:"Bricolage",sans-serif;font-weight:700;
+h3{font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.04rem;letter-spacing:-.012em;margin:0 0 .15rem;line-height:1.28}
-.meta{font-family:"PlexMono",monospace;font-size:.7rem;
+.meta{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;
   letter-spacing:.09em;text-transform:uppercase;color:var(--tinta-2)}
 
 /* --- sekcije --- */
 .sek{padding:2.6rem 0 0}
 .sek-vrh{display:flex;align-items:baseline;gap:.7rem;
   padding-bottom:.7rem;border-bottom:1.5px solid var(--tinta);margin-bottom:1.1rem}
-.sek-vrh .broj{font-family:"PlexMono",monospace;font-size:.95rem;
+.sek-vrh .broj{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.95rem;
   font-weight:500;color:var(--tinta);margin-left:auto}
 .uvod{color:var(--tinta-2);font-size:.92rem;margin:-.5rem 0 1.2rem}
 
@@ -143,7 +141,7 @@ footer .upoz-p{border-left:3px solid var(--plava);padding-left:.9rem;
   margin:0 0 1rem;color:var(--tinta-2)}
 footer .upoz-p strong{color:var(--tinta)}
 footer a{color:var(--plava)}
-footer .sitno{font-family:"PlexMono",monospace;font-size:.7rem;
+footer .sitno{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;
   letter-spacing:.05em;margin-top:1.4rem;color:#8A909E}
 
 /* --- upozorenje --- */
@@ -180,7 +178,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
   padding:1.15rem 1.2rem;display:flex;gap:1rem;align-items:center;
   flex-wrap:wrap;margin-bottom:2rem}
 .stanje .txt{flex:1;min-width:16rem}
-.stanje b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;
+.stanje b{display:block;font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.1rem;letter-spacing:-.012em;margin-bottom:.2rem}
 .stanje span{font-size:.9rem;color:var(--tinta-2)}
 .stanje a{display:inline-block;background:var(--plava);color:#fff;
@@ -194,7 +192,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
    cekanje. Gradske i zupanijske stipendije traju i dalje. */
 .sada{border:1px solid var(--linija);background:var(--karta);
   padding:1.1rem 1.15rem;margin:1rem 0 0}
-.sada b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;
+.sada b{display:block;font-family:"PublicSans",sans-serif;font-weight:700;
   font-size:1.02rem;margin-bottom:.3rem}
 .sada p{margin:0 0 .8rem;font-size:.9rem;color:var(--tinta-2)}
 .popis-z{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -202,7 +200,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
   font-size:.85rem;text-decoration:none;color:var(--tinta);
   border:1px solid var(--linija);padding:.34rem .6rem;background:var(--papir)}
 .popis-z a:hover{border-color:var(--plava);color:var(--plava)}
-.popis-z span{font-family:"PlexMono",monospace;font-size:.76rem;
+.popis-z span{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.76rem;
   color:var(--tinta-2)}
 @media(max-width:600px){.popis-z a{font-size:.82rem;padding:.32rem .5rem}}
 
@@ -210,14 +208,14 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 .cifre{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
   background:var(--linija);border:1px solid var(--linija);margin:0 0 .6rem}
 .cifre div{background:var(--papir);padding:.95rem .9rem}
-.cifre b{display:block;font-family:"PlexMono",monospace;font-size:1.32rem;
+.cifre b{display:block;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:1.32rem;
   font-weight:500;line-height:1.15;color:var(--tinta)}
 .cifre span{font-size:.76rem;color:var(--tinta-2)}
 
 /* tko ima pravo */
 .tko{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
 .tko div{border:1px solid var(--linija);background:var(--karta);padding:1rem}
-.tko .ozn{font-family:"PlexMono",monospace;font-size:.68rem;letter-spacing:.09em;
+.tko .ozn{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;letter-spacing:.09em;
   text-transform:uppercase;color:var(--plava);margin-bottom:.35rem}
 .tko b{display:block;font-size:.98rem;margin-bottom:.3rem}
 .tko p{margin:0;font-size:.88rem;color:var(--tinta-2);line-height:1.55}
@@ -230,7 +228,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 .koraci li:last-child{padding-bottom:0}
 .kbroj{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;
   background:var(--plava);color:#fff;display:flex;align-items:center;
-  justify-content:center;font-family:"PlexMono",monospace;font-size:1rem;
+  justify-content:center;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:1rem;
   font-weight:500;z-index:1}
 .koraci h3{font-size:1.02rem;margin:.35rem 0 .3rem}
 .koraci p{margin:0;font-size:.93rem;color:var(--tinta-2);line-height:1.6;
@@ -259,10 +257,10 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
   border:1px solid var(--linija);background:var(--karta)}
 .bod th,.bod td{text-align:left;padding:.6rem .8rem;font-size:.92rem;
   border-bottom:1px solid var(--linija)}
-.bod th{font-family:"PlexMono",monospace;font-size:.68rem;letter-spacing:.09em;
+.bod th{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;letter-spacing:.09em;
   text-transform:uppercase;color:var(--tinta-2);background:var(--papir)}
 .bod tr:last-child td{border-bottom:0}
-.bod td.b{font-family:"PlexMono",monospace;font-weight:500;white-space:nowrap;
+.bod td.b{font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap;
   width:7.5rem}
 .ne-moze{list-style:none;margin:1rem 0 0;padding:0}
 .ne-moze li{position:relative;padding:.4rem 0 .4rem 1.4rem;font-size:.93rem;
@@ -271,7 +269,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
   color:var(--hitno);font-weight:700}
 .papir{border:1px solid var(--linija);background:var(--karta);padding:.95rem 1rem}
 .papir h3{font-size:.98rem;margin:0 0 .35rem;line-height:1.35}
-.papir .gdje{margin:0 0 .45rem;font-family:"PlexMono",monospace;font-size:.72rem;
+.papir .gdje{margin:0 0 .45rem;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;
   letter-spacing:.03em;color:var(--plava);line-height:1.5}
 .papir p{margin:0;font-size:.88rem;color:var(--tinta-2);line-height:1.6}
 
@@ -279,7 +277,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
 .crta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
   background:var(--linija);border:1px solid var(--linija)}
 .crta div{background:var(--papir);padding:.9rem}
-.crta b{display:block;font-family:"PlexMono",monospace;font-size:.95rem;
+.crta b{display:block;font-family:"PublicSans",sans-serif;font-variant-numeric:tabular-nums;font-size:.95rem;
   color:var(--tinta)}
 .crta span{font-size:.8rem;color:var(--tinta-2)}
 
@@ -315,7 +313,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--plava);outline-
     <svg class="znak" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <rect x="0" y="0" width="100" height="100" rx="22" fill="#1D4ED8"/>
       <text x="50" y="53" text-anchor="middle" dominant-baseline="central"
-            font-family="'Plex',sans-serif" font-weight="700"
+            font-family="'PublicSans',sans-serif" font-weight="700"
             font-size="62" fill="#FFFFFF">S</text>
     </svg>
     <span class="ime">Stipendije<span>.hr</span></span>
