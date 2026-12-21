@@ -407,6 +407,36 @@
     "zasto_rucno": "Grad je 5.11.2026. mailom javio da su natječaji raspisani; izvor je naslovnica, pa scraper rok nije pročitao.",
     "zupanija": "Bjelovarsko-bilogorska županija"
   },
+  "hrvatiizvanrh.gov.hr/vijesti/javni-natjecaj-za-dodjelu-stipendija-studentima-pripadnicima-hrvatskog-naroda-izvan-republike-hrvatske-za-akademsku-godinu-2026-2027-6592/6592|2027-01-20": {
+    "iznos": "u mjesečnom iznosu od 175,00 EUR",
+    "iznos_je_fond": false,
+    "iznosi": [
+      {
+        "do": false,
+        "eur": 175.0,
+        "mjeseci": 10,
+        "razdoblje": "mjesecno",
+        "za": null
+      }
+    ],
+    "izvor_naziv": "Središnji državni ured za Hrvate izvan RH — stipendije",
+    "napomena": "Potpisani izvornik Izjave mora se dostaviti i papirnato (preporučenom poštom ili osobno); prijave s nepotpunom dokumentacijom ili one koje nisu podnesene u roku i na propisan način neće se razmatrati. Tekst navodi da je stipendija jednokratna, a istovremeno za razdoblje od 10 mjeseci, pa je trajanje isplate nejasno formulirano.",
+    "naslov": "Stipendije za studente izvan RH",
+    "podrucje": "Cijela Hrvatska",
+    "potvrda": "",
+    "poveznica": "https://hrvatiizvanrh.gov.hr/vijesti/javni-natjecaj-za-dodjelu-stipendija-studentima-pripadnicima-hrvatskog-naroda-izvan-republike-hrvatske-za-akademsku-godinu-2026-2027-6592/6592",
+    "prvi_put": "2026-12-21",
+    "rok_iso": "2027-01-20",
+    "rok_tekst": "od 21. prosinca 2026. do 20. siječnja 2027. godine",
+    "rucni": false,
+    "slug": "stipendije-studente-izvan-rh-2027",
+    "upute_za_prijavu": "Popuniti e-prijavni obrazac na https://eprijave-hrvatiizvanrh.gov.hr/ | Preuzeti Izjavu prijavitelja o točnosti podataka, ispisati je, vlastoručno potpisati i učitati u sustav | Učitati ostalu traženu dokumentaciju (dokaz o hrvatskoj narodnosti, rodni list, potvrdu visokog učilišta, svjedodžbu ili prijepis ocjena, dokaz o prebivalištu, identifikacijsku ispravu) | Izvornik potpisane izjave poslati preporučeno poštom ili predati na adresu Ulica Pavla Šubića 29, 10000 Zagreb, s naznakom natječaja",
+    "url": "https://hrvatiizvanrh.gov.hr/",
+    "uvjeti": "Pravo se ostvaruje za studente pripadnike hrvatskog naroda izvan Republike Hrvatske koji su upisani u statusu redovitog studenta na visokim učilištima u RH i javnim visokim učilištima u BiH, Crnoj Gori, Kosovu, Sjevernoj Makedoniji i Srbiji. Ne mogu se natjecati studenti s upisanim mirovanjem, ponavljanjem godine, apsolventi i studenti koji nisu u roku završili studij.",
+    "zadnji_put": "2026-12-21",
+    "zasto_rucno": "",
+    "zupanija": ""
+  },
   "ivanec.hr/dokumenti/43-proracun/297-stipendija|2026-11-25": {
     "iznos": "",
     "iznos_je_fond": false,
@@ -1660,7 +1690,7 @@
       }
     ],
     "izvor_naziv": "Općina Plitvička Jezera — natječaji",
-    "napomena": "Ukupno se dodjeljuje 10 stipendija u tri kategorije: 3 za darovite studente, 4 za deficitarna zanimanja (prema Odluci o deficitarnim zanimanjima) i 3 za studente slabijeg socijalnog stanja. Stipendija se isplaćuje 10 mjeseci, ne računajući srpanj i kolovoz. Prijave su isključivo elektroničke; tehnička podrška je samo za probleme pri registraciji i prijavi.",
+    "napomena": "Ukupno se dodjeljuje 10 stipendija (3 darovitim, 4 za deficitarna zanimanja, 3 za slabijeg socijalnog stanja). Stipendija se isplaćuje 10 mjeseci, bez srpnja i kolovoza. Tekst natječaja u naslovu i dijelu teksta spominje studente srednjih škola, a u ostatku studente, pa je nejasno tko je ciljana skupina. Iznos je isti za sve kategorije.",
     "naslov": "Stipendije studentima Općine Plitvička Jezera",
     "podrucje": "Plitvička Jezera",
     "potvrda": "",
@@ -1671,9 +1701,9 @@
     "rok_tekst": "od 16.12.2026. do 30.12.2026. godine",
     "rucni": false,
     "slug": "plitvicka-jezera-stipendije-studentima-opcine-2026",
-    "upute_za_prijavu": "Registrirajte se u sustavu SOM Natječaji (https://som-natjecaj.eu/, šifra SWK-1FG-SD7) | Ispunite e-prijavu isključivo elektroničkim putem | Priložite neovjerene dokumente (uvjerenje o prebivalištu, domovnicu ili presliku osobne, potvrde o upisu i prosjeku, izjave o kućanstvu) | Podnesite prijavu do 30.12.2026.",
+    "upute_za_prijavu": "Registrirati se i prijaviti isključivo putem elektroničkog sustava SOM natječaji (https://som-natjecaj.eu/) | Priložiti uvjerenje o prebivalištu (ne starije od 30 dana), domovnicu ili presliku osobne iskaznice i izjavu o članovima zajedničkog kućanstva | Priložiti potvrdu obrazovne ustanove o upisu i o prosjeku ocjena | Podnijeti prijavu u roku od 16.12.2026. do 30.12.2026. | Pitanja: marija.vlasic@plitvicka-jezera.hr ili 053 776 018",
     "url": "https://plitvicka-jezera.hr",
-    "uvjeti": "Studenti s prebivalištem u općini Plitvička Jezera, hrvatski državljani, redovni studenti na javnim državnim obrazovnim ustanovama u RH, stariji od 26 godina ne mogu se prijaviti. Za stipendiju slabijeg socijalnog stanja prosjek primanja po članu domaćinstva ne smije prelaziti 400,00 eura mjesečno.",
+    "uvjeti": "Studenti s prebivalištem u općini Plitvička Jezera, državljani RH, redoviti studenti na javnim državnim obrazovnim ustanovama u RH, mlađi od 26 godina. Za stipendiju po osnovi slabijeg socijalnog stanja prosjek primanja po članu domaćinstva ne smije prelaziti 400,00 eura mjesečno.",
     "zadnji_put": "2026-12-21",
     "zasto_rucno": "",
     "zupanija": "Ličko-senjska županija"
@@ -4103,8 +4133,8 @@
     "potvrda": "",
     "poveznica": "https://www.sibenik.hr/obavijesti/natjecaj-za-dodjelu-studentskih-stipendija-grada-sibenika-za-akademsku-godinu-2026-2027/815.html",
     "prvi_put": "2026-10-30",
-    "rezultati_tekst": "Prva privremena lista kandidata za dodjelu studentskih stipendija za 2026./2027. godinu",
-    "rezultati_url": "https://www.sibenik.hr/obavijesti/prva-privremena-lista-kandidata-za-dodjelu-studentskih-stipendija-za-2026-2027-godinu/843.html",
+    "rezultati_tekst": "Druga privremena lista kandidata za dodjelu studentskih stipendija za 2026./2027. godinu",
+    "rezultati_url": "https://www.sibenik.hr/obavijesti/druga-privremena-lista-kandidata-za-dodjelu-studentskih-stipendija-za-2026-2027-godinu/844.html",
     "rok_iso": "2026-11-10",
     "rok_tekst": "10.11.2026.",
     "rucni": false,
@@ -4156,6 +4186,8 @@
     "potvrda": "",
     "poveznica": "https://www.sibensko-kninska-zupanija.hr/pozivi-i-natjecaji/detalj/natjecaj-za-dodjelu-stipendija-redovitim-ucenicima-i-studentima-sibensko-kninske-zupanije-u-sk-akad-godini-202627",
     "prvi_put": "2026-11-09",
+    "rezultati_tekst": "Konačne liste stipendija u šk./akad. godini 2026./27.",
+    "rezultati_url": "https://www.sibensko-kninska-zupanija.hr/pozivi-i-natjecaji/detalj/konacne-liste-stipendija-u-skakad-godini-202627",
     "rok_iso": "2026-11-24",
     "rok_tekst": "24.11.2026.",
     "rucni": false,
