@@ -437,6 +437,28 @@
     "zasto_rucno": "",
     "zupanija": ""
   },
+  "international.uni-graz.at/en/incoming-students-and-staff/incoming-students/best-of-south-east-scholarship|2027-01-21": {
+    "iznos": "do 12.000 € ukupno",
+    "iznos_je_fond": false,
+    "iznosi": [],
+    "izvor_naziv": "Best of South-East — stipendija Sveučilišta u Grazu i Erste grupe",
+    "napomena": "Boravak traje 12 mjeseci (rujan–kolovoz), kraći nije moguć. Program uključuje studij u Grazu i praksu.",
+    "naslov": "Best of South-East stipendija za godinu studija u Grazu 2027./2028.",
+    "podrucje": "Cijela Hrvatska",
+    "potvrda": "https://international.uni-graz.at/en/incoming-students-and-staff/incoming-students/best-of-south-east-scholarship",
+    "poveznica": "https://international.uni-graz.at/en/incoming-students-and-staff/incoming-students/best-of-south-east-scholarship",
+    "prvi_put": "2026-12-23",
+    "rok_iso": "2027-01-21",
+    "rok_tekst": "21. siječnja 2027. u 13:00",
+    "rucni": true,
+    "slug": "best-of-south-east-stipendija-godinu-studija-2027",
+    "upute_za_prijavu": "Do 19. siječnja 2027. pošalji mail na incoming.exchange@uni-graz.at i zatraži pristup prijavnom sustavu (provjeri i spam) | Ispuni online prijavu s dokumentima s popisa na stranici | Rok: 21. siječnja 2027. u 13:00, zakašnjele i nepotpune prijave se ne primaju",
+    "url": "https://international.uni-graz.at/en/incoming-students-and-staff/incoming-students/best-of-south-east-scholarship",
+    "uvjeti": "Hrvatski državljani (i državljani BiH, Crne Gore, Sjeverne Makedonije, Srbije i Slovenije) do 27 godina, studenti ili nedavni diplomanti sveučilišta u tim zemljama, materinski jezik jedan od jezika regije. Za trainee program njemački B1 i najmanje 4. godina prijediplomskog, diplomski ili doktorski studij; za internship program njemački A2, bilo koja razina studija. Odličan engleski.",
+    "zadnji_put": "2026-12-23",
+    "zasto_rucno": "Dodano ručno 23.12.2026.: scraper je pročitao natječaj, ali nije razumio rok na engleskom (za-pregled.md).",
+    "zupanija": ""
+  },
   "ivanec.hr/dokumenti/43-proracun/297-stipendija|2026-11-25": {
     "iznos": "",
     "iznos_je_fond": false,
