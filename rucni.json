@@ -1343,5 +1343,23 @@
   "napomena": "Stipendija pokriva punu školarinu, smještaj i prehranu na sva tri kampusa; u Natolinu i Tirani i studijska putovanja, u Bruggeu djelomično. Broj stipendija nije objavljen. Prijave otvorene od 14. listopada 2026.",
   "zasto_rucno": "Dodano ručno 20.12.2026. (Erik vidio oglas na Instagramu); podaci sa stranice MVEP-a i coleurope.eu.",
   "potvrda": "https://mvep.gov.hr/print.aspx?id=271169&url=print"
+ },
+ {
+  "naziv": "Best of South-East — stipendija Sveučilišta u Grazu i Erste grupe",
+  "naslov_natjecaja": "Best of South-East stipendija za godinu studija u Grazu 2027./2028.",
+  "url": "https://international.uni-graz.at/en/incoming-students-and-staff/incoming-students/best-of-south-east-scholarship",
+  "poveznica_natjecaj": "https://international.uni-graz.at/en/incoming-students-and-staff/incoming-students/best-of-south-east-scholarship",
+  "podrucje": "Cijela Hrvatska",
+  "zupanija": "",
+  "kategorija": "Međunarodno",
+  "iznos": "do 12.000 € ukupno",
+  "iznosi": [],
+  "iznos_je_fond": false,
+  "rok_tekst": "21. siječnja 2027. u 13:00",
+  "uvjeti": "Hrvatski državljani (i državljani BiH, Crne Gore, Sjeverne Makedonije, Srbije i Slovenije) do 27 godina, studenti ili nedavni diplomanti sveučilišta u tim zemljama, materinski jezik jedan od jezika regije. Za trainee program njemački B1 i najmanje 4. godina prijediplomskog, diplomski ili doktorski studij; za internship program njemački A2, bilo koja razina studija. Odličan engleski.",
+  "upute_za_prijavu": "Do 19. siječnja 2027. pošalji mail na incoming.exchange@uni-graz.at i zatraži pristup prijavnom sustavu (provjeri i spam) | Ispuni online prijavu s dokumentima s popisa na stranici | Rok: 21. siječnja 2027. u 13:00, zakašnjele i nepotpune prijave se ne primaju",
+  "napomena": "Boravak traje 12 mjeseci (rujan–kolovoz), kraći nije moguć. Program uključuje studij u Grazu i praksu.",
+  "zasto_rucno": "Dodano ručno 23.12.2026.: scraper je pročitao natječaj, ali nije razumio rok na engleskom (za-pregled.md).",
+  "potvrda": "https://international.uni-graz.at/en/incoming-students-and-staff/incoming-students/best-of-south-east-scholarship"
  }
 ]
