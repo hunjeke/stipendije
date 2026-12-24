@@ -128,8 +128,8 @@
     "potvrda": "",
     "poveznica": "https://djakovo.hr/index.php/vijesti/item/41656-grad-dakovo-raspisao-natjecaje-za-188-ucenickih-i-studentskih-stipendija.html",
     "prvi_put": "2026-10-30",
-    "rezultati_tekst": "PRIVREMENA RANG-LISTA ZA DODJELU STIPENDIJA DAROVITIM STUDENTIMA VIŠIH GODINA STUDIJA U 2026./2027. AKADEMSKOJ GODINI",
-    "rezultati_url": "https://djakovo.hr/index.php/component/phocadownload/category/424-2026.html?download=3758:privremena-rang-lista-za-dodjelu-stipendija-darovitim-studentima-visih-godina-studija-u-2026-2027-akademskoj-godini",
+    "rezultati_tekst": "KONAČNA LISTA ZA DODJELU STIPENDIJA DAROVITIM STUDENTIMA VIŠIH GODINA STUDIJA U 2026./2027. AKADEMSKOJ GODINI",
+    "rezultati_url": "https://djakovo.hr/index.php/component/phocadownload/category/424-2026.html?download=3773:konacna-lista-za-dodjelu-stipendija-darovitim-studentima-visih-godina-studija-u-2026-2027-akademskoj-godini",
     "rok_iso": "2026-11-20",
     "rok_tekst": "do 10. studenoga (učeničke stipendije), a za studentske do 20. studenoga 2026. godine",
     "rucni": false,
@@ -322,6 +322,8 @@
     "potvrda": "",
     "poveznica": "https://grad-metkovic.hr/2026/10/27/natjecaj-za-dodjelu-stipendija-studentima-za-akademsku-godinu-2026-2027/",
     "prvi_put": "2026-10-30",
+    "rezultati_tekst": "",
+    "rezultati_url": "https://grad-metkovic.hr/2026/12/18/rang-lista-studenata-po-kategorijama-za-stipendiju-grada-metkovica-za-akademsku-godinu-2026-2027-godinu/",
     "rok_iso": "2026-11-11",
     "rok_tekst": "od 27. listopada 2026.godine do 11. studenog 2026.godine",
     "rucni": false,
@@ -408,7 +410,7 @@
     "zupanija": "Bjelovarsko-bilogorska županija"
   },
   "hrvatiizvanrh.gov.hr/vijesti/javni-natjecaj-za-dodjelu-stipendija-studentima-pripadnicima-hrvatskog-naroda-izvan-republike-hrvatske-za-akademsku-godinu-2026-2027-6592/6592|2027-01-20": {
-    "iznos": "u mjesečnom iznosu od 175,00 EUR",
+    "iznos": "175,00 EUR mjesečno, za razdoblje od 10 mjeseci",
     "iznos_je_fond": false,
     "iznosi": [
       {
@@ -420,8 +422,8 @@
       }
     ],
     "izvor_naziv": "Središnji državni ured za Hrvate izvan RH — stipendije",
-    "napomena": "Potpisani izvornik Izjave mora se dostaviti i papirnato (preporučenom poštom ili osobno); prijave s nepotpunom dokumentacijom ili one koje nisu podnesene u roku i na propisan način neće se razmatrati. Tekst navodi da je stipendija jednokratna, a istovremeno za razdoblje od 10 mjeseci, pa je trajanje isplate nejasno formulirano.",
-    "naslov": "Stipendije za studente izvan RH",
+    "napomena": "Prijava se podnosi elektronički i papirnato: izvornik vlastoručno potpisane izjave mora se poslati ili dostaviti. Prijave s nepotpunom dokumentacijom ili one koje nisu podnesene u roku i na propisani način neće se razmatrati. Dodjeljuje se 2000 stipendija, a bodovanje se temelji na općem uspjehu i socijalno-materijalnom statusu.",
+    "naslov": "Stipendije za studente pripadnike hrvatskog naroda",
     "podrucje": "Cijela Hrvatska",
     "potvrda": "",
     "poveznica": "https://hrvatiizvanrh.gov.hr/vijesti/javni-natjecaj-za-dodjelu-stipendija-studentima-pripadnicima-hrvatskog-naroda-izvan-republike-hrvatske-za-akademsku-godinu-2026-2027-6592/6592",
@@ -430,9 +432,9 @@
     "rok_tekst": "od 21. prosinca 2026. do 20. siječnja 2027. godine",
     "rucni": false,
     "slug": "stipendije-studente-izvan-rh-2027",
-    "upute_za_prijavu": "Popuniti e-prijavni obrazac na https://eprijave-hrvatiizvanrh.gov.hr/ | Preuzeti Izjavu prijavitelja o točnosti podataka, ispisati je, vlastoručno potpisati i učitati u sustav | Učitati ostalu traženu dokumentaciju (dokaz o hrvatskoj narodnosti, rodni list, potvrdu visokog učilišta, svjedodžbu ili prijepis ocjena, dokaz o prebivalištu, identifikacijsku ispravu) | Izvornik potpisane izjave poslati preporučeno poštom ili predati na adresu Ulica Pavla Šubića 29, 10000 Zagreb, s naznakom natječaja",
+    "upute_za_prijavu": "Preuzmite Izjavu prijavitelja o točnosti podataka iz sustava | Popunite e-prijavni obrazac i učitajte traženu dokumentaciju na https://eprijave-hrvatiizvanrh.gov.hr/ | Izjavu ispišite, vlastoručno potpišite i učitajte u sustav | Izvornik potpisane izjave pošaljite preporučeno poštom ili dostavite na adresu: Središnji državni ured za Hrvate izvan Republike Hrvatske, Ulica Pavla Šubića 29, 10000 Zagreb, s naznakom natječaja",
     "url": "https://hrvatiizvanrh.gov.hr/",
-    "uvjeti": "Pravo se ostvaruje za studente pripadnike hrvatskog naroda izvan Republike Hrvatske koji su upisani u statusu redovitog studenta na visokim učilištima u RH i javnim visokim učilištima u BiH, Crnoj Gori, Kosovu, Sjevernoj Makedoniji i Srbiji. Ne mogu se natjecati studenti s upisanim mirovanjem, ponavljanjem godine, apsolventi i studenti koji nisu u roku završili studij.",
+    "uvjeti": "Pravo sudjelovanja imaju redoviti studenti, pripadnici hrvatskog naroda izvan Republike Hrvatske, upisani na visoka učilišta u Republici Hrvatskoj ili na javna visoka učilišta u BiH, Crnoj Gori, Kosovu, Sjevernoj Makedoniji i Srbiji, ovisno o kategoriji (A–H). Studenti na mirovanju, s ponavljanjem godine ili na apsolventskoj godini se ne mogu natjecati.",
     "zadnji_put": "2026-12-24",
     "zasto_rucno": "",
     "zupanija": ""
@@ -1602,6 +1604,36 @@
     "zasto_rucno": "",
     "zupanija": "Primorsko-goranska županija"
   },
+  "orehovica.hr/stipendiranje-studenata-medicine-dom-zdravlja-cakovec-redovni-studenti-5-i-6-godine-studija-medicine|2027-01-04": {
+    "iznos": "230,00 € mjesečno",
+    "iznos_je_fond": false,
+    "iznosi": [
+      {
+        "do": false,
+        "eur": 230.0,
+        "mjeseci": 12,
+        "razdoblje": "mjesecno",
+        "za": null
+      }
+    ],
+    "izvor_naziv": "Općina Orehovica — natječaji",
+    "napomena": "Stipendist je dužan nakon studija zaposliti se u Domu zdravlja Čakovec na razdoblje razmjerno trajanju stipendije i predati bjanko zadužnicu. Rok nije usklađen: web objava navodi 04.01.2027., a PDF navodi rok od 15 dana od objave (natječaj od 17.12.2026.), što bi bilo oko 01.01.2027. Isplata je retroaktivna od 1. listopada 2026.",
+    "naslov": "Dodjela stipendija studentima medicine",
+    "podrucje": "Orehovica",
+    "potvrda": "",
+    "poveznica": "https://orehovica.hr/stipendiranje-studenata-medicine-dom-zdravlja-cakovec-redovni-studenti-5-i-6-godine-studija-medicine/",
+    "prvi_put": "2026-12-24",
+    "rok_iso": "2027-01-04",
+    "rok_tekst": "04.01.2027.",
+    "rucni": false,
+    "slug": "orehovica-dodjela-stipendija-studentima-medicine-2027",
+    "upute_za_prijavu": "Pripremite dokumente: molba s kratkim životopisom, domovnica, preslika osobne iskaznice, potvrda fakulteta o upisu u 2026./2027., potvrda o statusu redovnog studenta, prijepis ocjena, izjave (da ne prima drugu stipendiju i o broju članova domaćinstva) | Pošaljite molbu na adresu Dom zdravlja Čakovec, I. G. Kovačića 1e, s naznakom 'Natječaj za dodjelu stipendija' | Predajte prijavu do roka | Dodatne upute možete dobiti na telefon 099/169-6654 tijekom radnog vremena",
+    "url": "https://orehovica.hr/stipendiranje-studenata-medicine-dom-zdravlja-cakovec-redovni-studenti-5-i-6-godine-studija-medicine/",
+    "uvjeti": "Redovni studenti 5. i 6. godine studija medicine koji su državljani Republike Hrvatske.",
+    "zadnji_put": "2026-12-24",
+    "zasto_rucno": "",
+    "zupanija": "Međimurska županija"
+  },
   "otocac.hr/wp-content/uploads/2026/11/javni-natjecaj-za-dodjelu-stipendija-za-akademsku-godinu-2026-2027.pdf|2026-12-06": {
     "iznos": "400,00 eura mjesečno za studij predškolskog odgoja; 150,00 eura mjesečno za ostale deficitarne studije",
     "iznos_je_fond": false,
@@ -1712,7 +1744,7 @@
       }
     ],
     "izvor_naziv": "Općina Plitvička Jezera — natječaji",
-    "napomena": "Ukupno se dodjeljuje 10 stipendija (3 darovitim, 4 za deficitarna zanimanja, 3 za slabijeg socijalnog stanja). Stipendija se isplaćuje 10 mjeseci, bez srpnja i kolovoza. Tekst natječaja u naslovu i dijelu teksta spominje studente srednjih škola, a u ostatku studente, pa je nejasno tko je ciljana skupina. Iznos je isti za sve kategorije.",
+    "napomena": "Prijave se podnose isključivo elektroničkim putem. Tekst natječaja navodi 10 novih stipendija 'studentima srednjih škola', što je nedosljedno s naslovom koji se odnosi na studente. Iznos od 250,00 eura mjesečno odnosi se na svaku stipendiju; natječaj ima tri kategorije (darovite studente, deficitarna zanimanja i slabijeg socijalnog stanja) s ukupno 10 stipendija. Stipendija se dodjeljuje na 10 mjeseci, bez 7. i 8. mjeseca.",
     "naslov": "Stipendije studentima Općine Plitvička Jezera",
     "podrucje": "Plitvička Jezera",
     "potvrda": "",
@@ -1723,9 +1755,9 @@
     "rok_tekst": "od 16.12.2026. do 30.12.2026. godine",
     "rucni": false,
     "slug": "plitvicka-jezera-stipendije-studentima-opcine-2026",
-    "upute_za_prijavu": "Registrirati se i prijaviti isključivo putem elektroničkog sustava SOM natječaji (https://som-natjecaj.eu/) | Priložiti uvjerenje o prebivalištu (ne starije od 30 dana), domovnicu ili presliku osobne iskaznice i izjavu o članovima zajedničkog kućanstva | Priložiti potvrdu obrazovne ustanove o upisu i o prosjeku ocjena | Podnijeti prijavu u roku od 16.12.2026. do 30.12.2026. | Pitanja: marija.vlasic@plitvicka-jezera.hr ili 053 776 018",
+    "upute_za_prijavu": "Registrirajte se i prijavite isključivo elektroničkim putem u sustavu SOM natječaji (https://som-natjecaj.eu/) | Priložite uvjerenje o prebivalištu (ne starije od 30 dana) i domovnicu ili presliku osobne iskaznice | Priložite izjavu o članovima zajedničkog kućanstva i izjavu o nebavljenju djelatnošću | Priložite potvrdu obrazovne ustanove o upisu i o prosjeku ocjena | Prijavu podnesite do 30.12.2026.",
     "url": "https://plitvicka-jezera.hr",
-    "uvjeti": "Studenti s prebivalištem u općini Plitvička Jezera, državljani RH, redoviti studenti na javnim državnim obrazovnim ustanovama u RH, mlađi od 26 godina. Za stipendiju po osnovi slabijeg socijalnog stanja prosjek primanja po članu domaćinstva ne smije prelaziti 400,00 eura mjesečno.",
+    "uvjeti": "Studenti s prebivalištem u Općini Plitvička Jezera, hrvatski državljani, redovni studenti na javnim državnim obrazovnim ustanovama u RH, ne stariji od 26 godina. Za stipendiju po osnovi slabijeg socijalnog stanja prosjek primanja po članu domaćinstva ne smije prelaziti 400,00 eura mjesečno.",
     "zadnji_put": "2026-12-24",
     "zasto_rucno": "",
     "zupanija": "Ličko-senjska županija"
@@ -2162,6 +2194,36 @@
     "zasto_rucno": "",
     "zupanija": "Splitsko-dalmatinska županija"
   },
+  "uniri.hr/vijesti/raspisan-natjecaja-za-dodjelu-stipendija-za-izvrsnost-u-akademskoj-godini-2026-2027|2027-01-25": {
+    "iznos": "250,00 EUR mjesečno",
+    "iznos_je_fond": false,
+    "iznosi": [
+      {
+        "do": false,
+        "eur": 250.0,
+        "mjeseci": 10,
+        "razdoblje": "mjesecno",
+        "za": null
+      }
+    ],
+    "izvor_naziv": "Sveučilište u Rijeci — stipendije i potpore",
+    "napomena": "Stipendija se isplaćuje u 10 mjesečnih obroka za razdoblje od 1. listopada 2026. do 31. srpnja 2027. Od 50 stipendija najviše 15 (30 %) dodjeljuje se studentima prve godine. Obrazac A bez pečata studentske službe se ne priznaje, a kandidati koji ne zadovolje kriterije iz Obrasca A isključuju se. Potvrde moraju imati datum ili razdoblje održavanja, inače se ne boduju. Novinski članci i internetske objave ne smatraju se valjanim dokazom.",
+    "naslov": "Stipendije za izvrsnost Sveučilišta u Rijeci",
+    "podrucje": "Rijeka",
+    "potvrda": "",
+    "poveznica": "https://uniri.hr/vijesti/raspisan-natjecaja-za-dodjelu-stipendija-za-izvrsnost-u-akademskoj-godini-2026-2027/",
+    "prvi_put": "2026-12-24",
+    "rok_iso": "2027-01-25",
+    "rok_tekst": "ponedjeljak, 25. siječnja 2027. godine do 12:00 sati",
+    "rucni": false,
+    "slug": "rijeka-stipendije-izvrsnost-sveucilista-rijeci-2027",
+    "upute_za_prijavu": "Pripremite dokumente u PDF formatu: Obrazac A ovjeren pečatom studentske službe, potvrdu o upisu i prijepis ocjena, Obrazac I vlastoručno potpisan te presliku osobne iskaznice | Prijavite se putem MS Forms obrasca preko poveznice PRIJAVA, koristeći AAI@EduHr račun s nastavkom @uniri.hr | U dijelu Natječajna dokumentacija priložite dokumente pod nazivom prezime_ime_naziv | Prije slanja provjerite cjelovitost, jer se nakon slanja prijava ne može mijenjati ni dopunjavati | Upiti na studiji@uniri.hr",
+    "url": "https://uniri.hr/vijesti/raspisan-natjecaja-za-dodjelu-stipendija-za-izvrsnost-u-akademskoj-godini-2026-2027/",
+    "uvjeti": "Studenti Sveučilišta u Rijeci i njegovih sastavnica u redovitom statusu na sveučilišnim i stručnim prijediplomskim, diplomskim i integriranim studijima koji ispunjavaju osnovne kriterije uspješnosti. Ne mogu se prijaviti studenti u izvanrednom statusu, ponavljači, studenti koji koriste mirovanje studentskih prava te studenti visokih učilišta koja nisu sastavnice Sveučilišta u Rijeci.",
+    "zadnji_put": "2026-12-24",
+    "zasto_rucno": "",
+    "zupanija": "Primorsko-goranska županija"
+  },
   "varazdin.hr/natjecaji/natjecaj-stipendiranje-ucenika-i-studenata-2026-2027-godinu-13228|2026-10-27": {
     "iznos": "",
     "iznos_je_fond": false,
@@ -2240,6 +2302,8 @@
     "potvrda": "",
     "poveznica": "",
     "prvi_put": "2026-10-30",
+    "rezultati_tekst": "",
+    "rezultati_url": "https://vrbovec.hr/2026/12/21/stipendije-grada-vrbovca-za-skolsku-akademsku-2026-2027-godinu-konacna-lista-i-odluka-o-dodjeli-stipendija/",
     "rok_iso": "2026-11-04",
     "rok_tekst": "4. studenoga 2026.",
     "rucni": false,
@@ -2277,6 +2341,8 @@
     "potvrda": "",
     "poveznica": "https://vrbovec.hr/2026/10/20/natjecaj-za-dodjelu-stipendija-zagrebacke-zupanije-za-skolsku-akademsku-godinu-2026-2027-za-ucenike-i-studente/",
     "prvi_put": "2026-10-21",
+    "rezultati_tekst": "",
+    "rezultati_url": "https://vrbovec.hr/2026/12/21/stipendije-grada-vrbovca-za-skolsku-akademsku-2026-2027-godinu-konacna-lista-i-odluka-o-dodjeli-stipendija/",
     "rok_iso": "2026-11-04",
     "rok_tekst": "4. studenoga 2026.",
     "rucni": false,
@@ -2676,7 +2742,7 @@
     "iznos_je_fond": false,
     "iznosi": [],
     "izvor_naziv": "Općina Čepin — natječaji",
-    "napomena": "Stranica je popis dokumenata iz rubrike Stipendije, a natječaj za školsku/akademsku godinu 2026./2027. (od 29. listopada 2026.) je tekst koji je ovdje skraćen. Iznos stipendije nije naveden u dostupnom tekstu, a uvjeti i upute za prijavu nisu prikazani.",
+    "napomena": "Natječaj je objavljen 29. listopada 2026. Tekst u kojem se vidi rok je prekinut, pa konkretni datum zadnjeg dana prijave nije naveden. Iznos stipendije, uvjeti i upute za prijavu nisu u dostavljenom tekstu. Stranica sadrži i popise drugih dokumenata (zaključci, konačne liste i prijedlozi za 2025./2026. i 2026./2027.), koji nisu natječaj.",
     "naslov": "Stipendije Općine Čepin za 2026./2027.",
     "podrucje": "Čepin",
     "potvrda": "",
@@ -3341,8 +3407,8 @@
     "potvrda": "",
     "poveznica": "https://www.istra-istria.hr/hr/clanci/istarska-zupanija-novosti/18240/objavljen-natjecaj-za-dodjelu-stipendija-studentima-istarske-zupanije-za-akademsku-godinu-20262027/",
     "prvi_put": "2026-10-13",
-    "rezultati_tekst": "Objavljena je Konačna bodovna lista za dodjelu stipendija studentima Istarske županije za akademsku godinu 2026./2027. i Odluka o dodjeli stipendija studentima ",
-    "rezultati_url": "https://www.istra-istria.hr/hr/clanci/istarska-zupanija-novosti/18470/objavljena-je-konacna-bodovna-lista-za-dodjelu-stipendija-studentima-istarske-zupanije-za-akademsku-godinu-20262027-i-odluka-o-dodjeli-stipendija-studentima-istarske-zupanije-za-akademsku-godinu-20262027/",
+    "rezultati_tekst": "Objavljena je Konačna bodovna lista za dodjelu stipendija studentima slabijeg imovnog stanja u Istarskoj županiji za akademsku godinu 2026./2027. i Odluka o dod",
+    "rezultati_url": "https://www.istra-istria.hr/hr/clanci/istarska-zupanija-novosti/18500/objavljena-je-konacna-bodovna-lista-za-dodjelu-stipendija-studentima-slabijeg-imovnog-stanja-u-istarskoj-zupaniji-za-akademsku-godinu-20262027-i-odluka-o-dodjeli-stipendija-studentima-slabijeg-imovnog-stanja-u-istarskoj-zupaniji-za-akademsku-godinu-202620/",
     "rok_iso": "2026-10-28",
     "rok_tekst": "14. listopada 2026. od 0:00 do 28. listopada 2026. do 24:00 sata",
     "rucni": false,
@@ -3373,8 +3439,8 @@
     "potvrda": "",
     "poveznica": "https://www.istra-istria.hr/hr/clanci/istarska-zupanija-novosti/18304/objavljen-natjecaj-za-dodjelu-stipendija-studentima-slabijeg-imovnog-stanja-u-istarskoj-zupaniji-za-akademsku-godinu-20262027/",
     "prvi_put": "2026-10-30",
-    "rezultati_tekst": "Objavljena je Konačna bodovna lista za dodjelu stipendija studentima Istarske županije za akademsku godinu 2026./2027. i Odluka o dodjeli stipendija studentima ",
-    "rezultati_url": "https://www.istra-istria.hr/hr/clanci/istarska-zupanija-novosti/18470/objavljena-je-konacna-bodovna-lista-za-dodjelu-stipendija-studentima-istarske-zupanije-za-akademsku-godinu-20262027-i-odluka-o-dodjeli-stipendija-studentima-istarske-zupanije-za-akademsku-godinu-20262027/",
+    "rezultati_tekst": "Objavljena je Konačna bodovna lista za dodjelu stipendija studentima slabijeg imovnog stanja u Istarskoj županiji za akademsku godinu 2026./2027. i Odluka o dod",
+    "rezultati_url": "https://www.istra-istria.hr/hr/clanci/istarska-zupanija-novosti/18500/objavljena-je-konacna-bodovna-lista-za-dodjelu-stipendija-studentima-slabijeg-imovnog-stanja-u-istarskoj-zupaniji-za-akademsku-godinu-20262027-i-odluka-o-dodjeli-stipendija-studentima-slabijeg-imovnog-stanja-u-istarskoj-zupaniji-za-akademsku-godinu-202620/",
     "rok_iso": "2026-11-13",
     "rok_tekst": "od 30. listopada 2026. od 0:00 sati do 13. studenog 2026. do 24:00 sata",
     "rucni": false,
@@ -3387,7 +3453,7 @@
     "zupanija": "Istarska županija"
   },
   "www.jelenje.hr/opcina-jelenje-dodjeljuje-15-stipendija-za-deficitarna-zanimanja|2026-12-31": {
-    "iznos": "u iznosu od 70 eura mjesečno",
+    "iznos": "70 eura mjesečno",
     "iznos_je_fond": false,
     "iznosi": [
       {
@@ -3399,7 +3465,7 @@
       }
     ],
     "izvor_naziv": "Općina Jelenje — natječaji",
-    "napomena": "Stranica navodi rok 31. prosinca 2026., a javni natječaj (PDF) određuje rok od 15 dana od dana objave na oglasnoj ploči i mrežnoj stranici; nepravodobne prijave se ne razmatraju. Stipendija se isplaćuje u 10 mjesečnih obroka, od 1. rujna do 30. lipnja. Popis dokumenata o prosjeku razlikuje se ovisno o razredu, a uz prijavu poštom ili osobno potrebna je i potvrda o upoznatosti s obradom osobnih podataka.",
+    "napomena": "Rokovi se razlikuju: web stranica navodi rok 31. prosinca 2026., a javni natječaj u PDF-u navodi rok od 15 dana od dana objave (natječaj datiran 16. prosinca 2026.). Provjerite službeni rok. Prijava se može podnijeti samo za jednu kategoriju stipendije. Nepravodobne prijave se ne razmatraju.",
     "naslov": "Stipendije za deficitarna zanimanja",
     "podrucje": "Jelenje",
     "potvrda": "",
@@ -3409,9 +3475,9 @@
     "rok_tekst": "31. prosinca 2026.",
     "rucni": false,
     "slug": "jelenje-stipendije-deficitarna-zanimanja-2026",
-    "upute_za_prijavu": "Pripremite dokumentaciju (domovnica, uvjerenje o prebivalištu, izjava da niste korisnik stipendije po drugoj osnovi, uvjerenje o upisu, preslike svjedodžbi) | Prijavu podnesite online na www.jelenje.hr, poštom ili osobno u pisarnicu Općine Jelenje, Dražice, Dražičkih boraca 64 | Na prijavi naznačite „Natječaj za dodjelu stipendije” | Prijavu možete podnijeti samo za jednu kategoriju stipendije",
+    "upute_za_prijavu": "Pripremite dokumentaciju (domovnica, uvjerenje o prebivalištu, izjava o nekorištenju druge stipendije, uvjerenje o upisu, svjedodžbe) | Prijavite se elektronički na www.jelenje.hr | Ili pošaljite prijavu poštom na adresu Općina Jelenje, Dražice, Dražičkih boraca 64, s naznakom „Natječaj za dodjelu stipendije” | Ili predajte prijavu osobno u pisarnicu Općine Jelenje na istoj adresi",
     "url": "https://www.jelenje.hr",
-    "uvjeti": "Redoviti učenici srednjih škola s prebivalištem na području Općine Jelenje najmanje 1 godinu, koji se školuju za jedno od 25 deficitarnih zanimanja s popisa, s prosjekom najmanje 3,00 i nisu stariji od 20 godina.",
+    "uvjeti": "Redoviti učenici srednjih škola s prebivalištem na području Općine Jelenje najmanje 1 godinu, koji se školuju za jedno od 25 deficitarnih zanimanja s popisa. Prosjek ocjena mora biti najmanje 3,00 u zadnje dvije godine, a učenik ne smije biti stariji od 20 godina.",
     "zadnji_put": "2026-12-24",
     "zasto_rucno": "",
     "zupanija": "Primorsko-goranska županija"
@@ -3864,8 +3930,8 @@
     "potvrda": "",
     "poveznica": "",
     "prvi_put": "2026-10-08",
-    "rezultati_tekst": "2026-11-17 Konačna lista o dodjeli učeničkih stipendija u školskoj 2026./2027. godini",
-    "rezultati_url": "https://www.porec.hr/hr-hr/konacna-lista-o-dodjeli-ucenickih-stipendija-u-skolskoj-2026/2027-godini",
+    "rezultati_tekst": "Pročitaj više",
+    "rezultati_url": "https://www.porec.hr/hr-hr/konacne-liste-za-dodjelu-studentskih-stipendija-u-akademskoj-godini-2026/2027",
     "rok_iso": "2026-10-12",
     "rok_tekst": "12. listopada 2026. godine",
     "rucni": false,
@@ -4155,8 +4221,8 @@
     "potvrda": "",
     "poveznica": "https://www.sibenik.hr/obavijesti/natjecaj-za-dodjelu-studentskih-stipendija-grada-sibenika-za-akademsku-godinu-2026-2027/815.html",
     "prvi_put": "2026-10-30",
-    "rezultati_tekst": "Druga privremena lista kandidata za dodjelu studentskih stipendija za 2026./2027. godinu",
-    "rezultati_url": "https://www.sibenik.hr/obavijesti/druga-privremena-lista-kandidata-za-dodjelu-studentskih-stipendija-za-2026-2027-godinu/844.html",
+    "rezultati_tekst": "KONAČNA LISTA KANDIDATA za dodjelu studentskih stipendija Grada Šibenika za 2026./2027. godinu",
+    "rezultati_url": "https://www.sibenik.hr/obavijesti/konacna-lista-kandidata-za-dodjelu-studentskih-stipendija-grada-sibenika-za-2026-2027-godinu/845.html",
     "rok_iso": "2026-11-10",
     "rok_tekst": "10.11.2026.",
     "rucni": false,
