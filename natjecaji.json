@@ -1744,7 +1744,7 @@
       }
     ],
     "izvor_naziv": "Općina Plitvička Jezera — natječaji",
-    "napomena": "Prijave se podnose isključivo elektroničkim putem. Tekst natječaja navodi 10 novih stipendija 'studentima srednjih škola', što je nedosljedno s naslovom koji se odnosi na studente. Iznos od 250,00 eura mjesečno odnosi se na svaku stipendiju; natječaj ima tri kategorije (darovite studente, deficitarna zanimanja i slabijeg socijalnog stanja) s ukupno 10 stipendija. Stipendija se dodjeljuje na 10 mjeseci, bez 7. i 8. mjeseca.",
+    "napomena": "Ukupno se dodjeljuje 10 stipendija u tri kategorije (3 darovita, 4 deficitarna zanimanja, 3 slabijeg socijalnog stanja), svaka po 250,00 eura mjesečno, kroz 10 mjeseci (ne računaju se srpanj i kolovoz). Tekst na jednom mjestu spominje 'studentima srednjih škola', što je vjerojatno pogreška. Prijave su isključivo elektroničke; tehnička podrška samo za probleme s registracijom i prijavom.",
     "naslov": "Stipendije studentima Općine Plitvička Jezera",
     "podrucje": "Plitvička Jezera",
     "potvrda": "",
@@ -1755,9 +1755,9 @@
     "rok_tekst": "od 16.12.2026. do 30.12.2026. godine",
     "rucni": false,
     "slug": "plitvicka-jezera-stipendije-studentima-opcine-2026",
-    "upute_za_prijavu": "Registrirajte se i prijavite isključivo elektroničkim putem u sustavu SOM natječaji (https://som-natjecaj.eu/) | Priložite uvjerenje o prebivalištu (ne starije od 30 dana) i domovnicu ili presliku osobne iskaznice | Priložite izjavu o članovima zajedničkog kućanstva i izjavu o nebavljenju djelatnošću | Priložite potvrdu obrazovne ustanove o upisu i o prosjeku ocjena | Prijavu podnesite do 30.12.2026.",
+    "upute_za_prijavu": "Registrirati se i podnijeti prijavu isključivo putem elektroničkog sustava SOM natječaji (https://som-natjecaj.eu/) | Priložiti uvjerenje o prebivalištu (ne starije od 30 dana), domovnicu ili presliku osobne iskaznice | Priložiti izjavu o članovima zajedničkog kućanstva i potvrdu obrazovne ustanove o upisu | Priložiti potvrdu o prosjeku ocjena prethodne godine studija | Predati prijavu do 30.12.2026.",
     "url": "https://plitvicka-jezera.hr",
-    "uvjeti": "Studenti s prebivalištem u Općini Plitvička Jezera, hrvatski državljani, redovni studenti na javnim državnim obrazovnim ustanovama u RH, ne stariji od 26 godina. Za stipendiju po osnovi slabijeg socijalnog stanja prosjek primanja po članu domaćinstva ne smije prelaziti 400,00 eura mjesečno.",
+    "uvjeti": "Redoviti studenti na javnim državnim obrazovnim ustanovama u Republici Hrvatskoj s prebivalištem u Općini Plitvička Jezera, hrvatski državljani, mlađi od 26 godina. Za stipendiju po osnovi slabijeg socijalnog stanja prosjek primanja po članu domaćinstva ne smije prelaziti 400,00 eura mjesečno.",
     "zadnji_put": "2026-12-28",
     "zasto_rucno": "",
     "zupanija": "Ličko-senjska županija"
