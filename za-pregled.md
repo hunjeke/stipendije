@@ -1,4 +1,4 @@
-# Za ručni pregled — 28.12.2026.
+# Za ručni pregled — 29.12.2026.
 
 Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni u mailu dok se ne upišu u rucni.json.
 
@@ -54,14 +54,6 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
   - poveznica: https://www.croatianscholarship.org/na-hrvatskom/uvjeti-za-primanje-stipendije/
   - rok kako piše: —
   - napomena: Tekst opisuje uvjete za studente kojima je stipendija već dodijeljena, a ne javni poziv s rokom za prijavu; rok prijave nije naveden (u izborniku stoji samo 'Applications Deadline'). Iznos je u američkim dolarima (USD), 
-- **Ministarstvo obrane — stipendije za studente IT-a** — Stipendije za vojne studente IKT područja
-  - poveznica: https://www.morh.hr/dodjela-stipendija-vojnim-stipendistima-studentima-iz-podrucja-informacijsko-komunikacijskih-tehnologija/
-  - rok kako piše: do kraja listopada 2026.
-  - napomena: Stipendist se nakon završetka studija upućuje na Temeljno vojno osposobljavanje i Temeljnu časničku izobrazbu (10 mjeseci), a u djelatnoj vojnoj službi mora ostati u dvostrukom trajanju primanja stipendije, inače vraća s
-- **Ministarstvo obrane — stipendije za studente IT-a** — Stipendije vojnim stipendistima – učenici zrakoplovni tehničar
-  - poveznica: https://www.morh.hr/dodjela-stipendija-vojnim-stipendistima-ucenicima-3-razreda-srednjih-skola-koji-se-obrazuju-za-zanimanje-zrakoplovni-tehnicar/
-  - rok kako piše: do kraja rujna 2026
-  - napomena: Iznos od 150,00 eura odnosi se na 4. razred, a ovaj javni poziv je za učenike 3. razreda. Stipendija se nastavlja u idućoj školskoj godini uz prosjek najmanje 3,00 i redoviti upis. Nakon završetka škole slijedi temeljno 
 - **Hrvatsko katoličko sveučilište — natječaji** — Stipendije u akademskoj godini 2026./2027.
   - poveznica: https://www.unicath.hr/o-sveucilistu/natjecaji/nagrade-i-priznanja
   - rok kako piše: —
@@ -89,7 +81,7 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
 - **Općina Bedekovčina — natječaji** — Učeničke stipendije Općine Bedekovčina
   - poveznica: https://www.bedekovcina.hr/ucenicke-stipendije/
   - rok kako piše: —
-  - napomena: Na stranici nisu navedeni iznos stipendije ni rok prijave. Postupak uređuje Pravilnik o uvjetima, kriterijima i postupku dodjele stipendije učenicima srednjih škola i redovitim studentima s područja Općine Bedekovčina.
+  - napomena: Na stranici nisu navedeni iznos stipendije ni rok prijave. Detalji su u Pravilniku o uvjetima, kriterijima i postupku dodjele stipendije učenicima srednjih škola i redovitim studentima. Za kategoriju B potvrde o prihodim
 - **Općina Bistra — natječaji** — Stipendije 2025. - 2026.
   - poveznica: https://bistra.hr/naknade-i-potpore/
   - rok kako piše: —
@@ -97,7 +89,7 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
 - **Općina Domašinec — natječaji** — Stipendije za deficitarna zanimanja i studente
   - poveznica: https://domasinec.hr/component/content/article/javni-poziv-za-dodjelu-stipendija-ucenicima-srednjih-skola-koji-se-skoluju-za-deficitarna-zanimanja-i-redovnim-studentima-s-podrucja-opcine-domasinec-u-skolskoj-akademskoj-2026-2027-godini?catid=8:objave
   - rok kako piše: —
-  - napomena: Iznos i rok prijave nisu navedeni u tekstu stranice, nalaze se u prilozima (PDF Javni poziv i Odluka o broju i visini stipendija). Na stranici stoji poruka da traženi dokument trenutno nije raspoloživ na poslužitelju.
+  - napomena: Tekst ne navodi iznos ni rok prijave; oni su vjerojatno u priloženim PDF dokumentima (Javni poziv, Odluka o broju i visini stipendija). Poziv je raspisan 30. listopada 2026. za školsku/akademsku godinu 2026./2027.
 - **Općina Dugopolje — natječaji** — Stipendije učenicima i studentima Općine Dugopolje
   - poveznica: https://dugopolje.hr/obavijesti/natjecaj-za-dodjelu-stipendija-ucenicima-i-studentima-s-podrucja-opcine-dugopolje-u-skolskoj-akademskoj-godini-2026-2027/
   - rok kako piše: u roku od 15 dana od dana objave obavijesti o raspisivanju natječaja u dnevnom listu Slobodna Dalmacija te cjelokupnog teksta natječaja na oglasnoj ploči Općine Dugopolje i na Internet stranici Općine Dugopolje, www.dugopolje.hr
