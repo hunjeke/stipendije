@@ -1,4 +1,4 @@
-# Za ručni pregled — 29.12.2026.
+# Za ručni pregled — 31.12.2026.
 
 Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni u mailu dok se ne upišu u rucni.json.
 
@@ -34,10 +34,14 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
   - poveznica: https://umag.hr/it/informacije/stipendije-196
   - rok kako piše: krajem listopada ili početkom studenog tekuće godine
   - napomena: Tekst najavljuje da će natječaj biti objavljen, što znači da još nije formalno otvoren. Grad Umag dodjeljuje i potpore za studiranje studentima slabijega socijalnog statusa.
+- **Grad Jastrebarsko — natječaji** — Stipendija za učenike i studente
+  - poveznica: https://www.jastrebarsko.hr/jaska_info/natjecaji_i_javni_pozivi/stipendije/
+  - rok kako piše: 20 (dvadeset) dana od dana objave na oglasnoj ploči i web-stranici Grada Jastrebarskog
+  - napomena: Datum objave na oglasnoj ploči nije naveden u tekstu; akt je datiran 26.09.2025., pa rok treba provjeriti od stvarnog datuma objave. Stipendija se dodjeljuje za 10 mjeseci, od 1. rujna 2025. Broj stipendija: do 10 za uče
 - **Grad Mali Lošinj — studentske stipendije** — Studentske i učeničke stipendije 2026./2027.
   - poveznica: https://mali-losinj.hr/kategorija/poduzetnici/potpore-i-stipendije/
   - rok kako piše: —
-  - napomena: Tekst je samo popis naslova na stranici Grada Malog Lošinja, bez iznosa, roka i uvjeta. Navedena su dva natječaja za 2026./2027.: studentske stipendije (27/11/2026) i stipendije za učenike srednjih škola (14/11/2026). Po
+  - napomena: Tekst je popis objava, a ne puni tekst natječaja. Navedeni su samo naslovi s datumima objave 27/11/2026 (studentske stipendije) i 14/11/2026 (učeničke stipendije). Iznos, rok i uvjeti nisu navedeni, pa ih treba provjerit
 - **ROCKWOOL — stipendije „Je li plava boja vaše latice?”** — ROCKWOOL stipendije za učenike i studente
   - poveznica: https://www.rockwool.com/hr/o-nama/drustveno-odrzivo-poslovanje/stipendije/faq/
   - rok kako piše: —
@@ -54,6 +58,14 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
   - poveznica: https://www.croatianscholarship.org/na-hrvatskom/uvjeti-za-primanje-stipendije/
   - rok kako piše: —
   - napomena: Tekst opisuje uvjete za studente kojima je stipendija već dodijeljena, a ne javni poziv s rokom za prijavu; rok prijave nije naveden (u izborniku stoji samo 'Applications Deadline'). Iznos je u američkim dolarima (USD), 
+- **Ministarstvo obrane — stipendije za studente IT-a** — Stipendije za studente informacijsko-komunikacijskih tehnologija
+  - poveznica: https://www.morh.hr/dodjela-stipendija-vojnim-stipendistima-studentima-iz-podrucja-informacijsko-komunikacijskih-tehnologija/
+  - rok kako piše: do kraja listopada 2026.
+  - napomena: Stipendisti se nakon završetka studija upućuju na Temeljno vojno osposobljavanje i Temeljnu časničku izobrazbu (10 mjeseci), a nakon nje su obvezni ostati u djelatnoj vojnoj službi u dvostrukom trajanju primanja stipendi
+- **Ministarstvo obrane — stipendije za studente IT-a** — Stipendije za zrakoplovne tehničare
+  - poveznica: https://www.morh.hr/dodjela-stipendija-vojnim-stipendistima-ucenicima-3-razreda-srednjih-skola-koji-se-obrazuju-za-zanimanje-zrakoplovni-tehnicar/
+  - rok kako piše: do kraja rujna 2026
+  - napomena: Broj stipendija je do 24. Iznosi su mjesečni, a trajanje isplate nije navedeno. Stipendija se nastavlja u idućoj školskoj godini uz uspjeh s prosjekom najmanje 3,00. Nakon završetka škole slijedi vojna služba u dvostruko
 - **Hrvatsko katoličko sveučilište — natječaji** — Stipendije u akademskoj godini 2026./2027.
   - poveznica: https://www.unicath.hr/o-sveucilistu/natjecaji/nagrade-i-priznanja
   - rok kako piše: —
@@ -62,14 +74,18 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
   - poveznica: https://www.hnb.hr/documents/20182/2741631/h-obavijest-gdpr.pdf/e96235ed-c69f-8389-9d25-20a1c55c864d?t=1593409892919
   - rok kako piše: —
   - napomena: Ovo je obavijest o obradi osobnih podataka uz natječaj, a ne cjelovit tekst natječaja, pa u njoj nema iznosa ni roka. Postupak uključuje psihologijsko testiranje i ispit engleskog jezika. Nepotpune prijave se ne razmatra
-- **Grad Ploče — stipendije** — Stipendije Grada Ploča 2026./2027.
+- **Grad Ploče — stipendije** — Stipendije za studente Grada Ploča
   - poveznica: https://ploce.hr/stipendije-za-2026-2027/
   - rok kako piše: —
-  - napomena: Objavljena su dva natječaja: jedan za studente, drugi za učenike i studente s invaliditetom. Objavljeni su 7. prosinca 2026. Na stranici nisu navedeni iznos ni rok prijave, oni su vjerojatno u dokumentu javnog natječaja.
+  - napomena: Na stranici nisu navedeni iznos ni rok prijave, oni su vjerojatno u dokumentu javnog natječaja. Natječaji su objavljeni 7. prosinca 2026., a prijedlozi lista objavljeni su 29. prosinca 2026., pa su prijave možda već zavr
 - **Sveučilište u Puli — stipendije** — Državne stipendije 2026./2027.
   - poveznica: https://www.unipu.hr/studenti/stipendije
   - rok kako piše: —
   - napomena: Tekst je popis obavijesti o stipendijama, a ne cijeli natječaj, pa iznos, rok i upute za prijavu nisu navedeni. Broj 12.150 je broj stipendija, a ne iznos. Natječaj za jednokratnu novčanu pomoć 2025./26. i natječaj za st
+- **Grad Glina — natječaji** — Stipendije studentima 2026./2027.
+  - poveznica: https://www.grad-glina.hr/2-javni-natjecaj-za-dodjelu-stipendija-studentima-u-akademskoj-godini-2026-2027/
+  - rok kako piše: —
+  - napomena: Iznos i rok nisu navedeni u vidljivom tekstu, nalaze se u prilozima (Odluka o broju i visini iznosa stipendija i Javni natječaj). Među prilozima je i Odluka o dodjeli stipendija za 2026.-2027., pa je moguće da je natječa
 - **Grad Vodice — studentske stipendije** — Stipendije za redovne studente
   - poveznica: https://www.grad-vodice.hr/obrazovanje-i-sport/studentske-stipendije
   - rok kako piše: —
@@ -81,7 +97,7 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
 - **Općina Bedekovčina — natječaji** — Učeničke stipendije Općine Bedekovčina
   - poveznica: https://www.bedekovcina.hr/ucenicke-stipendije/
   - rok kako piše: —
-  - napomena: Na stranici nisu navedeni iznos stipendije ni rok prijave. Detalji su u Pravilniku o uvjetima, kriterijima i postupku dodjele stipendije učenicima srednjih škola i redovitim studentima. Za kategoriju B potvrde o prihodim
+  - napomena: Tekst ne navodi iznos stipendije ni rok prijave. Uvjeti i kriteriji uređeni su Pravilnikom o uvjetima, kriterijima i postupku dodjele stipendije učenicima srednjih škola i redovitim studentima s područja Općine Bedekovči
 - **Općina Bistra — natječaji** — Stipendije 2025. - 2026.
   - poveznica: https://bistra.hr/naknade-i-potpore/
   - rok kako piše: —
@@ -89,7 +105,7 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
 - **Općina Domašinec — natječaji** — Stipendije za deficitarna zanimanja i studente
   - poveznica: https://domasinec.hr/component/content/article/javni-poziv-za-dodjelu-stipendija-ucenicima-srednjih-skola-koji-se-skoluju-za-deficitarna-zanimanja-i-redovnim-studentima-s-podrucja-opcine-domasinec-u-skolskoj-akademskoj-2026-2027-godini?catid=8:objave
   - rok kako piše: —
-  - napomena: Tekst ne navodi iznos ni rok prijave; oni su vjerojatno u priloženim PDF dokumentima (Javni poziv, Odluka o broju i visini stipendija). Poziv je raspisan 30. listopada 2026. za školsku/akademsku godinu 2026./2027.
+  - napomena: Iznos i rok prijave nisu navedeni u tekstu stranice, nalaze se u priloženim PDF dokumentima (Javni poziv i Odluka o broju i visini stipendija). Stranica navodi da traženi dokument trenutno nije raspoloživ na poslužitelju
 - **Općina Dugopolje — natječaji** — Stipendije učenicima i studentima Općine Dugopolje
   - poveznica: https://dugopolje.hr/obavijesti/natjecaj-za-dodjelu-stipendija-ucenicima-i-studentima-s-podrucja-opcine-dugopolje-u-skolskoj-akademskoj-godini-2026-2027/
   - rok kako piše: u roku od 15 dana od dana objave obavijesti o raspisivanju natječaja u dnevnom listu Slobodna Dalmacija te cjelokupnog teksta natječaja na oglasnoj ploči Općine Dugopolje i na Internet stranici Općine Dugopolje, www.dugopolje.hr
@@ -97,11 +113,11 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
 - **Općina Kloštar Ivanić — natječaji** — Natječaj za stipendiranje 2026.
   - poveznica: https://klostar-ivanic.hr/wp-content/uploads/2026/10/stipendije-2026-2027.zip
   - rok kako piše: —
-  - napomena: Sadržaj stranice je nečitljiva arhiva (ZIP) s dokumentom 'Natječaj za stipendiranje 2026.doc' u mapi 'stipendije 2026-2027'. Iznos, rok i uvjeti nisu se mogli pročitati. Treba ih provjeriti u izvornom dokumentu.
+  - napomena: Tekst je stigao kao nečitljiva ZIP/DOC datoteka (mapa 'stipendije 2026-2027' s dokumentom 'Natječaj za stipendiranje 2026.doc'), pa iznos, rok i uvjeti nisu mogli biti pročitani. Treba otvoriti izvorni dokument.
 - **Općina Lastovo — natječaji** — Stipendije Općine Lastovo 2026./2027.
   - poveznica: https://lastovo.hr/natjecaj-za-dodjelu-stipendija-ucenicima-i-studentima-s-podrucja-opcine-lastovo-za-sk-ak-godinu-2026-2027/
   - rok kako piše: —
-  - napomena: Na stranici nije naveden iznos stipendije ni rok prijave; detalji su vjerojatno u priloženom tekstu natječaja i obrascima.
+  - napomena: Na stranici nisu navedeni iznos stipendije ni rok prijave; pojedinosti su u cjelovitom tekstu natječaja i priloženim obrascima.
 - **Općina Lopar — natječaji** — Stipendije za učenike i studente
   - poveznica: https://www.opcina-lopar.hr/obavijesti/natjecaj-dodjelu-stipendija-ucenicima-srednjih-skola-studentima-2026-2027/
   - rok kako piše: —
@@ -118,26 +134,22 @@ Natječaji koje je scraper pročitao, a rok nije razumio. Nisu ni na stranici ni
   - poveznica: https://www.opcina-stitar.hr/stipendije/
   - rok kako piše: —
   - napomena: Stranica je samo popis dokumenata bez iznosa i roka. Najnoviji natječaj za studente objavljen je 30. siječnja 2023., a ostali unosi su stariji natječaji, odluke i zapisnici. Detalje treba provjeriti u priloženim dokument
-- **Općina Stupnik — natječaji** — Stipendije Zagrebačke županije
-  - poveznica: https://stupnik.hr/natjecaj-za-dodjelu-stipendija-zagrebacke-zupanije/
-  - rok kako piše: —
-  - napomena: Stranica Općine Stupnik samo upućuje na natječaj na stranici Zagrebačke županije; iznos, rok i uvjeti nisu navedeni u ovom tekstu.
 - **Općina Unešić — natječaji** — Stipendije za redovne studente
   - poveznica: https://unesic.hr/dokumenti/natjecaji/
   - rok kako piše: 15 dana od dana objave u dnevnom tisku
   - napomena: Iznos stipendije nije naveden na stranici. Rok je relativan (15 dana od objave u dnevnom tisku), a datum objave nije naveden, pa konkretan datum roka nije poznat. Ostali sadržaj stranice (natječaji za zapošljavanje, zaku
-- **Općina Bogdanovci — službene obavijesti** — Mjesečna novčana pomoć redovnim studentima
+- **Općina Bogdanovci — službene obavijesti** — Stipendije redovitim studentima 2026./2027.
   - poveznica: https://www.opcina-bogdanovci.hr/sluzbene-obavijesti/stipendije-javni-poziv-sukladno-odluci-o-isplati-mjesecne-novcane-pomoci-redovnim-studentima-akademske-godine-2026-2027/
   - rok kako piše: —
-  - napomena: U priloženom tekstu nema iznosa ni roka prijave. Oni su vjerojatno u PDF-u Javnog poziva i Odluke, a ti dokumenti nisu uključeni. Obrazac zahtjeva na jednom mjestu spominje Odluku o isplati od 19.11.2026., a Javni poziv 
+  - napomena: Iznos stipendije i rok prijave nisu navedeni u tekstu stranice. Vjerojatno su u priloženim PDF dokumentima (Javni poziv i Odluka), pa ih treba provjeriti. Zahtjev se poziva na Odluku od 19.11.2026. U povezanom sadržaju p
 - **Općina Špišić Bukovica — natječaji** — Stipendije Općine Špišić Bukovica 2026./2027.
   - poveznica: https://www.spisicbukovica.hr/2026/10/javni-natjecaj-za-dodjelu-stipendija-opcine-spisic-bukovica-u-akademskoj-godini-2026-2027/
   - rok kako piše: —
   - napomena: Tekst stranice sadrži samo naslov natječaja i privitak (javni natječaj-stipendije 2026-2027); iznos, rok i uvjeti nisu navedeni u vidljivom tekstu pa ih treba provjeriti u priloženom dokumentu.
-- **Općina Nova Bukovica — natječaji i javni pozivi** — Stipendije Općine Nova Bukovica (2023./2024.)
+- **Općina Nova Bukovica — natječaji i javni pozivi** — Stipendije Općine Nova Bukovica za studente
   - poveznica: https://novabukovica.hr/2023/10/10/natjecaj-za-dodjelu-stipendija-opcine-nova-bukovica-za-akademsku-godinu-2023-2024/
   - rok kako piše: 15 dana od dana objave natječaja na Oglasnoj ploči Općine Nova Bukovica i na internet stranici Općine Nova Bukovica www.novabukovica.hr
-  - napomena: Dokument je natječaj iz 2023. (od 10. listopada 2023.) za akademsku 2023./2024. godinu. Stranica također sadrži prijedlog liste kandidata iz studenog 2023. (rezultati, nije natječaj) i na vijestima spominje novi natječaj
+  - napomena: Tekst je natječaj za akademsku godinu 2023./2024. od 10. listopada 2023. Stranica sadrži i prijedlog liste kandidata iz studenoga 2023., koji je obavijest o rezultatima, ali sam natječaj je ovdje. Na stranici je i novi n
 - **Općina Semeljci — natječaji** — Stipendije za akademsku 2026-2027. godinu
   - poveznica: https://semeljci.hr/download/javni-natjecaj-za-dodjelu-stipendija-za-akademsku-2026-2027-godinu/
   - rok kako piše: —

@@ -323,7 +323,7 @@
     "poveznica": "https://grad-metkovic.hr/2026/10/27/natjecaj-za-dodjelu-stipendija-studentima-za-akademsku-godinu-2026-2027/",
     "prvi_put": "2026-10-30",
     "rezultati_tekst": "",
-    "rezultati_url": "https://grad-metkovic.hr/2026/12/18/rang-lista-studenata-po-kategorijama-za-stipendiju-grada-metkovica-za-akademsku-godinu-2026-2027-godinu/",
+    "rezultati_url": "https://grad-metkovic.hr/2026/12/29/odluka-o-dodjeli-stipendija-grada-metkovica-za-akademsku-godinu-2026-2027/",
     "rok_iso": "2026-11-11",
     "rok_tekst": "od 27. listopada 2026.godine do 11. studenog 2026.godine",
     "rucni": false,
@@ -410,7 +410,7 @@
     "zupanija": "Bjelovarsko-bilogorska županija"
   },
   "hrvatiizvanrh.gov.hr/vijesti/javni-natjecaj-za-dodjelu-stipendija-studentima-pripadnicima-hrvatskog-naroda-izvan-republike-hrvatske-za-akademsku-godinu-2026-2027-6592/6592|2027-01-20": {
-    "iznos": "175,00 EUR mjesečno, za razdoblje od 10 mjeseci",
+    "iznos": "u mjesečnom iznosu od 175,00 EUR",
     "iznos_je_fond": false,
     "iznosi": [
       {
@@ -422,8 +422,8 @@
       }
     ],
     "izvor_naziv": "Središnji državni ured za Hrvate izvan RH — stipendije",
-    "napomena": "Prijava se podnosi elektronički i papirnato: izvornik vlastoručno potpisane izjave mora se poslati ili dostaviti. Prijave s nepotpunom dokumentacijom ili one koje nisu podnesene u roku i na propisani način neće se razmatrati. Dodjeljuje se 2000 stipendija, a bodovanje se temelji na općem uspjehu i socijalno-materijalnom statusu.",
-    "naslov": "Stipendije za studente pripadnike hrvatskog naroda",
+    "napomena": "Prijava se podnosi elektronički i papirnato: vlastoručno potpisani izvornik Izjave mora stići poštom ili osobno. Prijave s nepotpunom dokumentacijom ili izvan roka neće se razmatrati. Iznos 175,00 EUR je mjesečni, a stipendija se isplaćuje za 10 mjeseci.",
+    "naslov": "Stipendije studentima pripadnicima hrvatskog naroda",
     "podrucje": "Cijela Hrvatska",
     "potvrda": "",
     "poveznica": "https://hrvatiizvanrh.gov.hr/vijesti/javni-natjecaj-za-dodjelu-stipendija-studentima-pripadnicima-hrvatskog-naroda-izvan-republike-hrvatske-za-akademsku-godinu-2026-2027-6592/6592",
@@ -432,9 +432,9 @@
     "rok_tekst": "od 21. prosinca 2026. do 20. siječnja 2027. godine",
     "rucni": false,
     "slug": "stipendije-studente-izvan-rh-2027",
-    "upute_za_prijavu": "Preuzmite Izjavu prijavitelja o točnosti podataka iz sustava | Popunite e-prijavni obrazac i učitajte traženu dokumentaciju na https://eprijave-hrvatiizvanrh.gov.hr/ | Izjavu ispišite, vlastoručno potpišite i učitajte u sustav | Izvornik potpisane izjave pošaljite preporučeno poštom ili dostavite na adresu: Središnji državni ured za Hrvate izvan Republike Hrvatske, Ulica Pavla Šubića 29, 10000 Zagreb, s naznakom natječaja",
+    "upute_za_prijavu": "Preuzeti i ispisati Izjavu prijavitelja o točnosti podataka | Ispuniti e-prijavni obrazac i učitati svu dokumentaciju na https://eprijave-hrvatiizvanrh.gov.hr/ | Vlastoručno potpisati izjavu i učitati je u sustav | Izvornik potpisane izjave poslati preporučeno poštom ili predati na adresu: Središnji državni ured za Hrvate izvan Republike Hrvatske, Ulica Pavla Šubića 29, 10000 Zagreb, s naznakom natječaja",
     "url": "https://hrvatiizvanrh.gov.hr/",
-    "uvjeti": "Pravo sudjelovanja imaju redoviti studenti, pripadnici hrvatskog naroda izvan Republike Hrvatske, upisani na visoka učilišta u Republici Hrvatskoj ili na javna visoka učilišta u BiH, Crnoj Gori, Kosovu, Sjevernoj Makedoniji i Srbiji, ovisno o kategoriji (A–H). Studenti na mirovanju, s ponavljanjem godine ili na apsolventskoj godini se ne mogu natjecati.",
+    "uvjeti": "Studenti pripadnici hrvatskog naroda izvan Republike Hrvatske koji su upisani u statusu redovitog studenta na visokim učilištima u Republici Hrvatskoj i javnim visokim učilištima u Bosni i Hercegovini, Crnoj Gori, Republici Kosovo, Republici Sjevernoj Makedoniji i Republici Srbiji.",
     "zadnji_put": "2026-12-31",
     "zasto_rucno": "",
     "zupanija": ""
@@ -1254,25 +1254,47 @@
     "zasto_rucno": "Scraper natječaj nije uhvatio — objavljen je na rubrici ministarstva koja se čita, ali zapis nije nastao. Upisano ručno 13.10.2026. da najveći natječaj u godini ne izostane s naslovnice.",
     "zupanija": ""
   },
-  "mzom.gov.hr/istaknute-teme/natjecaji-196/natjecaj-za-stipendije-rumunjske-u-akademskoj-godini-2027-2028/8206|2027-04-23": {
-    "iznos": "",
+  "mzom.gov.hr/istaknute-teme/natjecaji-196/natjecaj-za-stipendije-slovacke-republike-u-akademskoj-godini-2027-2028/8279|2027-03-05": {
+    "iznos": "620,00 EUR mjesečno (studenti prijediplomskog i diplomskog studija); 1025,50 EUR mjesečno (poslijediplomski doktorski studij ili istraživački boravak); 1420,00 EUR mjesečno (poslijedoktorski boravak)",
     "iznos_je_fond": false,
-    "iznosi": [],
+    "iznosi": [
+      {
+        "do": false,
+        "eur": 620.0,
+        "mjeseci": 10,
+        "razdoblje": "mjesecno",
+        "za": "studenti prijediplomskog i diplomskog studija"
+      },
+      {
+        "do": false,
+        "eur": 1025.5,
+        "mjeseci": 10,
+        "razdoblje": "mjesecno",
+        "za": "studenti poslijediplomskog doktorskog studija"
+      },
+      {
+        "do": false,
+        "eur": 1420.0,
+        "mjeseci": null,
+        "razdoblje": "mjesecno",
+        "za": "sveučilišni profesori"
+      }
+    ],
     "izvor_naziv": "MZO — svi natječaji",
-    "napomena": "Iznos stipendije nije naveden u tekstu; navodi se samo da rumunjska strana isplaćuje financijsku potporu tijekom boravka, a Agencija snosi troškove putovanja. Stipendije obuhvaćaju školarinu, zdravstveno osiguranje i povratnu kartu, ovisno o vrsti stipendije. Nominirani dobitnici moraju se javiti Agenciji oko 30 dana prije polaska. Obavijest o užem izboru stiže do kraja svibnja 2027., a konačna odluka do kraja lipnja 2027.",
-    "naslov": "Stipendije Vlade Rumunjske za studij",
+    "napomena": "Stranica je popis natječaja Ministarstva. Natječaj je za stipendije u akademskoj godini 2027./2028. Iznos i uvjeti nisu navedeni na popisu, pa ih treba provjeriti na podstranici natječaja.",
+    "naslov": "Stipendije Slovačke Republike za studij",
     "podrucje": "Cijela Hrvatska",
     "potvrda": "",
-    "poveznica": "https://mzom.gov.hr/istaknute-teme/natjecaji-196/natjecaj-za-stipendije-rumunjske-u-akademskoj-godini-2027-2028/8206",
-    "prvi_put": "2026-11-30",
-    "rok_iso": "2027-04-23",
-    "rok_tekst": "23. travnja 2027. godine",
+    "poveznica": "https://mzom.gov.hr/istaknute-teme/natjecaji-196/natjecaj-za-stipendije-slovacke-republike-u-akademskoj-godini-2027-2028/8279",
+    "prvi_put": "2026-12-31",
+    "rok_iso": "2027-03-05",
+    "rok_tekst": "5. ožujka 2027.",
     "rucni": false,
-    "slug": "stipendije-vlade-rumunjske-2027",
-    "upute_za_prijavu": "Ispuniti, otisnuti i potpisati on-line obrazac na hrvatskom jeziku | Ispuniti, otisnuti i potpisati rumunjski obrazac na engleskom jeziku (dostupan u prilogu) | Pripremiti životopis na engleskom (do tri stranice), motivacijsko pismo na engleskom i ostale dokumente iz popisa | Poslati prijavu u jednom primjerku na adresu Agencije za mobilnost i programe EU-a, Frankopanska ulica 26, 10 000 Zagreb, s naznakom 'Bilaterala - za stipendije Rumunjske'",
-    "url": "https://mzom.gov.hr/istaknute-teme/natjecaji-196/natjecaj-za-stipendije-rumunjske-u-akademskoj-godini-2027-2028/8206",
-    "uvjeti": "Mogu se prijaviti hrvatski državljani: pripadnici rumunjske nacionalne manjine ili osobe kojima je rumunjski materinji jezik (studij rumunjskog jezika i književnosti), studenti rumunjskog jezika i književnosti u Hrvatskoj (semestralni studij i ljetne tečajeve) te profesori pripadnici rumunjske manjine (ljetne škole).",
-    "zadnji_put": "2026-12-14",
+    "slug": "stipendije-slovacke-republike-studij-2027",
+    "upute_za_prijavu": "Pripremiti dokumentaciju: on-line obrazac na hrvatskom, obrazac na engleskom, fotografiju 3,5 x 4 cm, životopis, motivacijsko pismo, plan studija ili istraživanja, pozivno pismo domaćina i preporuke | Obrasce ispisati, potpisati i priložiti u dva primjerka | Poslati prijavu na adresu Agencija za mobilnost i programe Europske unije, Frankopanska ulica 26, 10 000 Zagreb, s naznakom 'Bilaterala - za stipendije Slovačke' | Prijava mora stići do 5. ožujka 2027.",
+    "url": "https://mzom.gov.hr/natjecaji-196/196",
+    "uvjeti": "Hrvatski državljani: studenti prijediplomskog, diplomskog i poslijediplomskog doktorskog studija upisani na hrvatskim visokim učilištima te sveučilišni profesori iz područja slovačkog i hrvatskog jezika i književnosti zaposleni na hrvatskim visokim učilištima.",
+    "zadnji_put": "2026-12-31",
     "zasto_rucno": "",
     "zupanija": ""
   },
@@ -1731,6 +1753,36 @@
     "zasto_rucno": "Pronađeno ručno 4.11.2026.; izvor je dodan u sources.json.",
     "zupanija": "Požeško-slavonska županija"
   },
+  "pleternica.hr/natjecaji/javni-natjecaj-za-dodjelu-stipendija-studentima-s-podrucja-grada-pleternice-za-akademsku-godinu-2026-2027|2027-01-31": {
+    "iznos": "100,00 eura",
+    "iznos_je_fond": false,
+    "iznosi": [
+      {
+        "do": false,
+        "eur": 100.0,
+        "mjeseci": null,
+        "razdoblje": null,
+        "za": null
+      }
+    ],
+    "izvor_naziv": "Grad Pleternica — stipendije",
+    "napomena": "Iznos stipendije nije naveden na stranici. Natječaj ima 4 datoteke koje mogu sadržavati iznos i upute, ali njihov sadržaj nije u tekstu stranice.",
+    "naslov": "Stipendije za studente",
+    "podrucje": "Pleternica",
+    "potvrda": "",
+    "poveznica": "https://pleternica.hr/natjecaji/javni-natjecaj-za-dodjelu-stipendija-studentima-s-podrucja-grada-pleternice-za-akademsku-godinu-2026-2027/",
+    "prvi_put": "2026-12-31",
+    "rok_iso": "2027-01-31",
+    "rok_tekst": "31. siječnja 2027.",
+    "rucni": false,
+    "slug": "pleternica-stipendije-studente-2027",
+    "upute_za_prijavu": "Pripremite dokumentaciju (uvjerenje o prebivalištu, potvrda o upisu, svjedodžba ili potvrda o prosjeku, osobna iskaznica, obrasci S-2, S-3 i po potrebi S-4, potvrda Porezne uprave) | Registrirajte se u sustavu ePrijave na https://eprijave.pleternica.hr/ | Odaberite natječaj, ispunite elektronički obrazac i učitajte skenirane dokumente | Zaključite prijavu klikom na 'Zaključi prijavu' i ispišite zahtjev | Potpisani zahtjev s dokumentacijom pošaljite osobno ili poštom na adresu: Grad Pleternica, Povjerenstvo za dodjelu stipendija, Trg hrvatskih branitelja 1, 34310 Pleternica",
+    "url": "https://pleternica.hr/natjecaji/",
+    "uvjeti": "Studenti s područja Grada Pleternice za akademsku godinu 2026./2027. Detalji uvjeta nalaze se u datotekama natječaja, koje stranica ne prikazuje u tekstu.",
+    "zadnji_put": "2026-12-31",
+    "zasto_rucno": "",
+    "zupanija": "Požeško-slavonska županija"
+  },
   "plitvicka-jezera.hr/natjecaj-za-dodjelu-stipendija-studentima-sa-podrucja-opcine-plitvicka-jezera-za-akademsku-godinu-2026-2027|2026-12-30": {
     "iznos": "250,00 eura mjesečno",
     "iznos_je_fond": false,
@@ -1872,8 +1924,8 @@
       }
     ],
     "izvor_naziv": "Općina Proložac — važno",
-    "napomena": "Tekst sadrži dva javna poziva. Ovaj JSON opisuje stipendiju za studente. Drugi poziv je novčana potpora za pokriće dijela troškova prijevoza za studente i učenike, 200,00 eura godišnje po korisniku, isplaćena jednokratno, s istim rokom do 31.prosinca 2025. Učenici se mogu prijaviti na prijevoz samo ako se školuju na udaljenosti većoj od 30 km od mjesta prebivališta. Nepotpune prijave i prijave nakon 31.prosinca 2025. neće se razmatrati.",
-    "naslov": "Stipendije redovnim studentima 2025./2026.",
+    "napomena": "Stranica objedinjuje dva poziva Općine Proložac. Drugi poziv je novčana potpora za pokriće dijela troškova prijevoza: 200,00 eura godišnje po studentu/učeniku, jednokratno, rok do 31.prosinca 2025., za učenike koji se školuju na udaljenosti većoj od 30 km od mjesta prebivališta. Tekst poziva za stipendije sadrži tipfeler 'o stipendija'. Iznos od 100 eura mjesečno izveden je dijeljenjem 1.000 eura s 10 obroka.",
+    "naslov": "Stipendije redovnim studentima",
     "podrucje": "Proložac",
     "potvrda": "",
     "poveznica": "https://prolozac.hr/2025/11/20/javni-pozivi-za-dodjelu-stipendija-i-subvencije-za-pokrice-dijela-troskova-prijevoza-za-studente-i-ucenike-za-akademsku-godinu-2025-2026/",
@@ -1882,9 +1934,9 @@
     "rok_tekst": "do 31.prosinca 2025.godine",
     "rucni": false,
     "slug": "prolozac-stipendije-redovnim-studentima-2026",
-    "upute_za_prijavu": "Prijava u web aplikaciji na digitalizacija.prolozac.hr | Priložiti uvjerenje ili potvrdu fakulteta o redovnom pohađanju | Priložiti izjavu da niste korisnik druge stipendije ili novčane potpore | Priložiti uvjerenje o prebivalištu | Priložiti IBAN broj računa otvorenog na ime studenta",
+    "upute_za_prijavu": "Prijava se podnosi isključivo u web aplikaciji na mrežnoj stranici digitalizacija.prolozac.hr | Uz prijavu priložiti uvjerenje ili potvrdu fakulteta o redovnom pohađanju | Priložiti izjavu da nisu korisnik druge stipendije ili novčane potpore koja ima karakter stipendije | Priložiti uvjerenje o prebivalištu | Priložiti IBAN broj računa otvorenog na ime studenta | Nepotpune prijave i prijave nakon 31.prosinca 2025. neće se razmatrati",
     "url": "https://prolozac.hr/category/vazno/",
-    "uvjeti": "Državljani Republike Hrvatske, s neprekidnim prebivalištem najmanje godinu dana na području Općine Proložac, redoviti studenti preddiplomskih, diplomskih, integriranih, kratkih stručnih i specijalističkih studija, mlađi od 28 godina, koji nisu korisnici druge stipendije ili novčane potpore slične karakteru stipendije.",
+    "uvjeti": "Redoviti studenti državnih fakulteta koji su državljani Republike Hrvatske, imaju neprekidno prijavljeno prebivalište najmanje godinu dana na području Općine Proložac (zadnja godina), mlađi su od 28 godina i nisu korisnici druge stipendije ili novčane potpore koja ima karakter stipendije.",
     "zadnji_put": "2026-12-31",
     "zasto_rucno": "",
     "zupanija": "Splitsko-dalmatinska županija"
@@ -2506,8 +2558,8 @@
     "iznos_je_fond": false,
     "iznosi": [],
     "izvor_naziv": "AMPEU — Erasmus+ i programi mobilnosti",
-    "napomena": "Iznos stipendije nije naveden u tekstu. Stipendija uključuje pokriven trošak školarine, financijsku potporu, zdravstveno osiguranje za hitne slučajeve i povratnu kartu za put u Rumunjsku (troškove putovanja snosi hrvatska strana). Konačnu odluku donosi rumunjsko ministarstvo do kraja lipnja 2027.; o užem izboru obavještavaju do kraja svibnja 2027.",
-    "naslov": "Stipendije Vlade Rumunjske",
+    "napomena": "Iznos stipendije nije naveden u tekstu. Rumunjska strana isplaćuje financijsku potporu, a Agencija pokriva putne troškove. Za doktorski studij potrebno je priložiti prihvatno pismo mentora. Uži izbor bit će objavljen do kraja svibnja 2027., a konačna odluka do kraja lipnja 2027.",
+    "naslov": "Stipendije Vlade Rumunjske za studij",
     "podrucje": "Cijela Hrvatska",
     "potvrda": "",
     "poveznica": "https://www.ampeu.hr/natjecaji/natjecaj-za-stipendije-rumunjske-u-akademskoj-godini-2027-2028",
@@ -2516,9 +2568,9 @@
     "rok_tekst": "23. travnja 2027. godine",
     "rucni": false,
     "slug": "stipendije-vlade-rumunjske-2027",
-    "upute_za_prijavu": "Ispuniti, otisnuti i potpisati on-line obrazac na hrvatskom jeziku | Ispuniti, otisnuti i potpisati rumunjski obrazac na engleskom jeziku (dostupan u prilogu natječaja) | Priložiti životopis na engleskom (do tri stranice) i motivacijsko pismo na engleskom (oko 250 ili 400 riječi, ovisno o razini studija) | Priložiti potvrde o upisu i prijepis ocjena (za studente), potvrdu o završenom prethodnom obrazovanju, presliku putovnice, rodni list i liječničku potvrdu | Dostaviti prijavu u jednom primjerku na adresu Agencije za mobilnost i programe EU-a, Frankopanska ulica 26, 10 000 Zagreb, s naznakom 'Bilaterala - za stipendije Rumunjske'",
+    "upute_za_prijavu": "Ispunite, otisnite i potpišite on-line obrazac na hrvatskom jeziku | Ispunite, otisnite i potpišite rumunjski obrazac na engleskom jeziku | Priložite životopis na engleskom (do tri stranice), motivacijsko pismo na engleskom (oko 250 ili 400 riječi, ovisno o razini studija) i ostale dokumente iz popisa (potvrde, putovnicu, rodni list, liječničku potvrdu) | Dokumente dostavite u jednom primjerku na adresu Agencija za mobilnost i programe Europske unije, Frankopanska ulica 26, 10 000 Zagreb, s naznakom 'Bilaterala - za stipendije Rumunjske'",
     "url": "https://www.ampeu.hr/natjecaji/natjecaj-za-stipendije-rumunjske-u-akademskoj-godini-2027-2028",
-    "uvjeti": "Prijaviti se mogu hrvatski državljani: pripadnici rumunjske nacionalne manjine ili oni kojima je rumunjski materinski jezik (za studij rumunjskog jezika i književnosti te ljetne tečajeve, uključujući profesore), i studenti rumunjskog jezika i književnosti na prijediplomskom i diplomskom studiju u Hrvatskoj.",
+    "uvjeti": "Pripadnici rumunjske nacionalne manjine u Hrvatskoj i hrvatski državljani kojima je rumunjski materinski jezik (studij rumunjskog jezika), hrvatski državljani koji studiraju rumunjski jezik i književnost u Hrvatskoj (djelomični studij i ljetni tečajevi) te profesori iz rumunjske manjine (ljetni tečajevi).",
     "zadnji_put": "2026-12-31",
     "zasto_rucno": "",
     "zupanija": ""
@@ -2553,6 +2605,50 @@
     "zasto_rucno": "",
     "zupanija": ""
   },
+  "www.ampeu.hr/natjecaji/natjecaj-za-stipendije-slovacke-republike-u-akademskoj-godini-2027-2028|2027-03-05": {
+    "iznos": "620,00 EUR mjesečno (studenti); 1025,50 EUR mjesečno (poslijediplomski doktorski studij ili istraživački boravak); 1420,00 EUR mjesečno (poslijedoktorski boravak)",
+    "iznos_je_fond": false,
+    "iznosi": [
+      {
+        "do": false,
+        "eur": 620.0,
+        "mjeseci": 10,
+        "razdoblje": "mjesecno",
+        "za": "studenti"
+      },
+      {
+        "do": true,
+        "eur": 1025.5,
+        "mjeseci": 10,
+        "razdoblje": "mjesecno",
+        "za": "studenti"
+      },
+      {
+        "do": false,
+        "eur": 1420.0,
+        "mjeseci": null,
+        "razdoblje": "mjesecno",
+        "za": "sveučilišni profesori"
+      }
+    ],
+    "izvor_naziv": "AMPEU — Erasmus+ i programi mobilnosti",
+    "napomena": "Stipendija pod 3. dodjeljuje se za boravak do najviše 30 dana, pa iznos nije vezan uz višemjesečno trajanje. Troškove putovanja za hrvatske stipendiste snosi Agencija. Prijevodi dokumenata koji nisu na engleskom, slovačkom ili češkom moraju biti ovjereni.",
+    "naslov": "Stipendije Vlade Slovačke Republike 2027./2028.",
+    "podrucje": "Cijela Hrvatska",
+    "potvrda": "",
+    "poveznica": "https://www.ampeu.hr/natjecaji/natjecaj-za-stipendije-slovacke-republike-u-akademskoj-godini-2027-2028",
+    "prvi_put": "2026-12-31",
+    "rok_iso": "2027-03-05",
+    "rok_tekst": "5. ožujka 2027. godine",
+    "rucni": false,
+    "slug": "stipendije-vlade-slovacke-republike-2027",
+    "upute_za_prijavu": "Ispuniti, otisnuti i potpisati on-line obrazac na hrvatskom i obrazac na engleskom jeziku, uz fotografiju 3,5 x 4 cm | Priložiti životopis, motivacijsko pismo, plan studija ili istraživanja i pozivno pismo ustanove domaćina | Priložiti preporuke (profesori, mentor ili voditelj odjela, ovisno o kategoriji) | Studenti priložuju potvrdu o upisu i prijepis ocjena, a doktorandi i poslijedoktorandi popis publikacija | Prijavu u dva primjerka poslati na adresu: Agencija za mobilnost i programe EU-a, Frankopanska ulica 26, 10 000 Zagreb, s naznakom 'Bilaterala - za stipendije Slovačke'",
+    "url": "https://www.ampeu.hr/natjecaji/natjecaj-za-stipendije-slovacke-republike-u-akademskoj-godini-2027-2028",
+    "uvjeti": "Hrvatski državljani koji su studenti prijediplomskog, diplomskog ili poslijediplomskog doktorskog studija upisani na hrvatskim visokim učilištima. Za poslijedoktorski boravak prijavljuju se sveučilišni profesori iz područja slovačkog ili hrvatskog jezika i književnosti zaposleni na hrvatskim visokim učilištima.",
+    "zadnji_put": "2026-12-31",
+    "zasto_rucno": "",
+    "zupanija": ""
+  },
   "www.ampeu.hr/natjecaji/natjecaj-za-stipendije-svicarske-konfederacije-u-akademskoj-godini-2027-2028|2026-11-30": {
     "iznos": "2.450,00 CHF",
     "iznos_je_fond": false,
@@ -2576,11 +2672,11 @@
     "zupanija": ""
   },
   "www.ampeu.hr/natjecaji/natjecaj-za-stipendije-zaklade-british-scholarship-trust-za-istrazivacki-boravak-u-velikoj-britaniji-u-akademskoj-godini-2027-2028|2027-02-26": {
-    "iznos": "1600,00 GBP mjesečno (ustanove u Londonu), odnosno 1400,00 GBP mjesečno (ostali gradovi u Velikoj Britaniji)",
+    "iznos": "1600,00 GBP mjesečno ... 1400,00 GBP mjesečno",
     "iznos_je_fond": false,
     "iznosi": [],
     "izvor_naziv": "AMPEU — Erasmus+ i programi mobilnosti",
-    "napomena": "Stipendija pokriva financijsku potporu britanske strane i jednu povratnu zrakoplovnu kartu (trošak Agencije), ali ne pokriva školarinu niti troškove studija, jer je namijenjena istraživačkom boravku. Dokumentacija se predaje na engleskom jeziku. Prednost imaju kandidati koji nisu ranije bili dobitnici ove stipendije te oni s prihvatnim pismom britanske ustanove. Uži izbor se objavljuje do kraja travnja 2027., a konačnu odluku donosi zaklada do kraja svibnja 2027.",
+    "napomena": "Iznos je u GBP, pa nije preračunat u eure. Agencija plaća povratnu zrakoplovnu kartu Hrvatska - Velika Britanija, ali ne školarinu ni druge troškove studija. Prednost imaju kandidati koji nisu ranije dobivali ovu stipendiju i koji imaju prihvatno pismo britanske ustanove. Obavijest o užem izboru stiže do kraja travnja 2027., a konačna odluka zaklade do kraja svibnja 2027. Kartu treba kupiti preko Agencije oko 30 dana prije polaska.",
     "naslov": "Stipendije zaklade British Scholarship Trust",
     "podrucje": "Cijela Hrvatska",
     "potvrda": "",
@@ -2590,9 +2686,9 @@
     "rok_tekst": "26. veljače 2027. godine",
     "rucni": false,
     "slug": "stipendije-zaklade-british-scholarship-trust-2027",
-    "upute_za_prijavu": "Ispuniti i potpisati on-line prijavni obrazac na hrvatskome jeziku (mrežna stranica Agencije za mobilnost i programe EU-a) | Ispuniti i potpisati britanski prijavni obrazac na engleskome jeziku (mrežna stranica zaklade British Scholarship Trust) | Priložiti životopis, prijedlog istraživačkog projekta (1 stranica A4) te prihvatno pismo britanske ustanove ili dokaz kontakta s mentorom | Priložiti diplomu, potvrdu o upisu i prijepis ocjena, dokaz znanja engleskoga jezika i dvije preporuke u zatvorenim omotnicama | Prijavu s cjelokupnom dokumentacijom na engleskome jeziku poslati u jednom primjerku na adresu Agencije za mobilnost i programe EU-a, Frankopanska ulica 26, 10 000 Zagreb, s naznakom „Bilaterala - za stipendije zaklade British Scholarship Trust”",
+    "upute_za_prijavu": "Ispuniti, potpisati i poslati on-line prijavni obrazac na hrvatskome | Ispuniti britanski prijavni obrazac na engleskome na računalu | Priložiti životopis, prijedlog istraživačkog projekta (1 stranica A4), prihvatno pismo ili dokaz kontakta s mentorom, diplome, potvrdu o upisu, dokaz o znanju engleskog i dvije preporuke u zatvorenim omotnicama | Poslati prijavu u jednom primjerku na adresu Agencije za mobilnost i programe EU-a, Frankopanska ulica 26, 10 000 Zagreb, s naznakom „Bilaterala - za stipendije zaklade British Scholarship Trust”",
     "url": "https://www.ampeu.hr/natjecaji/natjecaj-za-stipendije-zaklade-british-scholarship-trust-za-istrazivacki-boravak-u-velikoj-britaniji-u-akademskoj-godini-2027-2028",
-    "uvjeti": "Stipendije su namijenjene hrvatskim državljanima, studentima diplomskih i poslijediplomskih doktorskih studija na visokim učilištima u RH, koji do 1. listopada 2027. neće navršiti 30 godina. Boravak za znanstveno istraživanje u Velikoj Britaniji traje od 1 do 3 mjeseca, u razdoblju od srpnja 2027. do kolovoza 2028.",
+    "uvjeti": "Hrvatski državljani upisani na diplomske i poslijediplomske doktorske studije na visokim učilištima u Republici Hrvatskoj. Istraživački boravak na britanskoj ustanovi u trajanju od 1 do 3 mjeseca, ostvaren između srpnja 2027. i kolovoza 2028.",
     "zadnji_put": "2026-12-31",
     "zasto_rucno": "",
     "zupanija": ""
@@ -2758,6 +2854,30 @@
     "url": "https://www.cepin.hr/natjecaji-i-javni-pozivi/",
     "uvjeti": "",
     "zadnji_put": "2026-12-26",
+    "zasto_rucno": "",
+    "zupanija": "Osječko-baranjska županija"
+  },
+  "www.cepin.hr/natjecaji/stipendije|2027-01-14": {
+    "iznos": "",
+    "iznos_je_fond": false,
+    "iznosi": [],
+    "izvor_naziv": "Općina Čepin — natječaji",
+    "napomena": "Tekst natječaja je skraćen i iznos stipendije ne piše u prikazanom dijelu. Stranica također sadrži zaključke, liste kandidata i obavijesti o rezultatima za ranije godine, koji nisu natječaj.",
+    "naslov": "Stipendije Općine Čepin 2026./2027.",
+    "podrucje": "Čepin",
+    "potvrda": "",
+    "poveznica": "https://www.cepin.hr/natjecaji/stipendije/",
+    "prvi_put": "2026-12-31",
+    "rezultati_tekst": "KONAČNA LISTA KANDIDATA ZA DODJELU STIPENDIJA OPĆINE ČEPIN ZA ŠKOLSKU/AKADEMSKU GODINU 2026./2027.",
+    "rezultati_url": "https://www.cepin.hr/konacna-lista-kandidata-za-dodjelu-stipendija-opcine-cepin-za-skolsku-akademsku-godinu-2026-2027/",
+    "rok_iso": "2027-01-14",
+    "rok_tekst": "14. siječnja 2027.",
+    "rucni": false,
+    "slug": "cepin-stipendije-opcine-2027",
+    "upute_za_prijavu": "",
+    "url": "https://www.cepin.hr/natjecaji-i-javni-pozivi/",
+    "uvjeti": "",
+    "zadnji_put": "2026-12-31",
     "zasto_rucno": "",
     "zupanija": "Osječko-baranjska županija"
   },
