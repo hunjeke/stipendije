@@ -1164,6 +1164,18 @@ def izbaci_prenositelje(parovi):
     return ostaje, van
 
 
+def _oznaka_adrese(r):
+    """Najduzi dio adrese natjecaja koji opisuje natjecaj rijecima, npr.
+    "natjecaj-za-stipendije-slovacke-republike-u-akademskoj-godini-2027-2028".
+
+    MZO i AMPEU objave isti natjecaj na svojim stranicama pod razlicitim
+    naslovima, ali adresu skrate iz istog sluzbenog naslova. Kratki dijelovi
+    ("natjecaji", "8279") nista ne govore, pa se gleda samo dug opis."""
+    v = (r.get("poveznica_natjecaj") or r.get("url") or "").split("?")[0]
+    dijelovi = [d for d in v.rstrip("/").split("/")[3:] if d.count("-") >= 4 and len(d) >= 30]
+    return max(dijelovi, key=len).lower() if dijelovi else ""
+
+
 def spoji_duplikate(otvorene):
     """Isti natjecaj zna doci preko dva izvora (Chevening i s MZO-a i s
     AMPEU-a) pa se na stranici pojavi dvaput.
@@ -1221,7 +1233,14 @@ def spoji_duplikate(otvorene):
             if (v1 and v2 and v1 != v2
                     and domena_izvora(r.get("url")) == domena_izvora(r2.get("url"))):
                 continue
-            if doslovno or (isti_rok and _isti_natjecaj(naslov, n2,
+            # Isti rok i isti dugi opis u adresi na dvije razlicite stranice:
+            # MZO i AMPEU su 1/2027 objavili slovacke stipendije kao
+            # "Stipendije Slovacke Republike za studij" i "Stipendije Vlade
+            # Slovacke Republike 2027./2028." — preklapanje rijeci je 3/7, pa
+            # usporedba naslova nije prepoznala isti natjecaj.
+            ista_oznaka = isti_rok and bool(_oznaka_adrese(r)) and \
+                _oznaka_adrese(r) == _oznaka_adrese(r2)
+            if doslovno or ista_oznaka or (isti_rok and _isti_natjecaj(naslov, n2,
                                                         bez=_rijeci(p))):
                 if _popunjenost(r) > _popunjenost(r2):
                     ishod[i] = par           # zadrzi potpuniji zapis
